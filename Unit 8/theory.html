@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 8: Tourism & Travel - Từ vựng THPTQG | Cô Quỳnh Nhi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px 16px 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .home-btn:hover {
+            background: #fbbf24;
+            color: #0f172a;
+            border-color: #fbbf24;
+            transform: scale(0.97);
+        }
+
+        .home-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .header-title {
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .header-title span {
+            color: #fcd34d;
+        }
+
+        .header-badge {
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+        }
+
+        .main-tab-btn.active .badge-count {
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s ease;
+        }
+
+        .search-wrapper:focus-within {
+            border-color: #fbbf24;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.1);
+        }
+
+        .search-wrapper .search-icon {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .search-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            padding: 8px 0;
+            min-width: 100px;
+        }
+
+        .search-wrapper input::placeholder {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .search-wrapper .clear-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: none;
+        }
+
+        .search-wrapper .clear-btn:hover {
+            color: #f1f5f9;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-wrapper .clear-btn.visible {
+            display: block;
+        }
+
+        .search-result-count {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            flex-shrink: 0;
+        }
+
+        /* ===== MAIN TABS ===== */
+        .main-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .main-tab-btn {
+            padding: 14px 32px;
+            border: 2px solid rgba(251, 191, 36, 0.2);
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-tab-btn:hover {
+            color: #e2e8f0;
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .main-tab-btn.active {
+            background: #fbbf24;
+            color: #0f172a;
+            border-color: #fbbf24;
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.25);
+        }
+
+        .main-tab-btn .badge-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+        }
+
+        .main-tab-content {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .main-tab-content.active-main {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SUB TABS ===== */
+        .sub-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sub-tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sub-tab-btn:hover {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-tab-btn.active {
+            background: #fbbf24;
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2);
+        }
+
+        .sub-tab-btn .icon {
+            font-size: 1.1rem;
+        }
+
+        .sub-tab-content {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .sub-tab-content.active-sub {
+            display: block;
+        }
+
+        /* ===== VOCAB CARD ===== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                border-radius: 28px;
+                padding: 12px 16px;
+            }
+            .main-tab-btn {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+            .sub-tab-btn {
+                padding: 8px 14px;
+                font-size: 0.75rem;
+            }
+            .search-wrapper {
+                padding: 6px 12px;
+            }
+            .search-wrapper input {
+                font-size: 0.85rem;
+            }
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 22px 22px;
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+            border-left: 5px solid #06b6d4;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .vocab-card.hidden {
+            display: none;
+        }
+
+        .vocab-card .word-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vocab-card .word {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .vocab-card .level {
+            font-size: 0.6rem;
+            background: #f1f5f9;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.5px;
+        }
+
+        .vocab-card .ipa {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .vocab-card .meaning {
+            color: #1e293b;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 8px;
+            padding: 8px 14px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .vocab-card .example {
+            color: #475569;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border-left: 3px solid #94a3b8;
+            line-height: 1.5;
+        }
+
+        .vocab-card .example::before {
+            content: "📌 ";
+            font-style: normal;
+        }
+
+        .vocab-card .collocations {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #fef3c7;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #92400e;
+            line-height: 1.6;
+        }
+
+        .vocab-card .collocations::before {
+            content: "🔗 Collocations: ";
+            font-weight: 700;
+        }
+
+        .vocab-card .word-family {
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #e0f2fe;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            color: #0369a1;
+            line-height: 1.7;
+        }
+
+        .vocab-card .word-family::before {
+            content: "📚 Word family: ";
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .vocab-card .word-family .wf-item {
+            display: block;
+            padding: 2px 0;
+        }
+
+        .vocab-card .word-family .wf-item .wf-word {
+            font-weight: 600;
+            color: #0c4a6e;
+        }
+
+        .vocab-card .word-family .wf-item .wf-example {
+            color: #475569;
+            font-style: italic;
+        }
+
+        .vocab-card .pos-tag {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pos-tag.noun { background: #dbeafe; color: #1d4ed8; }
+        .pos-tag.verb { background: #d1fae5; color: #059669; }
+        .pos-tag.adj { background: #fce7f3; color: #be185d; }
+        .pos-tag.phrase { background: #e0e7ff; color: #4338ca; }
+        .pos-tag.adv { background: #fef08a; color: #854d0e; }
+
+        .empty-msg {
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 24px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-left">
+            <a href="../index.html" class="home-btn">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                Trang chủ
+            </a>
+            <div class="header-title">
+                ✈️ Unit 8: <span>Tourism & Travel</span>
+            </div>
+        </div>
+        <div class="header-badge">
+            🧠 40 từ vựng B2–C2
+        </div>
+    </header>
+
+    <!-- ===== MAIN TABS ===== -->
+    <div class="main-tabs">
+        <button class="main-tab-btn active" data-main="main-test1">
+            📘 TEST 01 <span class="badge-count">20 từ</span>
+        </button>
+        <button class="main-tab-btn" data-main="main-test2">
+            📗 TEST 02 <span class="badge-count">20 từ</span>
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ===== MAIN TAB: TEST 01 ===== -->
+    <!-- ========================================================= -->
+    <div id="main-test1" class="main-tab-content active-main">
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" data-search-container="test1">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test1">
+            <button class="clear-btn" data-clear-btn="test1">✕</button>
+            <span class="search-result-count" data-result-count="test1">0/0</span>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="test1-nouns">
+                <span class="icon">🏷️</span> Danh từ <span class="badge-count">9</span>
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-verbs">
+                <span class="icon">⚡</span> Động từ <span class="badge-count">4</span>
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-adj">
+                <span class="icon">🎨</span> Tính từ <span class="badge-count">4</span>
+            </button>
+        </div>
+
+        <div id="test1-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test1NounGrid"></div></div>
+        <div id="test1-verbs" class="sub-tab-content"><div class="vocab-grid" id="test1VerbGrid"></div></div>
+        <div id="test1-adj" class="sub-tab-content"><div class="vocab-grid" id="test1AdjGrid"></div></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ===== MAIN TAB: TEST 02 ===== -->
+    <!-- ========================================================= -->
+    <div id="main-test2" class="main-tab-content">
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" data-search-container="test2">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test2">
+            <button class="clear-btn" data-clear-btn="test2">✕</button>
+            <span class="search-result-count" data-result-count="test2">0/0</span>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="test2-nouns">
+                <span class="icon">🏷️</span> Danh từ <span class="badge-count">4</span>
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-verbs">
+                <span class="icon">⚡</span> Động từ <span class="badge-count">2</span>
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-adj">
+                <span class="icon">🎨</span> Tính từ <span class="badge-count">4</span>
+            </button>
+        </div>
+
+        <div id="test2-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test2NounGrid"></div></div>
+        <div id="test2-verbs" class="sub-tab-content"><div class="vocab-grid" id="test2VerbGrid"></div></div>
+        <div id="test2-adj" class="sub-tab-content"><div class="vocab-grid" id="test2AdjGrid"></div></div>
+    </div>
+
+    <footer>
+        Hệ thống từ vựng chuyên sâu luyện thi THPTQG | Ms.Nhi's English Class<br>
+        Unit 8: Tourism & Travel
+    </footer>
+</div>
+
+<script>
+    // ================================================================
+    //  DATA: UNIT 8: TOURISM & TRAVEL
+    // ================================================================
+    const vocabularyData = [
+        // ===================== TEST 01 =====================
+        // ---- NOUNS (9) ----
+        { word: "destination", ipa: "/ˌdes.tɪˈneɪ.ʃən/", meaning: "điểm đến, nơi đến", level: "B2", pos: "noun", test: "test1",
+          example: "Vietnam has become a popular tourist destination in recent years.",
+          collocations: "popular destination, travel destination, holiday destination",
+          wordFamily: "destine (v): The ship was destined for a different port.<br>destined (adj): He was destined for greatness." },
+
+        { word: "accommodation", ipa: "/əˌkɒm.əˈdeɪ.ʃən/", meaning: "chỗ ở, nơi ăn nghỉ", level: "B2", pos: "noun", test: "test1",
+          example: "The hotel offers comfortable accommodation for tourists.",
+          collocations: "hotel accommodation, luxury accommodation, affordable accommodation",
+          wordFamily: "accommodate (v): The hotel can accommodate up to 200 guests." },
+
+        { word: "heritage", ipa: "/ˈher.ɪ.tɪdʒ/", meaning: "di sản", level: "B2", pos: "noun", test: "test1",
+          example: "Hoi An Ancient Town is a UNESCO World Heritage site.",
+          collocations: "cultural heritage, world heritage, heritage site",
+          wordFamily: "inherit (v): She inherited the family business.<br>inheritance (n): He received a large inheritance." },
+
+        { word: "excursion", ipa: "/ɪkˈskɜː.ʃən/", meaning: "chuyến đi chơi, chuyến tham quan", level: "B2", pos: "noun", test: "test1",
+          example: "We went on an excursion to the national park.",
+          collocations: "day excursion, guided excursion, school excursion",
+          wordFamily: "excursionist (n): The excursionist enjoyed the beautiful scenery." },
+
+        { word: "itinerary", ipa: "/aɪˈtɪn.ər.ər.i/", meaning: "lịch trình, hành trình", level: "C1", pos: "noun", test: "test1",
+          example: "The travel agent prepared a detailed itinerary for our trip.",
+          collocations: "travel itinerary, daily itinerary, detailed itinerary",
+          wordFamily: "" },
+
+        { word: "landmark", ipa: "/ˈlænd.mɑːk/", meaning: "địa danh nổi tiếng, cột mốc", level: "B2", pos: "noun", test: "test1",
+          example: "The Eiffel Tower is a famous landmark in Paris.",
+          collocations: "famous landmark, historic landmark, recognizable landmark",
+          wordFamily: "" },
+
+        { word: "hospitality", ipa: "/ˌhɒs.pɪˈtæl.ə.ti/", meaning: "lòng hiếu khách, sự tiếp đón nồng hậu", level: "B2", pos: "noun", test: "test1",
+          example: "The hospitality of the local people made our trip unforgettable.",
+          collocations: "warm hospitality, hospitality industry, hospitality sector",
+          wordFamily: "hospitable (adj): The locals were very hospitable." },
+
+        { word: "baggage", ipa: "/ˈbæɡ.ɪdʒ/", meaning: "hành lý", level: "B2", pos: "noun", test: "test1",
+          example: "All passengers must collect their baggage at the carousel.",
+          collocations: "carry-on baggage, checked baggage, baggage allowance",
+          wordFamily: "" },
+
+        { word: "sightseeing", ipa: "/ˈsaɪtˌsiː.ɪŋ/", meaning: "việc tham quan, thăm thú", level: "B2", pos: "noun", test: "test1",
+          example: "We spent the morning sightseeing around the old town.",
+          collocations: "sightseeing tour, sightseeing bus, go sightseeing",
+          wordFamily: "sightsee (v): We sightseer around the city for hours." },
+
+        // ---- VERBS (4) ----
+        { word: "wander", ipa: "/ˈwɒn.dər/", meaning: "đi lang thang, đi không mục đích", level: "B2", pos: "verb", test: "test1",
+          example: "We wandered through the narrow streets of the old city.",
+          collocations: "wander around, wander through, wander off",
+          wordFamily: "wanderer (n): He is a wanderer who travels the world." },
+
+        { word: "soak up", ipa: "/səʊk ʌp/", meaning: "hấp thụ, tận hưởng (không khí, văn hóa...)", level: "B2", pos: "verb", test: "test1",
+          example: "We sat by the beach, soaking up the sunshine.",
+          collocations: "soak up the atmosphere, soak up the sun, soak up the culture",
+          wordFamily: "" },
+
+        { word: "witness", ipa: "/ˈwɪt.nəs/", meaning: "chứng kiến, làm chứng", level: "B2", pos: "verb", test: "test1",
+          example: "We witnessed a beautiful sunrise over the mountains.",
+          collocations: "witness an event, witness a miracle, witness the beauty",
+          wordFamily: "witness (n): He was a key witness in the trial." },
+
+        { word: "embark on", ipa: "/ɪmˈbɑːk ɒn/", meaning: "bắt tay vào (một chuyến đi, hành trình)", level: "C1", pos: "verb", test: "test1",
+          example: "We embarked on a journey to discover the hidden gems of the country.",
+          collocations: "embark on a journey, embark on an adventure, embark on a trip",
+          wordFamily: "embark (v): We embarked at the port of Haiphong." },
+
+        // ---- ADJECTIVES (4) ----
+        { word: "bustling", ipa: "/ˈbʌs.lɪŋ/", meaning: "nhộn nhịp, sôi động", level: "B2", pos: "adj", test: "test1",
+          example: "Ho Chi Minh City is a bustling metropolis with endless energy.",
+          collocations: "bustling city, bustling street, bustling market",
+          wordFamily: "bustle (v/n): The city bustles with activity." },
+
+        { word: "picturesque", ipa: "/ˌpɪk.tʃəˈresk/", meaning: "đẹp như tranh vẽ, nên thơ", level: "C1", pos: "adj", test: "test1",
+          example: "We stayed in a picturesque village in the mountains.",
+          collocations: "picturesque village, picturesque scenery, picturesque setting",
+          wordFamily: "picture (n): The picture was beautiful." },
+
+        { word: "exotic", ipa: "/ɪɡˈzɒt.ɪk/", meaning: "kỳ lạ, xa lạ (thường từ nước ngoài)", level: "C1", pos: "adj", test: "test1",
+          example: "We tried exotic fruits we had never seen before.",
+          collocations: "exotic destination, exotic food, exotic culture",
+          wordFamily: "" },
+
+        { word: "remote", ipa: "/rɪˈməʊt/", meaning: "xa xôi, hẻo lánh", level: "B2", pos: "adj", test: "test1",
+          example: "We visited a remote island with no electricity or internet.",
+          collocations: "remote area, remote village, remote location",
+          wordFamily: "remotely (adv): The farm is remotely located." },
+
+
+        // ===================== TEST 02 =====================
+        // ---- NOUNS (4) ----
+        { word: "cruise", ipa: "/kruːz/", meaning: "chuyến du lịch trên biển (trên tàu)", level: "B2", pos: "noun", test: "test2",
+          example: "We went on a cruise around the Mediterranean Sea.",
+          collocations: "luxury cruise, sightseeing cruise, cruise ship",
+          wordFamily: "cruise (v): We cruised along the coast." },
+
+        { word: "voyage", ipa: "/ˈvɔɪ.ɪdʒ/", meaning: "chuyến đi biển dài ngày, hành trình", level: "C1", pos: "noun", test: "test2",
+          example: "The voyage across the Atlantic took two weeks.",
+          collocations: "long voyage, sea voyage, maiden voyage",
+          wordFamily: "voyage (v): They voyaged to distant lands." },
+
+        { word: "expedition", ipa: "/ˌek.spəˈdɪʃ.ən/", meaning: "cuộc thám hiểm, cuộc viễn chinh", level: "C1", pos: "noun", test: "test2",
+          example: "The expedition to the Arctic was a great success.",
+          collocations: "scientific expedition, mountaineering expedition, exploration expedition",
+          wordFamily: "expeditionary (adj): The expeditionary team left at dawn." },
+
+        { word: "trek", ipa: "/trek/", meaning: "chuyến đi bộ đường dài", level: "C1", pos: "noun", test: "test2",
+          example: "The trek through the Himalayas was challenging but rewarding.",
+          collocations: "long trek, mountain trek, jungle trek",
+          wordFamily: "trek (v): We trekked for three days in the mountains." },
+
+        // ---- VERBS (2) ----
+        { word: "sail", ipa: "/seɪl/", meaning: "lênh đênh trên biển, chèo thuyền", level: "B2", pos: "verb", test: "test2",
+          example: "We sailed across the bay at sunset.",
+          collocations: "sail across, sail around, set sail",
+          wordFamily: "sail (n): We hoisted the sail.<br>sailor (n): He is a sailor in the navy." },
+
+        { word: "depart", ipa: "/dɪˈpɑːt/", meaning: "khởi hành, rời đi", level: "B2", pos: "verb", test: "test2",
+          example: "The train will depart from platform 3 in 10 minutes.",
+          collocations: "depart from, depart for, depart at",
+          wordFamily: "departure (n): The departure was delayed due to weather.<br>departed (adj): The departed guests left quietly." },
+
+          // ---- ADJECTIVES (4) ----
+        { word: "scenic", ipa: "/ˈsiː.nɪk/", meaning: "có phong cảnh đẹp", level: "B2", pos: "adj", test: "test2",
+          example: "We took the scenic route along the coast.",
+          collocations: "scenic view, scenic route, scenic beauty",
+          wordFamily: "scenery (n): The scenery was breathtaking." },
+
+        { word: "breathtaking", ipa: "/ˈbreθˌteɪ.kɪŋ/", meaning: "hùng vĩ, ngoạn mục, khiến ngỡ ngàng", level: "C1", pos: "adj", test: "test2",
+          example: "The view from the mountain top was breathtaking.",
+          collocations: "breathtaking view, breathtaking beauty, breathtaking scenery",
+          wordFamily: "take one's breath away (phrase): The beauty took my breath away." },
+
+        { word: "quaint", ipa: "/kweɪnt/", meaning: "cổ kính, cổ xưa và đẹp", level: "C1", pos: "adj", test: "test2",
+          example: "We stayed in a quaint little cottage by the river.",
+          collocations: "quaint village, quaint town, quaint streets",
+          wordFamily: "" },
+
+        { word: "sprawling", ipa: "/ˈsprɔː.lɪŋ/", meaning: "trải rộng, rộng lớn (thị trấn, thành phố)", level: "C1", pos: "adj", test: "test2",
+          example: "The sprawling city of Tokyo is a sight to behold.",
+          collocations: "sprawling city, sprawling metropolis, sprawling suburbs",
+          wordFamily: "sprawl (v): The city sprawls across the valley." }
+    ];
+
+    // ================================================================
+    //  RENDER FUNCTIONS
+    // ================================================================
+
+    function renderVocabCards(containerId, data) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        if (data.length === 0) {
+            container.innerHTML = `<div class="empty-msg">📭 Chưa có từ vựng nào trong mục này.</div>`;
+            return;
+        }
+
+        let html = '';
+        data.forEach((item, index) => {
+            const posClass = item.pos === 'noun' ? 'noun' : item.pos === 'verb' ? 'verb' : item.pos === 'adj' ? 'adj' : 'phrase';
+            const posLabel = item.pos === 'noun' ? 'Danh từ' : item.pos === 'verb' ? 'Động từ' : item.pos === 'adj' ? 'Tính từ' : 'Cụm từ';
+
+            let wfHtml = '';
+            if (item.wordFamily) {
+                const parts = item.wordFamily.split('<br>');
+                parts.forEach(part => {
+                    if (part.trim()) {
+                        wfHtml += `<span class="wf-item">${part}</span>`;
+                    }
+                });
+            }
+
+            // Tạo ID duy nhất cho mỗi thẻ từ vựng
+            const cardId = `card-${containerId}-${index}`;
+
+            html += `
+                <div class="vocab-card" id="${cardId}" data-word="${item.word.toLowerCase()}" data-meaning="${item.meaning.toLowerCase()}">
+                    <div class="word-row">
+                        <div class="word">${item.word} <span class="level">${item.level}</span></div>
+                        <span class="pos-tag ${posClass}">${posLabel}</span>
+                    </div>
+                    <div class="ipa">${item.ipa}</div>
+                    <div class="meaning">${item.meaning}</div>
+                    <div class="example">${item.example}</div>
+                    ${item.collocations ? `<div class="collocations">${item.collocations}</div>` : ''}
+                    ${item.wordFamily ? `<div class="word-family">${wfHtml}</div>` : ''}
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    // ================================================================
+    //  SEARCH FUNCTIONALITY
+    // ================================================================
+
+    function initSearch(testId) {
+        const container = document.querySelector(`[data-search-container="${testId}"]`);
+        if (!container) return;
+
+        const input = container.querySelector(`[data-search-input="${testId}"]`);
+        const clearBtn = container.querySelector(`[data-clear-btn="${testId}"]`);
+        const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
+
+        const mainContent = document.getElementById(`main-${testId}`);
+        const allCards = mainContent.querySelectorAll('.vocab-card');
+
+        // Cập nhật số lượng hiển thị
+        function updateCount(visibleCount, totalCount) {
+            resultCount.textContent = `${visibleCount}/${totalCount}`;
+        }
+
+        // Hàm tìm kiếm
+        function performSearch() {
+            const searchTerm = input.value.toLowerCase().trim();
+            let visibleCount = 0;
+            const totalCount = allCards.length;
+
+            allCards.forEach(card => {
+                const word = card.dataset.word || '';
+                const meaning = card.dataset.meaning || '';
+                const text = word + ' ' + meaning;
+
+                if (searchTerm === '' || text.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Hiển thị nút xóa khi có text
+            if (searchTerm !== '') {
+                clearBtn.classList.add('visible');
+            } else {
+                clearBtn.classList.remove('visible');
+            }
+
+            updateCount(visibleCount, totalCount);
+        }
+
+        // Event listeners
+        input.addEventListener('input', performSearch);
+
+        clearBtn.addEventListener('click', function() {
+            input.value = '';
+            performSearch();
+            input.focus();
+        });
+
+        // Khởi tạo lần đầu
+        updateCount(allCards.length, allCards.length);
+    }
+
+    // ================================================================
+    //  TAB SWITCHING
+    // ================================================================
+
+    // Main tabs
+    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = this.dataset.main;
+
+            document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.remove('active-main'));
+            document.getElementById(target).classList.add('active-main');
+
+            // Khi chuyển tab, active lại sub-tab đầu tiên của tab đó
+            const mainContent = document.getElementById(target);
+            const firstSubTab = mainContent.querySelector('.sub-tab-btn');
+            if (firstSubTab) {
+                firstSubTab.click();
+            }
+
+            // Cập nhật lại số lượng hiển thị cho search bar của tab vừa chọn
+            const testId = target.replace('main-', '');
+            const container = document.querySelector(`[data-search-container="${testId}"]`);
+            if (container) {
+                const input = container.querySelector(`[data-search-input="${testId}"]`);
+                const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
+                const mainContent2 = document.getElementById(target);
+                const allCards = mainContent2.querySelectorAll('.vocab-card:not(.hidden)');
+                const totalCards = mainContent2.querySelectorAll('.vocab-card');
+                if (resultCount && input) {
+                    const visibleCount = allCards.length;
+                    resultCount.textContent = `${visibleCount}/${totalCards.length}`;
+                }
+            }
+        });
+    });
+
+    // Sub tabs
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = this.dataset.sub;
+
+            const parentMain = this.closest('.main-tab-content');
+            if (!parentMain) return;
+
+            parentMain.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
+            document.getElementById(target).classList.add('active-sub');
+
+            // Khi chuyển sub tab, cập nhật lại kết quả tìm kiếm cho tab đó
+            const mainId = parentMain.id;
+            const testId = mainId.replace('main-', '');
+            const container = document.querySelector(`[data-search-container="${testId}"]`);
+            if (container) {
+                const input = container.querySelector(`[data-search-input="${testId}"]`);
+                if (input) {
+                    input.dispatchEvent(new Event('input'));
+                }
+            }
+        });
+    });
+
+    // ================================================================
+    //  INITIALIZE ALL GRIDS
+    // ================================================================
+
+    function initGrids() {
+        renderVocabCards('test1NounGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'noun'));
+        renderVocabCards('test1VerbGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'verb'));
+        renderVocabCards('test1AdjGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adj'));
+
+        renderVocabCards('test2NounGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'noun'));
+        renderVocabCards('test2VerbGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'verb'));
+        renderVocabCards('test2AdjGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adj'));
+
+        // Khởi tạo tìm kiếm sau khi render
+        setTimeout(() => {
+            initSearch('test1');
+            initSearch('test2');
+        }, 100);
+    }
+
+    initGrids();
+
+    console.log('✅ Unit 8: Tourism & Travel đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
+    console.log('📘 Test 01: ' + vocabularyData.filter(w => w.test === 'test1').length + ' từ');
+    console.log('📗 Test 02: ' + vocabularyData.filter(w => w.test === 'test2').length + ' từ');
+</script>
+
+</body>
+</html>
