@@ -212,11 +212,108 @@
             display: block;
         }
 
+        /* ===== SEARCH BAR ===== */
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 4px 4px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .search-wrapper:focus-within {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+        }
+
+        .search-wrapper .search-icon {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .search-wrapper input {
+            flex: 1;
+            padding: 12px 8px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            font-weight: 500;
+            min-width: 150px;
+        }
+
+        .search-wrapper input::placeholder {
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .search-wrapper .search-clear {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            display: none;
+            font-weight: 700;
+        }
+
+        .search-wrapper .search-clear:hover {
+            color: #f1f5f9;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .search-wrapper .search-clear.visible {
+            display: block;
+        }
+
+        .search-wrapper .search-count {
+            color: #94a3b8;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding-right: 8px;
+            white-space: nowrap;
+        }
+
+        .search-no-result {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+            font-size: 1.05rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        .search-no-result .emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .search-no-result.visible {
+            display: block;
+        }
+
         /* ===== VOCAB CARD ===== */
         .vocab-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
             gap: 20px;
+        }
+
+        .vocab-grid .vocab-card.hidden-by-search {
+            display: none;
         }
 
         @media (max-width: 600px) {
@@ -234,6 +331,13 @@
             .sub-tab-btn {
                 padding: 8px 14px;
                 font-size: 0.75rem;
+            }
+            .search-wrapper {
+                padding: 4px 4px 4px 16px;
+            }
+            .search-wrapper input {
+                font-size: 0.85rem;
+                padding: 10px 6px;
             }
         }
 
@@ -435,6 +539,18 @@
     <!-- ========================================================= -->
     <div id="main-test1" class="main-tab-content active-main">
 
+        <!-- ===== SEARCH BAR ===== -->
+        <div class="search-wrapper" data-search-target="test1">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm từ vựng theo từ khóa..." aria-label="Tìm kiếm từ vựng">
+            <button class="search-clear" aria-label="Xóa tìm kiếm">✕</button>
+            <span class="search-count"></span>
+        </div>
+        <div class="search-no-result" data-search-target="test1">
+            <span class="emoji">🔎</span>
+            Không tìm thấy từ vựng nào khớp với <strong></strong>
+        </div>
+
         <div class="sub-tabs">
             <button class="sub-tab-btn active" data-sub="test1-nouns">
                 <span class="icon">🏷️</span> Danh từ <span class="badge-count">9</span>
@@ -456,6 +572,18 @@
     <!-- ===== MAIN TAB: TEST 02 ===== -->
     <!-- ========================================================= -->
     <div id="main-test2" class="main-tab-content">
+
+        <!-- ===== SEARCH BAR ===== -->
+        <div class="search-wrapper" data-search-target="test2">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm từ vựng theo từ khóa..." aria-label="Tìm kiếm từ vựng">
+            <button class="search-clear" aria-label="Xóa tìm kiếm">✕</button>
+            <span class="search-count"></span>
+        </div>
+        <div class="search-no-result" data-search-target="test2">
+            <span class="emoji">🔎</span>
+            Không tìm thấy từ vựng nào khớp với <strong></strong>
+        </div>
 
         <div class="sub-tabs">
             <button class="sub-tab-btn active" data-sub="test2-nouns">
@@ -767,7 +895,7 @@
             }
 
             html += `
-                <div class="vocab-card">
+                <div class="vocab-card" data-word="${item.word.toLowerCase()}" data-meaning="${item.meaning.toLowerCase()}" data-example="${item.example.toLowerCase()}" data-collocations="${(item.collocations || '').toLowerCase()}" data-wordfamily="${(item.wordFamily || '').toLowerCase()}">
                     <div class="word-row">
                         <div class="word">${item.word} <span class="level">${item.level}</span></div>
                         <span class="pos-tag ${posClass}">${posLabel}</span>
@@ -782,6 +910,153 @@
         });
 
         container.innerHTML = html;
+    }
+
+    // ================================================================
+    //  SEARCH FUNCTIONALITY
+    // ================================================================
+
+    function setupSearch(mainTabId) {
+        const mainContent = document.getElementById(mainTabId);
+        if (!mainContent) return;
+
+        const searchWrapper = mainContent.querySelector('.search-wrapper');
+        const searchInput = searchWrapper.querySelector('input');
+        const clearBtn = searchWrapper.querySelector('.search-clear');
+        const countDisplay = searchWrapper.querySelector('.search-count');
+        const noResult = mainContent.querySelector('.search-no-result');
+
+        // Lấy tất cả sub-tab content trong main tab này
+        const subContents = mainContent.querySelectorAll('.sub-tab-content');
+        let allCards = [];
+
+        // Thu thập tất cả các card từ các sub-tab
+        subContents.forEach(sub => {
+            const cards = sub.querySelectorAll('.vocab-card');
+            cards.forEach(card => allCards.push(card));
+        });
+
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            let matchCount = 0;
+
+            if (query === '') {
+                // Hiển thị tất cả
+                allCards.forEach(card => {
+                    card.classList.remove('hidden-by-search');
+                });
+                noResult.classList.remove('visible');
+                clearBtn.classList.remove('visible');
+                countDisplay.textContent = '';
+                return;
+            }
+
+            clearBtn.classList.add('visible');
+
+            let matched = 0;
+            allCards.forEach(card => {
+                // Lấy tất cả dữ liệu có thể tìm kiếm từ card
+                const word = (card.dataset.word || '').toLowerCase();
+                const meaning = (card.dataset.meaning || '').toLowerCase();
+                const example = (card.dataset.example || '').toLowerCase();
+                const collocations = (card.dataset.collocations || '').toLowerCase();
+                const wordFamily = (card.dataset.wordfamily || '').toLowerCase();
+
+                // Kiểm tra từ khóa có xuất hiện trong bất kỳ trường nào không
+                const isMatch = word.includes(query) || 
+                               meaning.includes(query) || 
+                               example.includes(query) || 
+                               collocations.includes(query) || 
+                               wordFamily.includes(query);
+
+                if (isMatch) {
+                    card.classList.remove('hidden-by-search');
+                    matched++;
+                } else {
+                    card.classList.add('hidden-by-search');
+                }
+            });
+
+            matchCount = matched;
+
+            // Cập nhật số lượng kết quả
+            if (matchCount > 0) {
+                countDisplay.textContent = `${matchCount} kết quả`;
+                noResult.classList.remove('visible');
+            } else {
+                countDisplay.textContent = '0 kết quả';
+                noResult.querySelector('strong').textContent = `"${searchInput.value}"`;
+                noResult.classList.add('visible');
+            }
+
+            // Kiểm tra từng sub-tab: nếu tất cả card trong sub-tab đều bị ẩn, ẩn luôn cả sub-tab đó
+            // (nhưng vẫn giữ nguyên sub-tab đang active)
+            subContents.forEach(sub => {
+                const cardsInSub = sub.querySelectorAll('.vocab-card');
+                let hasVisible = false;
+                cardsInSub.forEach(card => {
+                    if (!card.classList.contains('hidden-by-search')) {
+                        hasVisible = true;
+                    }
+                });
+                // Nếu sub-tab này không có card nào hiển thị, thêm class để ẩn đi
+                if (cardsInSub.length > 0 && !hasVisible) {
+                    sub.style.display = 'none';
+                } else {
+                    sub.style.display = '';
+                }
+            });
+
+            // Nếu sub-tab hiện tại bị ẩn, tự động chuyển sang sub-tab đầu tiên có kết quả
+            const activeSubContent = mainContent.querySelector('.sub-tab-content.active-sub');
+            if (activeSubContent && activeSubContent.style.display === 'none') {
+                const allSubTabs = mainContent.querySelectorAll('.sub-tab-btn');
+                for (let btn of allSubTabs) {
+                    const targetId = btn.dataset.sub;
+                    const targetContent = document.getElementById(targetId);
+                    if (targetContent && targetContent.style.display !== 'none') {
+                        btn.click();
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Sự kiện input
+        searchInput.addEventListener('input', performSearch);
+
+        // Sự kiện clear
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            performSearch();
+            searchInput.focus();
+        });
+
+        // Phím Escape để xóa tìm kiếm
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                searchInput.value = '';
+                performSearch();
+                searchInput.blur();
+            }
+        });
+
+        // Lắng nghe sự kiện khi chuyển sub-tab để cập nhật lại kết quả tìm kiếm
+        mainContent.querySelectorAll('.sub-tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Sau khi chuyển tab, nếu có từ khóa đang tìm thì cập nhật lại
+                if (searchInput.value.trim() !== '') {
+                    // Đợi DOM cập nhật xong rồi mới tìm
+                    setTimeout(performSearch, 50);
+                } else {
+                    // Đảm bảo tất cả sub-tab đều hiển thị
+                    subContents.forEach(sub => { sub.style.display = ''; });
+                }
+            });
+        });
+
+        // Khi click vào sub-tab, cũng cần đảm bảo clear search nếu không có query
+        // (đã xử lý ở trên)
     }
 
     // ================================================================
@@ -805,6 +1080,18 @@
             if (firstSubTab) {
                 firstSubTab.click();
             }
+
+            // Reset search khi chuyển tab
+            const searchWrapper = mainContent.querySelector('.search-wrapper');
+            if (searchWrapper) {
+                const input = searchWrapper.querySelector('input');
+                if (input) {
+                    input.value = '';
+                    // Trigger search để reset
+                    const event = new Event('input', { bubbles: true });
+                    input.dispatchEvent(event);
+                }
+            }
         });
     });
 
@@ -821,6 +1108,24 @@
 
             parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
             document.getElementById(target).classList.add('active-sub');
+
+            // Khi chuyển sub-tab, nếu có search đang active, cập nhật lại
+            const searchWrapper = parentMain.querySelector('.search-wrapper');
+            if (searchWrapper) {
+                const input = searchWrapper.querySelector('input');
+                if (input && input.value.trim() !== '') {
+                    // Đợi DOM cập nhật rồi mới tìm
+                    setTimeout(() => {
+                        const event = new Event('input', { bubbles: true });
+                        input.dispatchEvent(event);
+                    }, 50);
+                } else {
+                    // Reset hiển thị tất cả sub-tab
+                    parentMain.querySelectorAll('.sub-tab-content').forEach(sub => {
+                        sub.style.display = '';
+                    });
+                }
+            }
         });
     });
 
@@ -841,6 +1146,13 @@
     }
 
     initGrids();
+
+    // ================================================================
+    //  SETUP SEARCH
+    // ================================================================
+
+    setupSearch('main-test1');
+    setupSearch('main-test2');
 
     console.log('✅ Unit 7: Social Media & Digital Literacy đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
     console.log('📘 Test 01: ' + vocabularyData.filter(w => w.test === 'test1').length + ' từ');
