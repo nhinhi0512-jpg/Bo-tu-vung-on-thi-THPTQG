@@ -720,13 +720,14 @@
                 </svg>
                 Trang chủ
             </a>
-            <a href="../index.html#tab-strategy" class="back-strategy-btn" title="Quay lại danh sách chiến thuật">
+            <!-- SỬA: Nút Chiến thuật dùng JavaScript để chuyển tab -->
+            <button class="back-strategy-btn" id="strategyBtn" title="Quay lại danh sách chiến thuật">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 12H5"/>
                     <path d="M12 19l-7-7 7-7"/>
                 </svg>
                 Chiến thuật
-            </a>
+            </button>
         </div>
         <div class="unit-badge-top">
             📂 CĐ1 <span>·</span> Unit 3 <span>·</span> Rút gọn mệnh đề quan hệ
@@ -993,6 +994,12 @@
                 }
             });
         });
+    });
+
+    // ============= NÚT CHIẾN THUẬT - CHUYỂN VỀ TRANG CHỦ VÀ MỞ TAB CHIẾN THUẬT =============
+    document.getElementById('strategyBtn').addEventListener('click', function() {
+        // Chuyển hướng về trang chủ với tham số query để mở tab chiến thuật
+        window.location.href = '../index.html?tab=strategy';
     });
 
     // ============= 30 CÂU HỎI TRẮC NGHIỆM =============
