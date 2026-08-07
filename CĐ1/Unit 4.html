@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CĐ1 - Unit 4: Giới từ | Chiến thuật làm bài | Ms.Nhi's English Class</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: #f5f0eb;
+            min-height: 100vh;
+            padding: 20px 20px 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fffcf8;
+            border-radius: 32px;
+            padding: 30px 35px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .back-home-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0ebe6;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 60px;
+            color: #334155;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .back-home-btn:hover {
+            background: #e5ddd6;
+            transform: translateX(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .back-home-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .back-strategy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ede8e2;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 60px;
+            color: #7c3aed;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .back-strategy-btn:hover {
+            background: #e5ddd6;
+            transform: translateX(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .back-strategy-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .back-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .unit-badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ede8e2;
+            padding: 8px 18px;
+            border-radius: 60px;
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .unit-badge-top span {
+            color: #7c3aed;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0ebe6;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header h1 .highlight {
+            color: #7c3aed;
+        }
+
+        .page-header .subtitle {
+            color: #64748b;
+            margin-top: 6px;
+            font-size: 1.05rem;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 0;
+            margin: 0 0 25px 0;
+            background: #f0ebe6;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            color: #1e293b;
+            background: rgba(124, 58, 237, 0.05);
+        }
+
+        .tab-btn.active {
+            background: #7c3aed;
+            color: white;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .theory-content h2 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .theory-content .desc {
+            color: #334155;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: #f8f4f0;
+            border-left: 4px solid #7c3aed;
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 16px 0 20px;
+        }
+
+        .highlight-box strong {
+            color: #5b21b6;
+        }
+
+        .highlight-box .label {
+            display: inline-block;
+            background: #7c3aed;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 6px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: #1e293b;
+            margin: 24px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .emoji {
+            font-size: 1.3rem;
+        }
+
+        .theory-content ul {
+            padding-left: 24px;
+            margin: 10px 0 16px;
+        }
+
+        .theory-content ul li {
+            color: #334155;
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+
+        .theory-content ol {
+            padding-left: 24px;
+            margin: 10px 0 16px;
+        }
+
+        .theory-content ol li {
+            color: #334155;
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+
+        .example-box {
+            background: #faf8f6;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            border: 1px solid #f0ebe6;
+        }
+
+        .example-box .question {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .example-box .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 20px;
+            padding: 8px 0;
+        }
+
+        .example-box .options .opt {
+            color: #334155;
+            padding: 4px 0;
+        }
+
+        .example-box .options .opt.correct {
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        .example-box .options .opt.wrong {
+            color: #ef4444;
+            text-decoration: line-through;
+        }
+
+        .example-box .answer {
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: #ecfdf5;
+            border-radius: 8px;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .step-box {
+            background: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            border: 1px solid #f0ebe6;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .step-box .step-num {
+            background: #7c3aed;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .step-box .step-content {
+            flex: 1;
+        }
+
+        .step-box .step-content strong {
+            color: #1e293b;
+        }
+
+        .step-box .step-content p {
+            color: #475569;
+            margin-top: 4px;
+            font-size: 0.95rem;
+        }
+
+        .grammar-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 14px 0;
+            border: 1px solid #f0ebe6;
+        }
+
+        .grammar-card .title {
+            font-weight: 700;
+            color: #7c3aed;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .grammar-card .structure {
+            background: #f8f4f0;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #1e293b;
+            margin: 6px 0 10px;
+        }
+
+        .grammar-card .example {
+            color: #475569;
+            font-style: italic;
+            margin: 4px 0;
+        }
+
+        .grammar-card .example .from {
+            color: #ef4444;
+        }
+
+        .grammar-card .example .to {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        /* ===== SEARCH BOX (KÍNH LÚP) ===== */
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f4f0;
+            border-radius: 60px;
+            padding: 6px 20px 6px 24px;
+            margin: 20px 0 18px;
+            border: 1px solid #e5ddd6;
+            transition: all 0.2s ease;
+        }
+        .search-box:focus-within {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+        .search-box svg {
+            width: 22px;
+            height: 22px;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 12px 0;
+            font-size: 1rem;
+            width: 100%;
+            outline: none;
+            color: #1e293b;
+            font-weight: 500;
+        }
+        .search-box input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+        .search-box .clear-search {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 0 4px;
+            display: none;
+        }
+        .search-box .clear-search.visible {
+            display: block;
+        }
+        .search-box .clear-search:hover {
+            color: #1e293b;
+        }
+
+        /* Vocabulary table (từ vựng) */
+        .vocab-table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #f0ebe6;
+            margin: 12px 0 20px;
+        }
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .vocab-table thead th {
+            background: #ede8e2;
+            color: #1e293b;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid #ddd6ce;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+        .vocab-table tbody td {
+            padding: 11px 16px;
+            color: #334155;
+            border-bottom: 1px solid #f0ebe6;
+        }
+        .vocab-table tbody tr:hover {
+            background: #f8f4f0;
+        }
+        .vocab-table .highlight-row {
+            background: #fef9e7 !important;
+            border-left: 4px solid #f59e0b;
+        }
+        .vocab-table .highlight-row td {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .vocab-table .prep-tag {
+            display: inline-block;
+            background: #ede8e2;
+            color: #5b21b6;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            margin-right: 4px;
+        }
+
+        .practice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f0ebe6;
+        }
+
+        .practice-header h2 {
+            color: #1e293b;
+            font-size: 1.4rem;
+        }
+
+        .practice-header .score-box {
+            background: #ede8e2;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1rem;
+        }
+
+        .practice-header .score-box span {
+            color: #7c3aed;
+            font-size: 1.2rem;
+        }
+
+        .question-item {
+            background: #faf8f6;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border: 1px solid #f0ebe6;
+            transition: all 0.2s ease;
+        }
+
+        .question-item:hover {
+            border-color: #ddd6ce;
+        }
+
+        .question-item .q-header {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .question-item .q-number {
+            background: #ede8e2;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.85rem;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .question-item .q-text {
+            color: #1e293b;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            padding-top: 2px;
+        }
+
+        .question-item .q-text .blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px dashed #7c3aed;
+            padding: 0 4px;
+            color: #5b21b6;
+            font-weight: 600;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+            padding-left: 42px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+                padding-left: 0;
+            }
+            .example-box .options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #f0ebe6;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .option-label:hover {
+            border-color: #c084fc;
+            background: #faf8f6;
+        }
+
+        .option-label input[type="radio"] {
+            accent-color: #7c3aed;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option-label.correct {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .option-label.correct input[type="radio"] {
+            accent-color: #10b981;
+        }
+
+        .option-label.wrong {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .option-label.wrong input[type="radio"] {
+            accent-color: #ef4444;
+        }
+
+        .option-label.disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .option-label.disabled:hover {
+            border-color: #f0ebe6;
+            background: white;
+        }
+
+        .option-label .feedback {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .option-label .feedback.correct-text {
+            color: #10b981;
+        }
+
+        .option-label .feedback.wrong-text {
+            color: #ef4444;
+        }
+
+        .result-message {
+            text-align: center;
+            padding: 16px;
+            border-radius: 16px;
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .result-message.show {
+            display: block;
+        }
+
+        .result-message.pass {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .result-message.fail {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: #6d28d9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-reset {
+            display: inline-block;
+            padding: 10px 30px;
+            background: #f0ebe6;
+            color: #1e293b;
+            border: none;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 12px;
+        }
+
+        .btn-reset:hover {
+            background: #e5ddd6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            border-top: 1px solid #f0ebe6;
+            padding-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 18px 16px 30px;
+                border-radius: 20px;
+            }
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            .back-home-wrapper {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .back-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .back-home-btn, .back-strategy-btn {
+                justify-content: center;
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+            .back-home-btn svg, .back-strategy-btn svg {
+                width: 18px;
+                height: 18px;
+            }
+            .tab-btn {
+                padding: 12px 12px;
+                font-size: 0.9rem;
+            }
+            .question-item {
+                padding: 16px;
+            }
+            .options-grid {
+                padding-left: 0;
+            }
+            .step-box {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .unit-badge-top {
+                font-size: 0.75rem;
+                padding: 6px 14px;
+                width: 100%;
+                justify-content: center;
+            }
+            .back-home-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 12px 10px 20px;
+            }
+            .page-header h1 {
+                font-size: 1.3rem;
+            }
+            .tab-btn {
+                padding: 10px 8px;
+                font-size: 0.8rem;
+            }
+            .question-item .q-text {
+                font-size: 0.9rem;
+            }
+            .option-label {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+            .back-home-btn, .back-strategy-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            .back-home-btn svg, .back-strategy-btn svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- ===== BACK BUTTONS - TOP LEFT ===== -->
+    <div class="back-home-wrapper">
+        <div class="back-buttons">
+            <a href="../index.html" class="back-home-btn" title="Quay lại trang chủ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12l9-9 9 9"/>
+                    <path d="M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/>
+                    <path d="M9 21h6"/>
+                </svg>
+                Trang chủ
+            </a>
+            <button class="back-strategy-btn" id="strategyBtn" title="Quay lại danh sách chiến thuật">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"/>
+                    <path d="M12 19l-7-7 7-7"/>
+                </svg>
+                Chiến thuật
+            </button>
+        </div>
+        <div class="unit-badge-top">
+            📂 CĐ1 <span>·</span> Unit 4 <span>·</span> Giới từ
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <div class="page-header">
+        <h1>📘 <span class="highlight">CĐ1 - Unit 4:</span> Giới từ</h1>
+        <div class="subtitle">Chiến thuật làm bài giới từ theo sau tính từ / động từ</div>
+    </div>
+
+    <!-- ===== TABS ===== -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab-theory">📖 Lý thuyết & Từ vựng</button>
+        <button class="tab-btn" data-tab="tab-practice">✏️ Luyện tập (35 câu)</button>
+    </div>
+
+    <!-- ===== TAB 1: LÝ THUYẾT + TỪ VỰNG ===== -->
+    <div id="tab-theory" class="tab-content active-tab theory-content">
+        <p class="desc">
+            <strong>Giới từ</strong> là phần kiến thức quan trọng trong các bài đọc điền từ và trắc nghiệm ngữ pháp. 
+            Học sinh cần nắm chắc các cụm giới từ cố định theo sau tính từ, động từ để làm bài hiệu quả.
+        </p>
+
+        <!-- ===== CHIẾN THUẬT ===== -->
+        <h3 class="section-title"><span class="emoji">⚡</span> Chiến thuật làm bài</h3>
+
+        <div class="step-box">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <strong>Xác định từ cần bổ nghĩa</strong>
+                <p>Xác định động từ/tính từ/danh từ và ý nghĩa cần truyền tải trong câu.</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <strong>Hiểu chức năng của giới từ</strong>
+                <p>Học thuộc/ghi nhớ giới từ theo sau động từ hoặc tính từ. Có thể dịch nghĩa của giới từ để chọn (for: cho, of: của, ...).</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <strong>Chọn đáp án phù hợp</strong>
+                <p>Chọn đáp án chính xác phù hợp với cấu trúc ngữ pháp và ý nghĩa của câu.</p>
+            </div>
+        </div>
+
+        <!-- ===== ÁP DỤNG ===== -->
+        <h3 class="section-title"><span class="emoji">💡</span> Áp dụng vào bài tập mẫu</h3>
+
+        <div class="example-box">
+            <div class="question">
+                When you book your ticket, you can show your social media profile (4) everyone on the plane.
+            </div>
+            <div class="options">
+                <div class="opt wrong">A. for</div>
+                <div class="opt wrong">B. in</div>
+                <div class="opt wrong">C. by</div>
+                <div class="opt correct">D. to ✅</div>
+            </div>
+            <div class="answer">
+                ✅ Đáp án đúng: <strong>D. to</strong><br>
+                <span style="font-weight:400; color:#475569;">
+                    Giải thích: Với động từ "show", cấu trúc "show something to someone" (chỉ cái gì đến/cho ai).
+                </span>
+            </div>
+        </div>
+
+        <!-- ===== KÍNH LÚP TÌM KIẾM TỪ VỰNG ===== -->
+        <h3 class="section-title" style="margin-top:30px;"><span class="emoji">🔍</span> Tra cứu từ vựng giới từ</h3>
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="vocabSearch" placeholder="Nhập từ khóa (ví dụ: afraid, responsible, good...)" autocomplete="off">
+            <button class="clear-search" id="clearSearchBtn">✕</button>
+        </div>
+
+        <!-- Bảng từ vựng giới từ theo sau tính từ (tổng hợp từ file PDF) -->
+        <div class="vocab-table-wrap">
+            <table class="vocab-table" id="vocabTable">
+                <thead>
+                    <tr>
+                        <th>Giới từ</th>
+                        <th>Cụm từ / Tính từ</th>
+                        <th>Nghĩa</th>
+                    </tr>
+                </thead>
+                <tbody id="vocabBody">
+                    <!-- AT -->
+                    <tr><td><span class="prep-tag">AT</span></td><td>angry at st</td><td>tức giận về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>amused at st</td><td>vui vẻ, buồn cười về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>confused at st</td><td>lúng túng với</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>surprised/astonished/amazed at/by st</td><td>ngạc nhiên về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>clever at</td><td>giỏi/khéo léo về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>quick at</td><td>nhanh về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>excellent at</td><td>xuất sắc về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>skillful at</td><td>có kỹ năng về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>glad at st</td><td>vui mừng vì</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>good/bad at</td><td>giỏi/tệ về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>present at</td><td>có mặt ở</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>annoyed at/about st</td><td>khó chịu về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>shocked at</td><td>sững sốt về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>clumsy at</td><td>vụng về về</td></tr>
+                    <tr><td><span class="prep-tag">AT</span></td><td>disappointed at/by st</td><td>thất vọng về</td></tr>
+                    <!-- FOR -->
+                    <tr><td><span class="prep-tag">FOR</span></td><td>available for st/to sb</td><td>có sẵn</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>bad for / good for</td><td>xấu/tốt cho</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>convenient for</td><td>thuận lợi cho</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>difficult for</td><td>khó cho</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>late for</td><td>trễ</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>greedy for</td><td>tham lam</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>grateful (to sb) for st</td><td>biết ơn về</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>helpful/useful for</td><td>có ích/lợi</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>necessary for st</td><td>cần thiết cho</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>perfect for</td><td>hoàn hảo</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>liable for st</td><td>có trách nhiệm pháp lý</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>dangerous for</td><td>nguy hiểm cho</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>famous/well-known for</td><td>nổi tiếng</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>fit for</td><td>thích hợp với</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>thankful (to sb) for st</td><td>biết ơn ai về</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>necessary for sb/st</td><td>cần thiết cho</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>useful for sb/st</td><td>hữu ích cho ai</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>qualified for</td><td>có phẩm chất</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>ready for st</td><td>sẵn sàng cho</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>responsible for st</td><td>có trách nhiệm về</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>suitable for</td><td>thích hợp</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>sorry for/about st</td><td>xin lỗi/lấy làm tiếc</td></tr>
+                    <tr><td><span class="prep-tag">FOR</span></td><td>sufficient for sb/st</td><td>đủ cho</td></tr>
+                    <!-- ON -->
+                    <tr><td><span class="prep-tag">ON</span></td><td>dependent on st/sb</td><td>phụ thuộc vào</td></tr>
+                    <tr><td><span class="prep-tag">ON</span></td><td>intent on st</td><td>tập trung tư tưởng vào</td></tr>
+                    <tr><td><span class="prep-tag">ON</span></td><td>keen on st</td><td>mê cái gì</td></tr>
+                    <tr><td><span class="prep-tag">ON</span></td><td>hooked on</td><td>rất thích thú với</td></tr>
+                    <!-- IN -->
+                    <tr><td><span class="prep-tag">IN</span></td><td>interested in st / V-ing</td><td>quan tâm</td></tr>
+                    <tr><td><span class="prep-tag">IN</span></td><td>involved in st</td><td>dính líu vào</td></tr>
+                    <tr><td><span class="prep-tag">IN</span></td><td>deficient in st</td><td>thiếu hụt</td></tr>
+                    <tr><td><span class="prep-tag">IN</span></td><td>fortunate in st</td><td>may mắn trong</td></tr>
+                    <tr><td><span class="prep-tag">IN</span></td><td>honest in st/sb</td><td>trung thực với</td></tr>
+                    <tr><td><span class="prep-tag">IN</span></td><td>weak in st</td><td>yếu trong</td></tr>
+                    <tr><td><span class="prep-tag">IN</span></td><td>engaged in st</td><td>tham dự, lao vào</td></tr>
+                    <tr><td><span class="prep-tag">IN</span></td><td>experienced in st</td><td>có kinh nghiệm về</td></tr>
+                    <tr><td><span class="prep-tag">IN</span></td><td>absorbed in st</td><td>say sưa, đắm chìm trong</td></tr>
+                    <!-- FROM -->
+                    <tr><td><span class="prep-tag">FROM</span></td><td>different from st</td><td>khác về</td></tr>
+                    <tr><td><span class="prep-tag">FROM</span></td><td>far from sb/st</td><td>xa cách</td></tr>
+                    <tr><td><span class="prep-tag">FROM</span></td><td>safe from st</td><td>an toàn trong</td></tr>
+                    <tr><td><span class="prep-tag">FROM</span></td><td>away from st/sb</td><td>xa cách</td></tr>
+                    <tr><td><span class="prep-tag">FROM</span></td><td>absent from</td><td>vắng mặt ở</td></tr>
+                    <tr><td><span class="prep-tag">FROM</span></td><td>tired from</td><td>mệt mỏi vì</td></tr>
+                    <tr><td><span class="prep-tag">FROM</span></td><td>resulting from st</td><td>do có kết quả</td></tr>
+                    <!-- OF -->
+                    <tr><td><span class="prep-tag">OF</span></td><td>ashamed of</td><td>xấu hổ về</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>afraid of</td><td>sợ, e ngại</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>ahead of</td><td>trước</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>aware of</td><td>có nhận thức</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>capable of</td><td>có khả năng</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>confident of/in/about st</td><td>tin tưởng</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>fond of</td><td>thích</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>full of</td><td>đầy</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>hopeful of/about</td><td>hy vọng</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>wasteful of</td><td>lãng phí</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>independent of</td><td>độc lập</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>nervous of/about st</td><td>lo lắng</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>proud of</td><td>tự hào</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>jealous of</td><td>ganh tị với</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>guilty of</td><td>phạm tội về</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>sick of</td><td>chán nản về</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>suspicious of</td><td>nghi ngờ về</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>tired of</td><td>chán nản với</td></tr>
+                    <tr><td><span class="prep-tag">OF</span></td><td>terrified/scared of</td><td>khiếp sợ về</td></tr>
+                    <!-- ABOUT -->
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>anxious (for sb) about st</td><td>lo ngại cho ai về</td></tr>
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>curious about st</td><td>tò mò về</td></tr>
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>doubtful about st</td><td>hoài nghi về</td></tr>
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>enthusiastic about st</td><td>hào hứng về</td></tr>
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>crazy about st</td><td>quá say mê</td></tr>
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>excited about</td><td>phấn khích</td></tr>
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>worried about st</td><td>lo lắng về</td></tr>
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>uneasy about st</td><td>không thoải mái</td></tr>
+                    <tr><td><span class="prep-tag">ABOUT</span></td><td>joyful about/over</td><td>vui mừng về</td></tr>
+                    <!-- WITH -->
+                    <tr><td><span class="prep-tag">WITH</span></td><td>angry with sb</td><td>giận dỗi ai</td></tr>
+                    <tr><td><span class="prep-tag">WITH</span></td><td>busy with st</td><td>bận với</td></tr>
+                    <tr><td><span class="prep-tag">WITH</span></td><td>consistent with st</td><td>kiên trì với</td></tr>
+                    <tr><td><span class="prep-tag">WITH</span></td><td>contented/satisfied with st</td><td>hài lòng với</td></tr>
+                    <tr><td><span class="prep-tag">WITH</span></td><td>crowded/packed with</td><td>đông đúc, đầy</td></tr>
+                    <tr><td><span class="prep-tag">WITH</span></td><td>patient with st</td><td>kiên trì với</td></tr>
+                    <tr><td><span class="prep-tag">WITH</span></td><td>impressed with/by</td><td>có ấn tượng với</td></tr>
+                    <tr><td><span class="prep-tag">WITH</span></td><td>popular with</td><td>phổ biến, quen thuộc</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="highlight-box">
+            <strong>⭐ Lưu ý quan trọng:</strong><br>
+            • Học thuộc các cụm giới từ theo sau tính từ để làm bài nhanh chóng.<br>
+            • Có thể dùng nghĩa của giới từ để suy luận khi không nhớ chính xác cụm.<br>
+            • Một số tính từ có thể đi với nhiều giới từ khác nhau (ví dụ: angry at / angry with).
+        </div>
+    </div>
+
+    <!-- ===== TAB 2: LUYỆN TẬP ===== -->
+    <div id="tab-practice" class="tab-content">
+        <div class="practice-header">
+            <h2>📝 35 câu trắc nghiệm Giới từ</h2>
+            <div class="score-box">✅ Điểm: <span id="scoreDisplay">0</span>/35</div>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <button class="btn-submit" id="submitBtn">📊 Xem kết quả</button>
+        <div style="text-align: center;">
+            <button class="btn-reset" id="resetBtn">🔄 Làm lại</button>
+        </div>
+        <div id="resultMessage" class="result-message"></div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        Hệ thống từ vựng & chiến thuật ôn thi THPTQG | Ms.Nhi's English Class
+    </footer>
+</div>
+
+<script>
+    // ============= TAB SWITCHING =============
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab');
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            tabContents.forEach(content => {
+                content.classList.remove('active-tab');
+                if (content.id === targetTab) {
+                    content.classList.add('active-tab');
+                }
+            });
+        });
+    });
+
+    // ============= NÚT CHIẾN THUẬT - CHUYỂN VỀ TRANG CHỦ =============
+    document.getElementById('strategyBtn').addEventListener('click', function() {
+        window.location.href = '../index.html?tab=strategy';
+    });
+
+    // ============= KÍNH LÚP TÌM KIẾM TỪ VỰNG =============
+    const searchInput = document.getElementById('vocabSearch');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const vocabRows = document.querySelectorAll('#vocabBody tr');
+
+    function filterVocab() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        let hasVisible = false;
+        vocabRows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            if (text.includes(keyword)) {
+                row.style.display = '';
+                hasVisible = true;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        // Hiển thị nút xóa nếu có từ khóa
+        clearBtn.classList.toggle('visible', keyword.length > 0);
+    }
+
+    searchInput.addEventListener('input', filterVocab);
+
+    clearBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        filterVocab();
+        searchInput.focus();
+    });
+
+    // ============= 35 CÂU HỎI TRẮC NGHIỆM =============
+    const questions = [
+        // Từ file PDF (Question 1-35)
+        { id: 1, text: 'She was ______ winning the award and didn\'t expect to receive it.', options: ['surprised at', 'amazed on', 'astonished with', 'confused from'], correct: 0 },
+        { id: 2, text: 'The new manager is responsible ______ implementing the company\'s latest policies.', options: ['to', 'on', 'for', 'about'], correct: 2 },
+        { id: 3, text: 'The company remains consistent ______ its promise to deliver quality products.', options: ['to', 'with', 'in', 'about'], correct: 1 },
+        { id: 4, text: 'The brochure provides detailed information ______ the upcoming promotional events.', options: ['about', 'on', 'for', 'in'], correct: 0 },
+        { id: 5, text: 'The report highlights how the brand is different ______ its competitors.', options: ['about', 'to', 'with', 'from'], correct: 3 },
+        { id: 6, text: 'Consumers are becoming increasingly aware ______ the ethical practices of companies.', options: ['of', 'about', 'in', 'with'], correct: 0 },
+        { id: 7, text: 'The committee was impressed ______ the candidate\'s presentation.', options: ['with', 'by', 'at', 'for'], correct: 0 },
+        { id: 8, text: 'The company is known ______ its creative and effective marketing strategies.', options: ['with', 'about', 'to', 'for'], correct: 3 },
+        { id: 9, text: 'The company is offering discounts to thank customers ______ their loyalty.', options: ['for', 'to', 'with', 'about'], correct: 0 },
+        { id: 10, text: 'The newly launched website is designed to provide customers ______ a seamless shopping experience.', options: ['for', 'with', 'in', 'about'], correct: 1 },
+        { id: 11, text: 'The event was packed ______ people eager to learn more.', options: ['with', 'in', 'by', 'on'], correct: 0 },
+        { id: 12, text: 'The creative director is deeply absorbed ______ developing new ideas.', options: ['in', 'at', 'on', 'with'], correct: 0 },
+        { id: 13, text: 'He was curious ______ the innovative approaches the agency had suggested.', options: ['in', 'to', 'about', 'on'], correct: 2 },
+        { id: 14, text: 'The company prides itself ______ delivering exceptional customer service.', options: ['on', 'with', 'in', 'about'], correct: 0 },
+        { id: 15, text: 'They were absolutely delighted ______ the results of the final match.', options: ['about', 'with', 'in', 'for'], correct: 1 },
+        { id: 16, text: 'Our team worked tirelessly ______ the development of a new advertisement.', options: ['with', 'in', 'at', 'on'], correct: 3 },
+        { id: 17, text: 'We should all strive ______ excellence in our respective fields.', options: ['for', 'on', 'in', 'to'], correct: 0 },
+        { id: 18, text: 'The ad campaign highlights the importance of being ______ control of your financial future.', options: ['on', 'at', 'in', 'to'], correct: 2 },
+        { id: 19, text: 'The event organizers are collaborating ______ local influencers to promote the brand.', options: ['in', 'with', 'on', 'about'], correct: 1 },
+        { id: 20, text: 'The teacher congratulated the students ______ their excellent performance.', options: ['on', 'about', 'for', 'to'], correct: 0 },
+        { id: 21, text: 'She has always been keen ______ learning new languages.', options: ['in', 'for', 'on', 'about'], correct: 2 },
+        { id: 22, text: 'The keynote speaker emphasized staying ______ top of the latest digital advertising trends.', options: ['in', 'on', 'at', 'with'], correct: 1 },
+        { id: 23, text: 'The promotional video was designed to appeal ______ audiences interested in innovative technology.', options: ['to', 'with', 'for', 'about'], correct: 0 },
+        { id: 24, text: 'The marketing team is experimenting ______ new approaches to digital advertising.', options: ['at', 'in', 'with', 'on'], correct: 2 },
+        { id: 25, text: 'The villagers rely heavily ______ the river for their daily water supply.', options: ['in', 'on', 'about', 'with'], correct: 1 },
+        { id: 26, text: 'The politician was accused ______ embezzling public funds.', options: ['of', 'in', 'with', 'from'], correct: 0 },
+        { id: 27, text: 'She has been absent ______ school for three days because of illness.', options: ['in', 'from', 'at', 'about'], correct: 1 },
+        { id: 28, text: 'The brochure is packed ______ useful tips for customers.', options: ['on', 'in', 'about', 'with'], correct: 3 },
+        { id: 29, text: 'The company is looking for a candidate experienced ______ managing large-scale campaigns.', options: ['with', 'on', 'about', 'in'], correct: 3 },
+        { id: 30, text: 'The event organizers were delighted ______ the positive feedback from attendees.', options: ['with', 'in', 'on', 'for'], correct: 0 },
+        { id: 31, text: 'The team is fully engaged ______ brainstorming creative ideas.', options: ['with', 'on', 'in', 'about'], correct: 2 },
+        { id: 32, text: 'The speaker was enthusiastic ______ presenting new ideas for the product launch.', options: ['to', 'with', 'on', 'about'], correct: 3 },
+        { id: 33, text: 'The advertising agency designed content suitable ______ both domestic and international audiences.', options: ['for', 'about', 'to', 'with'], correct: 0 },
+        { id: 34, text: 'The marketing materials are aimed ______ attracting a younger audience.', options: ['on', 'to', 'in', 'at'], correct: 3 },
+        { id: 35, text: 'The CEO is dedicated ______ improving the company\'s sustainability practices.', options: ['to', 'on', 'for', 'with'], correct: 0 }
+    ];
+
+    let userAnswers = new Array(35).fill(-1);
+    let submitted = false;
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+
+        questions.forEach((q, index) => {
+            const div = document.createElement('div');
+            div.className = 'question-item';
+            div.dataset.index = index;
+
+            let optionsHtml = '';
+            const labels = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, optIndex) => {
+                let className = 'option-label';
+                let feedbackHtml = '';
+
+                if (submitted) {
+                    if (optIndex === q.correct) {
+                        className += ' correct';
+                        feedbackHtml = '<span class="feedback correct-text">✓ Đúng</span>';
+                    } else if (optIndex === userAnswers[index] && optIndex !== q.correct) {
+                        className += ' wrong';
+                        feedbackHtml = '<span class="feedback wrong-text">✗ Sai</span>';
+                    }
+                    if (userAnswers[index] !== -1) {
+                        className += ' disabled';
+                    }
+                }
+
+                const checked = userAnswers[index] === optIndex ? 'checked' : '';
+                const disabled = submitted ? 'disabled' : '';
+
+                optionsHtml += `
+                    <label class="${className}">
+                        <input type="radio" name="q${index}" value="${optIndex}" ${checked} ${disabled}>
+                        <span><strong>${labels[optIndex]}.</strong> ${opt}</span>
+                        ${feedbackHtml}
+                    </label>
+                `;
+            });
+
+            div.innerHTML = `
+                <div class="q-header">
+                    <div class="q-number">${index + 1}</div>
+                    <div class="q-text">
+                        ${q.text.replace('______', '<span class="blank">______</span>')}
+                        ${userAnswers[index] !== -1 && submitted ? (userAnswers[index] === q.correct ? ' ✅' : ' ❌') : ''}
+                    </div>
+                </div>
+                <div class="options-grid">
+                    ${optionsHtml}
+                </div>
+            `;
+
+            if (!submitted) {
+                const radios = div.querySelectorAll('input[type="radio"]');
+                radios.forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        const idx = parseInt(this.name.replace('q', ''));
+                        userAnswers[idx] = parseInt(this.value);
+                        updateScore();
+                    });
+                });
+            }
+
+            container.appendChild(div);
+        });
+    }
+
+    function updateScore() {
+        let score = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] === questions[i].correct) {
+                score++;
+            }
+        }
+        document.getElementById('scoreDisplay').textContent = score;
+        return score;
+    }
+
+    function getScore() {
+        let score = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] === questions[i].correct) {
+                score++;
+            }
+        }
+        return score;
+    }
+
+    function checkAllAnswered() {
+        return userAnswers.every(ans => ans !== -1);
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', function() {
+        if (submitted) return;
+
+        if (!checkAllAnswered()) {
+            const unanswered = userAnswers.filter(ans => ans === -1).length;
+            alert(`Bạn còn ${unanswered} câu chưa trả lời. Vui lòng hoàn thành tất cả!`);
+            return;
+        }
+
+        submitted = true;
+        renderQuestions();
+
+        const score = getScore();
+        document.getElementById('scoreDisplay').textContent = score;
+
+        const resultDiv = document.getElementById('resultMessage');
+        resultDiv.classList.add('show');
+        if (score >= 28) {
+            resultDiv.className = 'result-message show pass';
+            resultDiv.textContent = `🎉 Xuất sắc! Bạn đạt ${score}/35 điểm. Bạn đã nắm vững kiến thức về Giới từ!`;
+        } else if (score >= 21) {
+            resultDiv.className = 'result-message show pass';
+            resultDiv.textContent = `👍 Khá tốt! Bạn đạt ${score}/35 điểm. Hãy ôn lại phần còn thiếu nhé!`;
+        } else {
+            resultDiv.className = 'result-message show fail';
+            resultDiv.textContent = `📖 Bạn đạt ${score}/35 điểm. Hãy xem lại lý thuyết và thử lại nhé!`;
+        }
+
+        this.disabled = true;
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        userAnswers = new Array(35).fill(-1);
+        submitted = false;
+        document.getElementById('submitBtn').disabled = false;
+        document.getElementById('scoreDisplay').textContent = '0';
+        document.getElementById('resultMessage').className = 'result-message';
+        document.getElementById('resultMessage').textContent = '';
+        renderQuestions();
+        document.querySelector('.practice-header').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Khởi tạo
+    renderQuestions();
+</script>
+
+</body>
+</html>
