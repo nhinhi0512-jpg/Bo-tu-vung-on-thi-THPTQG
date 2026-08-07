@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 10: Technology - Từ vựng THPTQG | Cô Quỳnh Nhi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px 16px 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .home-btn:hover {
+            background: #60a5fa;
+            color: #0f172a;
+            border-color: #60a5fa;
+            transform: scale(0.97);
+        }
+
+        .home-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .header-title {
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .header-title span {
+            color: #60a5fa;
+        }
+
+        .header-badge {
+            background: #60a5fa;
+            color: #0f172a;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s ease;
+        }
+
+        .search-wrapper:focus-within {
+            border-color: #60a5fa;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.1);
+        }
+
+        .search-wrapper .search-icon {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .search-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            padding: 8px 0;
+            min-width: 100px;
+        }
+
+        .search-wrapper input::placeholder {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .search-wrapper .clear-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: none;
+        }
+
+        .search-wrapper .clear-btn:hover {
+            color: #f1f5f9;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-wrapper .clear-btn.visible {
+            display: block;
+        }
+
+        .search-result-count {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            flex-shrink: 0;
+        }
+
+        /* ===== MAIN TABS ===== */
+        .main-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .main-tab-btn {
+            padding: 14px 32px;
+            border: 2px solid rgba(96, 165, 250, 0.2);
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-tab-btn:hover {
+            color: #e2e8f0;
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+
+        .main-tab-btn.active {
+            background: #60a5fa;
+            color: #0f172a;
+            border-color: #60a5fa;
+            box-shadow: 0 8px 25px rgba(96, 165, 250, 0.25);
+        }
+
+        .main-tab-content {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .main-tab-content.active-main {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SUB TABS ===== */
+        .sub-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sub-tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sub-tab-btn:hover {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-tab-btn.active {
+            background: #60a5fa;
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(96, 165, 250, 0.2);
+        }
+
+        .sub-tab-btn .icon {
+            font-size: 1.1rem;
+        }
+
+        .sub-tab-content {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .sub-tab-content.active-sub {
+            display: block;
+        }
+
+        /* ===== VOCAB CARD ===== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                border-radius: 28px;
+                padding: 12px 16px;
+            }
+            .main-tab-btn {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+            .sub-tab-btn {
+                padding: 8px 14px;
+                font-size: 0.75rem;
+            }
+            .search-wrapper {
+                padding: 6px 12px;
+            }
+            .search-wrapper input {
+                font-size: 0.85rem;
+            }
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 22px 22px;
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+            border-left: 5px solid #60a5fa;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .vocab-card.hidden {
+            display: none;
+        }
+
+        .vocab-card .word-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vocab-card .word {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .vocab-card .level {
+            font-size: 0.6rem;
+            background: #f1f5f9;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.5px;
+        }
+
+        .vocab-card .ipa {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .vocab-card .meaning {
+            color: #1e293b;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 8px;
+            padding: 8px 14px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .vocab-card .example {
+            color: #475569;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border-left: 3px solid #94a3b8;
+            line-height: 1.5;
+        }
+
+        .vocab-card .example::before {
+            content: "📌 ";
+            font-style: normal;
+        }
+
+        .vocab-card .collocations {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #dbeafe;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #1e3a8a;
+            line-height: 1.6;
+        }
+
+        .vocab-card .collocations::before {
+            content: "🔗 Collocations: ";
+            font-weight: 700;
+        }
+
+        .vocab-card .word-family {
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #e0f2fe;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            color: #0369a1;
+            line-height: 1.7;
+        }
+
+        .vocab-card .word-family::before {
+            content: "📚 Word family: ";
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .vocab-card .word-family .wf-item {
+            display: block;
+            padding: 2px 0;
+        }
+
+        .vocab-card .word-family .wf-item .wf-word {
+            font-weight: 600;
+            color: #0c4a6e;
+        }
+
+        .vocab-card .word-family .wf-item .wf-example {
+            color: #475569;
+            font-style: italic;
+        }
+
+        .vocab-card .pos-tag {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pos-tag.noun { background: #dbeafe; color: #1d4ed8; }
+        .pos-tag.verb { background: #d1fae5; color: #059669; }
+        .pos-tag.adj { background: #fce7f3; color: #be185d; }
+        .pos-tag.adv { background: #fef08a; color: #854d0e; }
+        .pos-tag.phrase { background: #e0e7ff; color: #4338ca; }
+
+        .empty-msg {
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 24px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-left">
+            <a href="../index.html" class="home-btn">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                Trang chủ
+            </a>
+            <div class="header-title">
+                💻 Unit 10: <span>Technology</span>
+            </div>
+        </div>
+        <div class="header-badge">
+            🧠 Từ vựng B2–C2
+        </div>
+    </header>
+
+    <!-- ===== MAIN TABS ===== -->
+    <div class="main-tabs">
+        <button class="main-tab-btn active" data-main="main-test1">
+            📘 TEST 01
+        </button>
+        <button class="main-tab-btn" data-main="main-test2">
+            📗 TEST 02
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ===== MAIN TAB: TEST 01 ===== -->
+    <!-- ========================================================= -->
+    <div id="main-test1" class="main-tab-content active-main">
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" data-search-container="test1">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test1">
+            <button class="clear-btn" data-clear-btn="test1">✕</button>
+            <span class="search-result-count" data-result-count="test1">0/0</span>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="test1-nouns">
+                <span class="icon">🏷️</span> Danh từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-verbs">
+                <span class="icon">⚡</span> Động từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-adj">
+                <span class="icon">🎨</span> Tính từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-adv">
+                <span class="icon">🔹</span> Trạng từ
+            </button>
+        </div>
+
+        <div id="test1-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test1NounGrid"></div></div>
+        <div id="test1-verbs" class="sub-tab-content"><div class="vocab-grid" id="test1VerbGrid"></div></div>
+        <div id="test1-adj" class="sub-tab-content"><div class="vocab-grid" id="test1AdjGrid"></div></div>
+        <div id="test1-adv" class="sub-tab-content"><div class="vocab-grid" id="test1AdvGrid"></div></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ===== MAIN TAB: TEST 02 ===== -->
+    <!-- ========================================================= -->
+    <div id="main-test2" class="main-tab-content">
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" data-search-container="test2">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test2">
+            <button class="clear-btn" data-clear-btn="test2">✕</button>
+            <span class="search-result-count" data-result-count="test2">0/0</span>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="test2-nouns">
+                <span class="icon">🏷️</span> Danh từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-verbs">
+                <span class="icon">⚡</span> Động từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-adj">
+                <span class="icon">🎨</span> Tính từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-adv">
+                <span class="icon">🔹</span> Trạng từ
+            </button>
+        </div>
+
+        <div id="test2-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test2NounGrid"></div></div>
+        <div id="test2-verbs" class="sub-tab-content"><div class="vocab-grid" id="test2VerbGrid"></div></div>
+        <div id="test2-adj" class="sub-tab-content"><div class="vocab-grid" id="test2AdjGrid"></div></div>
+        <div id="test2-adv" class="sub-tab-content"><div class="vocab-grid" id="test2AdvGrid"></div></div>
+    </div>
+
+    <footer>
+        Hệ thống từ vựng chuyên sâu luyện thi THPTQG | Ms.Nhi's English Class<br>
+        Unit 10: Technology
+    </footer>
+</div>
+
+<script>
+    // ================================================================
+    //  DATA: UNIT 10 - TECHNOLOGY (TEST 1 & TEST 2)
+    // ================================================================
+    const vocabularyData = [
+        // ===================== TEST 01 =====================
+        // ---- NOUNS ----
+        { word: "reliance", ipa: "/rɪˈlaɪəns/", meaning: "sự phụ thuộc, sự tin cậy", level: "C1", pos: "noun", test: "test1",
+          example: "Our excessive reliance on smartphones has reduced our ability to remember simple information.",
+          collocations: "heavy reliance on, reliance upon",
+          wordFamily: "rely (v): You can rely on this software.<br>reliable (adj): This network is highly reliable.<br>reliant (adj): He is heavily reliant on his assistant." },
+
+        { word: "autonomy", ipa: "/ɔːˈtɒnəmi/", meaning: "sự tự chủ, quyền tự quyết", level: "C1", pos: "noun", test: "test1",
+          example: "As technology makes decisions for us, we risk losing our personal autonomy.",
+          collocations: "personal autonomy, maintain autonomy",
+          wordFamily: "autonomous (adj): Self-driving cars are autonomous vehicles.<br>autonomously (adv): The robot operates autonomously." },
+
+        { word: "critical thinking", ipa: "/ˌkrɪt.ɪ.kəl ˈθɪŋ.kɪŋ/", meaning: "tư duy phản biện", level: "B2", pos: "noun", test: "test1",
+          example: "Overusing technology for simple tasks can weaken our critical thinking skills.",
+          collocations: "develop critical thinking, lack critical thinking",
+          wordFamily: "think critically (v phr): Students should learn to think critically." },
+
+        { word: "disruption", ipa: "/dɪsˈrʌp.ʃən/", meaning: "sự gián đoạn, sự đảo lộn", level: "C1", pos: "noun", test: "test1",
+          example: "The digital disruption has changed how traditional businesses operate.",
+          collocations: "digital disruption, cause disruption",
+          wordFamily: "disrupt (v): New technologies often disrupt old industries.<br>disruptive (adj): The internet was a disruptive technology." },
+
+        { word: "intuition", ipa: "/ˌɪn.tʃuˈɪʃ.ən/", meaning: "trực giác", level: "C1", pos: "noun", test: "test1",
+          example: "Her intuition told her the device was faulty.",
+          collocations: "intuitive design, intuitive understanding",
+          wordFamily: "intuitive (adj): The new software has an intuitive interface.<br>intuitively (adv): She understood intuitively." },
+
+        { word: "cognition", ipa: "/kɒɡˈnɪʃ.ən/", meaning: "nhận thức", level: "C1", pos: "noun", test: "test1",
+          example: "There are concerns that smart technology might negatively affect human cognition.",
+          collocations: "human cognition, affect cognition",
+          wordFamily: "cognitive (adj): Cognitive abilities are important for learning.<br>cognitively (adv): about cognitive processes" },
+
+        { word: "access", ipa: "/ˈæk.ses/", meaning: "sự tiếp cận, quyền truy cập", level: "B2", pos: "noun", test: "test1",
+          example: "Technology should be accessible to people of all ages and abilities.",
+          collocations: "gain access, internet access, easy access",
+          wordFamily: "accessible (adj): easily accessible<br>accessibility (n): accessibility of the system" },
+
+        // ---- VERBS ----
+        { word: "evolve", ipa: "/ɪˈvɒlv/", meaning: "tiến hóa, phát triển dần dần", level: "B2", pos: "verb", test: "test1",
+          example: "Technology continues to evolve at a rapid pace, changing how we live and work.",
+          collocations: "evolve rapidly, evolve from, constantly evolve",
+          wordFamily: "evolution (n): The evolution of AI is fascinating.<br>evolutionary (adj): These changes are evolutionary." },
+
+        { word: "generate", ipa: "/ˈdʒen.ə.reɪt/", meaning: "tạo ra, sản sinh", level: "B2", pos: "verb", test: "test1",
+          example: "New technologies can generate great benefits for society.",
+          collocations: "generate interest, generate data",
+          wordFamily: "generation (n): The new generation of smartphones is faster." },
+
+        { word: "transform", ipa: "/trænsˈfɔːm/", meaning: "biến đổi, thay đổi hoàn toàn", level: "B2", pos: "verb", test: "test1",
+          example: "Digital technology has transformed almost every aspect of our lives.",
+          collocations: "transform lives, rapidly transform",
+          wordFamily: "transformation (n): This is a digital transformation.<br>transformative (adj): This is a transformative technology." },
+
+        { word: "innovate", ipa: "/ˈɪn.ə.veɪt/", meaning: "đổi mới, sáng tạo", level: "B2", pos: "verb", test: "test1",
+          example: "Companies must innovate to survive in the competitive market.",
+          collocations: "innovate in, constantly innovate",
+          wordFamily: "innovation (n): Technological innovation drives progress.<br>innovative (adj): This is an innovative solution." },
+
+        // ---- ADJECTIVES ----
+        { word: "passive", ipa: "/ˈpæs.ɪv/", meaning: "thụ động, không chủ động", level: "B2", pos: "adj", test: "test1",
+          example: "Relying too much on smart devices can make us more passive in our daily lives.",
+          collocations: "passive user, remain passive",
+          wordFamily: "passively (adv): He passively watched the video without interacting." },
+
+        { word: "innovative", ipa: "/ˈɪn.ə.və.tɪv/", meaning: "có tính đổi mới, sáng tạo", level: "B2", pos: "adj", test: "test1",
+          example: "Innovative apps are being developed to help people manage their mental health.",
+          collocations: "innovative solution, innovative technology",
+          wordFamily: "innovate (v): Companies must innovate to survive.<br>innovation (n): Technological innovation drives progress." },
+
+        { word: "detrimental", ipa: "/ˌdet.rɪˈmen.təl/", meaning: "có hại, gây tổn hại", level: "C1", pos: "adj", test: "test1",
+          example: "Excessive screen time can be detrimental to our mental and physical health.",
+          collocations: "detrimental effect, detrimental to",
+          wordFamily: "detriment (n): Lack of sleep is a detriment to health." },
+
+        { word: "emerging", ipa: "/ɪˈmɜː.dʒɪŋ/", meaning: "đang nổi lên, mới xuất hiện", level: "C1", pos: "adj", test: "test1",
+          example: "We must prepare for the challenges of emerging technologies like artificial intelligence.",
+          collocations: "emerging trend, emerging market",
+          wordFamily: "emerge (v): New problems often emerge with new technology." },
+
+        { word: "intuitive", ipa: "/ɪnˈtʃuː.ɪ.tɪv/", meaning: "trực quan, dễ hiểu, dễ sử dụng", level: "C1", pos: "adj", test: "test1",
+          example: "The new software has an intuitive interface that most users can learn quickly.",
+          collocations: "intuitive design, intuitive understanding",
+          wordFamily: "intuition (n): Her intuition told her the device was faulty.<br>intuitively (adv): She understood intuitively." },
+
+        { word: "perpetual", ipa: "/pəˈpetʃ.u.əl/", meaning: "vĩnh viễn, liên tục không ngừng", level: "C2", pos: "adj", test: "test1",
+          example: "Modern technology creates a perpetual stream of information that can be overwhelming.",
+          collocations: "perpetual change, perpetual motion",
+          wordFamily: "perpetually (adv): He is perpetually checking his phone." },
+
+        { word: "accessible", ipa: "/əkˈses.ə.bəl/", meaning: "có thể tiếp cận, dễ dùng", level: "B2", pos: "adj", test: "test1",
+          example: "Technology should be accessible to people of all ages and abilities.",
+          collocations: "easily accessible, publicly accessible",
+          wordFamily: "access (n/v): You need a password to access the system.<br>accessibility (n): accessibility of the system" },
+
+        // ---- ADVERBS ----
+        { word: "perpetually", ipa: "/pəˈpetʃ.u.ə.li/", meaning: "một cách liên tục, không ngừng", level: "C2", pos: "adv", test: "test1",
+          example: "He is perpetually checking his phone, even during meals.",
+          collocations: "",
+          wordFamily: "perpetual (adj): Modern technology creates a perpetual stream of information." },
+
+        // ===================== TEST 02 =====================
+        // ---- NOUNS ----
+        { word: "addiction", ipa: "/əˈdɪk.ʃən/", meaning: "sự nghiện, chứng nghiện", level: "B2", pos: "noun", test: "test2",
+          example: "Technology addiction can lead to serious mental and physical health issues.",
+          collocations: "technology addiction, behavioural addiction, overcome addiction",
+          wordFamily: "addict (n): He is a social media addict.<br>addicted (adj): Many people are addicted to their smartphones.<br>addictive (adj): Video games can be highly addictive." },
+
+        { word: "cyberbullying", ipa: "/ˈsaɪ.bəˌbʊl.i.ɪŋ/", meaning: "bắt nạt trên mạng, quấy rối trực tuyến", level: "B2", pos: "noun", test: "test2",
+          example: "Cyberbullying has become a serious issue among teenagers worldwide.",
+          collocations: "victim of cyberbullying, prevent cyberbullying",
+          wordFamily: "cyberbully (n/v): She was cyberbullied on social media." },
+
+        { word: "dependency", ipa: "/dɪˈpen.dən.si/", meaning: "sự phụ thuộc, sự lệ thuộc", level: "B2", pos: "noun", test: "test2",
+          example: "Our dependency on digital devices has grown significantly over the last decade.",
+          collocations: "technology dependency, drug dependency, reduce dependency",
+          wordFamily: "dependent (adj): Young people are highly dependent on the internet.<br>depend (v): Our success depends on how we use technology." },
+
+        { word: "multitasking", ipa: "/ˌmʌl.tiˈtɑːs.kɪŋ/", meaning: "làm đa nhiệm, làm nhiều việc cùng lúc", level: "B2", pos: "noun", test: "test2",
+          example: "Multitasking may reduce the quality of work because our brain cannot focus on everything at once.",
+          collocations: "constant multitasking, multitasking ability",
+          wordFamily: "multitask (v): She often multitasks while attending online classes." },
+
+        { word: "interaction", ipa: "/ˌɪn.təˈræk.ʃən/", meaning: "sự tương tác, sự giao tiếp qua lại", level: "B2", pos: "noun", test: "test2",
+          example: "Face-to-face interaction is important for healthy relationships.",
+          collocations: "social interaction, human interaction, online interaction",
+          wordFamily: "interact (v): Young people tend to interact more with technology.<br>interactive (adj): The app provides an interactive learning experience." },
+
+        { word: "exposure", ipa: "/ɪkˈspəʊ.ʒər/", meaning: "sự tiếp xúc, sự phơi nhiễm", level: "B2", pos: "noun", test: "test2",
+          example: "Excessive exposure to screen light can harm the eyes.",
+          collocations: "prolonged exposure, exposure to",
+          wordFamily: "expose (v): Children are exposed to a wide range of information online." },
+
+        { word: "privacy", ipa: "/ˈprɪv.ə.si/", meaning: "sự riêng tư, quyền riêng tư", level: "B2", pos: "noun", test: "test2",
+          example: "The use of AI in education raises concerns about student privacy and data security.",
+          collocations: "protect privacy, privacy concerns, invade privacy",
+          wordFamily: "private (adj): Keep your private information secure online." },
+
+        { word: "manipulation", ipa: "/məˌnɪp.jəˈleɪ.ʃən/", meaning: "sự thao túng, sự điều khiển", level: "C1", pos: "noun", test: "test2",
+          example: "The manipulation of information on social media can influence public opinion.",
+          collocations: "information manipulation, emotional manipulation",
+          wordFamily: "manipulate (v): Social media platforms can manipulate users.<br>manipulative (adj): His manipulative behavior affected the team." },
+
+        { word: "sustainability", ipa: "/səˌsteɪ.nəˈbɪl.ə.ti/", meaning: "tính bền vững", level: "B2", pos: "noun", test: "test2",
+          example: "Sustainability is a key issue in modern tech development.",
+          collocations: "environmental sustainability, sustainable development",
+          wordFamily: "sustainable (adj): Many tech companies invest in sustainable solutions.<br>sustain (v): We must sustain our resources." },
+
+        // ---- VERBS ----
+        { word: "disrupt", ipa: "/dɪsˈrʌpt/", meaning: "phá vỡ, làm gián đoạn, gây đảo lộn", level: "C1", pos: "verb", test: "test2",
+          example: "Constant notifications from social media can disrupt our ability to concentrate.",
+          collocations: "disrupt sleep, disrupt concentration",
+          wordFamily: "disruption (n): The internet caused a major disruption.<br>disruptive (adj): Smartphones have had a disruptive impact." },
+
+        { word: "interact", ipa: "/ˌɪn.təˈrækt/", meaning: "tương tác, giao tiếp qua lại", level: "B2", pos: "verb", test: "test2",
+          example: "Young people tend to interact more with technology than with people in real life.",
+          collocations: "interact with others, social interaction",
+          wordFamily: "interaction (n): Face-to-face interaction is important.<br>interactive (adj): The app provides an interactive learning experience." },
+
+        { word: "expose", ipa: "/ɪkˈspəʊz/", meaning: "tiếp xúc, phơi bày, để lộ", level: "B2", pos: "verb", test: "test2",
+          example: "Children are exposed to a wide range of information from a very young age on the internet.",
+          collocations: "expose to, expose information",
+          wordFamily: "exposure (n): Excessive exposure to screen light can harm the eyes." },
+
+        { word: "manipulate", ipa: "/məˈnɪp.jə.leɪt/", meaning: "thao túng, điều khiển một cách khéo léo", level: "C1", pos: "verb", test: "test2",
+          example: "Social media platforms can manipulate users by showing tailored content to keep them engaged.",
+          collocations: "manipulate data, manipulate emotions",
+          wordFamily: "manipulation (n): The manipulation of information is dangerous.<br>manipulative (adj): His manipulative behavior affected the team." },
+
+        { word: "sustain", ipa: "/səˈsteɪn/", meaning: "duy trì, giữ vững", level: "B2", pos: "verb", test: "test2",
+          example: "We must sustain our resources for future generations.",
+          collocations: "sustain growth, sustain interest",
+          wordFamily: "sustainable (adj): Many tech companies invest in sustainable solutions.<br>sustainability (n): Sustainability is a key issue." },
+
+        // ---- ADJECTIVES ----
+        { word: "addicted", ipa: "/əˈdɪk.tɪd/", meaning: "nghiện, bị lệ thuộc", level: "B2", pos: "adj", test: "test2",
+          example: "Many people are addicted to their smartphones and can't go a day without them.",
+          collocations: "addicted to, become addicted",
+          wordFamily: "addiction (n): Technology addiction can lead to health issues.<br>addict (n): He is a social media addict.<br>addictive (adj): Video games can be highly addictive." },
+
+        { word: "addictive", ipa: "/əˈdɪk.tɪv/", meaning: "gây nghiện", level: "B2", pos: "adj", test: "test2",
+          example: "Video games can be highly addictive, especially for young people.",
+          collocations: "highly addictive, potentially addictive",
+          wordFamily: "addiction (n): Technology addiction can lead to health issues.<br>addict (n): He is a social media addict.<br>addicted (adj): Many people are addicted to their smartphones." },
+
+        { word: "cognitive", ipa: "/ˈkɒɡ.nə.tɪv/", meaning: "thuộc về nhận thức", level: "C1", pos: "adj", test: "test2",
+          example: "Excessive screen time can negatively affect cognitive development in children.",
+          collocations: "cognitive abilities, cognitive development, cognitive function",
+          wordFamily: "cognition (n): Technology may influence human cognition." },
+
+        { word: "unethical", ipa: "/ʌnˈeθ.ɪ.kəl/", meaning: "trái đạo đức, phi đạo đức", level: "C1", pos: "adj", test: "test2",
+          example: "Using AI to generate fake news is considered unethical.",
+          collocations: "unethical behaviour, morally unethical",
+          wordFamily: "ethical (adj): It is ethical to use technology responsibly.<br>ethically (adv): We should use technology ethically." },
+
+        { word: "ethical", ipa: "/ˈeθ.ɪ.kəl/", meaning: "có đạo đức, đúng đắn về mặt luân lý", level: "C1", pos: "adj", test: "test2",
+          example: "It is important to use AI in an ethical way to protect users' rights.",
+          collocations: "ethical standards, ethical use",
+          wordFamily: "ethics (n): The ethics of AI is a growing field.<br>ethically (adv): The company operates ethically." },
+
+        { word: "sustainable", ipa: "/səˈsteɪ.nə.bəl/", meaning: "bền vững, có thể duy trì lâu dài", level: "B2", pos: "adj", test: "test2",
+          example: "Many tech companies are now investing in sustainable solutions to reduce carbon footprints.",
+          collocations: "sustainable technology, sustainable development",
+          wordFamily: "sustain (v): We must sustain our resources.<br>sustainability (n): Sustainability is a key issue." },
+
+        { word: "emotional", ipa: "/ɪˈməʊ.ʃən.əl/", meaning: "thuộc về cảm xúc, tình cảm", level: "B2", pos: "adj", test: "test2",
+          example: "Cyberbullying can cause serious emotional damage to young people.",
+          collocations: "emotional support, emotional well-being",
+          wordFamily: "emotion (n): Technology cannot replace human emotion.<br>emotionally (adv): She felt emotionally drained." },
+
+        // ---- ADVERBS ----
+        { word: "emotionally", ipa: "/ɪˈməʊ.ʃən.ə.li/", meaning: "về mặt cảm xúc, về mặt tình cảm", level: "B2", pos: "adv", test: "test2",
+          example: "She felt emotionally drained after seeing the negative comments online.",
+          collocations: "",
+          wordFamily: "emotional (adj): Cyberbullying can cause serious emotional damage.<br>emotion (n): Technology cannot replace human emotion." },
+
+        { word: "ethically", ipa: "/ˈeθ.ɪ.kəl.i/", meaning: "một cách có đạo đức", level: "C1", pos: "adv", test: "test2",
+          example: "We should use technology ethically to avoid harming others.",
+          collocations: "",
+          wordFamily: "ethical (adj): It is ethical to use technology responsibly.<br>ethics (n): The ethics of AI is a growing field." }
+    ];
+
+    // ================================================================
+    //  RENDER FUNCTIONS
+    // ================================================================
+
+    function renderVocabCards(containerId, data) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        if (data.length === 0) {
+            container.innerHTML = `<div class="empty-msg">📭 Chưa có từ vựng nào trong mục này.</div>`;
+            return;
+        }
+
+        let html = '';
+        data.forEach((item, index) => {
+            const posClass = item.pos === 'noun' ? 'noun' : item.pos === 'verb' ? 'verb' : item.pos === 'adj' ? 'adj' : 'adv';
+            const posLabel = item.pos === 'noun' ? 'Danh từ' : item.pos === 'verb' ? 'Động từ' : item.pos === 'adj' ? 'Tính từ' : 'Trạng từ';
+
+            let wfHtml = '';
+            if (item.wordFamily) {
+                const parts = item.wordFamily.split('<br>');
+                parts.forEach(part => {
+                    if (part.trim()) {
+                        wfHtml += `<span class="wf-item">${part}</span>`;
+                    }
+                });
+            }
+
+            const cardId = `card-${containerId}-${index}`;
+
+            html += `
+                <div class="vocab-card" id="${cardId}" data-word="${item.word.toLowerCase()}" data-meaning="${item.meaning.toLowerCase()}">
+                    <div class="word-row">
+                        <div class="word">${item.word} <span class="level">${item.level}</span></div>
+                        <span class="pos-tag ${posClass}">${posLabel}</span>
+                    </div>
+                    <div class="ipa">${item.ipa}</div>
+                    <div class="meaning">${item.meaning}</div>
+                    <div class="example">${item.example}</div>
+                    ${item.collocations ? `<div class="collocations">${item.collocations}</div>` : ''}
+                    ${item.wordFamily ? `<div class="word-family">${wfHtml}</div>` : ''}
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    // ================================================================
+    //  SEARCH FUNCTIONALITY
+    // ================================================================
+
+    function initSearch(testId) {
+        const container = document.querySelector(`[data-search-container="${testId}"]`);
+        if (!container) return;
+
+        const input = container.querySelector(`[data-search-input="${testId}"]`);
+        const clearBtn = container.querySelector(`[data-clear-btn="${testId}"]`);
+        const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
+
+        const mainContent = document.getElementById(`main-${testId}`);
+        const allCards = mainContent.querySelectorAll('.vocab-card');
+
+        function updateCount(visibleCount, totalCount) {
+            resultCount.textContent = `${visibleCount}/${totalCount}`;
+        }
+
+        function performSearch() {
+            const searchTerm = input.value.toLowerCase().trim();
+            let visibleCount = 0;
+            const totalCount = allCards.length;
+
+            allCards.forEach(card => {
+                const word = card.dataset.word || '';
+                const meaning = card.dataset.meaning || '';
+                const text = word + ' ' + meaning;
+
+                if (searchTerm === '' || text.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (searchTerm !== '') {
+                clearBtn.classList.add('visible');
+            } else {
+                clearBtn.classList.remove('visible');
+            }
+
+            updateCount(visibleCount, totalCount);
+        }
+
+        input.addEventListener('input', performSearch);
+
+        clearBtn.addEventListener('click', function() {
+            input.value = '';
+            performSearch();
+            input.focus();
+        });
+
+        updateCount(allCards.length, allCards.length);
+    }
+
+    // ================================================================
+    //  TAB SWITCHING
+    // ================================================================
+
+    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = this.dataset.main;
+
+            document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.remove('active-main'));
+            document.getElementById(target).classList.add('active-main');
+
+            const mainContent = document.getElementById(target);
+            const firstSubTab = mainContent.querySelector('.sub-tab-btn');
+            if (firstSubTab) {
+                firstSubTab.click();
+            }
+
+            const testId = target.replace('main-', '');
+            const container = document.querySelector(`[data-search-container="${testId}"]`);
+            if (container) {
+                const input = container.querySelector(`[data-search-input="${testId}"]`);
+                const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
+                const mainContent2 = document.getElementById(target);
+                const allCards = mainContent2.querySelectorAll('.vocab-card:not(.hidden)');
+                const totalCards = mainContent2.querySelectorAll('.vocab-card');
+                if (resultCount && input) {
+                    const visibleCount = allCards.length;
+                    resultCount.textContent = `${visibleCount}/${totalCards.length}`;
+                }
+            }
+        });
+    });
+
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = this.dataset.sub;
+
+            const parentMain = this.closest('.main-tab-content');
+            if (!parentMain) return;
+
+            parentMain.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
+            document.getElementById(target).classList.add('active-sub');
+
+            const mainId = parentMain.id;
+            const testId = mainId.replace('main-', '');
+            const container = document.querySelector(`[data-search-container="${testId}"]`);
+            if (container) {
+                const input = container.querySelector(`[data-search-input="${testId}"]`);
+                if (input) {
+                    input.dispatchEvent(new Event('input'));
+                }
+            }
+        });
+    });
+
+    // ================================================================
+    //  INITIALIZE ALL GRIDS
+    // ================================================================
+
+    function initGrids() {
+        // Test 1
+        renderVocabCards('test1NounGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'noun'));
+        renderVocabCards('test1VerbGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'verb'));
+        renderVocabCards('test1AdjGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adj'));
+        renderVocabCards('test1AdvGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adv'));
+
+        // Test 2
+        renderVocabCards('test2NounGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'noun'));
+        renderVocabCards('test2VerbGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'verb'));
+        renderVocabCards('test2AdjGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adj'));
+        renderVocabCards('test2AdvGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adv'));
+
+        setTimeout(() => {
+            initSearch('test1');
+            initSearch('test2');
+        }, 100);
+    }
+
+    initGrids();
+
+    console.log('✅ Unit 10: Technology đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
+</script>
+
+</body>
+</html>
