@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Hệ thống Từ vựng Tiếng Anh | 15 chủ đề trọng tâm | Lớp Tiếng Anh cô Quỳnh Nhi</title>
+    <title>Hệ thống Từ vựng Tiếng Anh Luyện Thi THPTQG | Ms.Nhi's English Class</title>
     <style>
         * {
             margin: 0;
@@ -324,23 +324,14 @@
             transform: scale(0.97);
         }
 
-        .coming-soon {
-            text-align: center;
-            padding: 80px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 48px;
-            margin: 40px 0;
+        .btn-strategy {
+            background: #c084fc;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
-        .coming-soon h3 {
-            font-size: 2rem;
-            color: #c084fc;
-            margin-bottom: 16px;
-        }
-
-        .coming-soon p {
-            color: #cbd5e6;
-            font-size: 1.1rem;
+        .btn-strategy:hover {
+            background: #a78bfa;
         }
 
         footer {
@@ -376,13 +367,13 @@
 <body>
 <div class="container">
     <div class="hero">
-        <h1>BỘ TỪ VỰNG ÔN THI THPTQG</h1>
-        <div class="subtitle">15 chủ đề trọng tâm bám sát format đề thi</div>
+        <h1>HỆ THỐNG KIẾN THỨC ÔN THI THPTQG</h1>
+        <div class="subtitle">CẨM NANG TỪ VỰNG & CHIẾN THUẬT LÀM BÀI</div>
     </div>
 
     <div class="tabs-container">
-        <button class="tab-btn active" data-tab="tab-b2">📘 15 chủ đề trọng tâm</button>
-        <button class="tab-btn" data-tab="tab-advanced">🚀 Advanced Level</button>
+        <button class="tab-btn active" data-tab="tab-b2">📘 15 chủ đề từ vựng trọng tâm</button>
+        <button class="tab-btn" data-tab="tab-strategy">🎯 Chiến thuật làm bài theo chuyên đề</button>
     </div>
 
     <!-- TAB 1: 15 chủ đề trọng tâm -->
@@ -621,18 +612,242 @@
         </div>
     </div>
 
-    <!-- TAB 2: ADVANCED LEVEL -->
-    <div id="tab-advanced" class="tab-content">
-        <div class="coming-soon">
-            <h3>✨ Advanced Level ✨</h3>
-            <p>Chuyên sâu từ vựng C1 - C2 học thuật, báo chí, và chuyên ngành</p>
-            <p style="margin-top: 16px; font-size: 0.95rem;">📌 Nội dung đang được xây dựng - Sẽ cập nhật các chủ đề nâng cao như:</p>
-            <p style="margin-top: 12px; color: #c084fc;">📖 Academic Writing | 📊 Data Analysis | ⚖️ Legal English | 💼 Business Collocations | 🧠 Psychology & Neuroscience</p>
+    <!-- TAB 2: CHIẾN THUẬT LÀM BÀI THEO CHUYÊN ĐỀ -->
+    <div id="tab-strategy" class="tab-content">
+        <!-- Thanh tìm kiếm cho tab chiến thuật -->
+        <div class="search-card">
+            <input type="text" id="strategySearchInput" placeholder="🔍 Tìm bài học ... (ví dụ: Word form, Lượng từ, Đọc hiểu)" autocomplete="off">
+            <button id="strategySearchBtn">Tìm kiếm</button>
+        </div>
+        <div id="strategySearchResults" class="result-area" style="display: none;"></div>
+
+        <div class="grid" id="strategyGrid">
+            <!-- CĐ1: Unit 1 - Word form -->
+            <div class="card" data-unit="CĐ1-Unit1" data-unit-name="Word form" data-chuyende="CĐ1">
+                <div class="card-header" style="background: linear-gradient(125deg, #7c3aed, #a78bfa);">
+                    <h2>CĐ1 - Unit 1: Word form</h2>
+                    <p>Chuyên đề 1: Đọc điền quảng cáo</p>
+                    <div class="badge">Từ loại</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật nhận biết và biến đổi từ loại trong bài đọc điền quảng cáo.</div>
+                    <div class="btn-group">
+                        <a href="CĐ1/Unit 1.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ1: Unit 2 - Trật tự từ -->
+            <div class="card" data-unit="CĐ1-Unit2" data-unit-name="Trật tự từ" data-chuyende="CĐ1">
+                <div class="card-header" style="background: linear-gradient(125deg, #8b5cf6, #a78bfa);">
+                    <h2>CĐ1 - Unit 2: Trật tự từ</h2>
+                    <p>Chuyên đề 1: Đọc điền quảng cáo</p>
+                    <div class="badge">Word order</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật xác định trật tự từ đúng trong câu và đoạn văn quảng cáo.</div>
+                    <div class="btn-group">
+                        <a href="CĐ1/Unit 2.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ1: Unit 3 - Rút gọn mệnh đề quan hệ -->
+            <div class="card" data-unit="CĐ1-Unit3" data-unit-name="Rút gọn mệnh đề quan hệ" data-chuyende="CĐ1">
+                <div class="card-header" style="background: linear-gradient(125deg, #9b59b6, #c084fc);">
+                    <h2>CĐ1 - Unit 3: Rút gọn mệnh đề quan hệ</h2>
+                    <p>Chuyên đề 1: Đọc điền quảng cáo</p>
+                    <div class="badge">Reduced relative clauses</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật nhận biết và rút gọn mệnh đề quan hệ trong bài đọc.</div>
+                    <div class="btn-group">
+                        <a href="CĐ1/Unit 3.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ1: Unit 4 - Giới từ và cụm giới từ -->
+            <div class="card" data-unit="CĐ1-Unit4" data-unit-name="Giới từ và cụm giới từ" data-chuyende="CĐ1">
+                <div class="card-header" style="background: linear-gradient(125deg, #8e44ad, #b07cd8);">
+                    <h2>CĐ1 - Unit 4: Giới từ và cụm giới từ</h2>
+                    <p>Chuyên đề 1: Đọc điền quảng cáo</p>
+                    <div class="badge">Prepositions</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật sử dụng giới từ và cụm giới từ chính xác trong bài đọc.</div>
+                    <div class="btn-group">
+                        <a href="CĐ1/Unit 4.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ1: Unit 5 - Collocations -->
+            <div class="card" data-unit="CĐ1-Unit5" data-unit-name="Collocations" data-chuyende="CĐ1">
+                <div class="card-header" style="background: linear-gradient(125deg, #a569bd, #c39bd3);">
+                    <h2>CĐ1 - Unit 5: Collocations</h2>
+                    <p>Chuyên đề 1: Đọc điền quảng cáo</p>
+                    <div class="badge">Cụm từ kết hợp</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật nhận biết và sử dụng các cụm từ kết hợp thông dụng.</div>
+                    <div class="btn-group">
+                        <a href="CĐ1/Unit 5.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ1: Unit 6 - Ving/to/V -->
+            <div class="card" data-unit="CĐ1-Unit6" data-unit-name="V-ing/to V" data-chuyende="CĐ1">
+                <div class="card-header" style="background: linear-gradient(125deg, #b07cd8, #c9a7d8);">
+                    <h2>CĐ1 - Unit 6: V-ing/to V</h2>
+                    <p>Chuyên đề 1: Đọc điền quảng cáo</p>
+                    <div class="badge">Verb forms</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật phân biệt và sử dụng V-ing, to V và V nguyên thể.</div>
+                    <div class="btn-group">
+                        <a href="CĐ1/Unit 6.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ2: Unit 7 - Lượng từ -->
+            <div class="card" data-unit="CĐ2-Unit7" data-unit-name="Lượng từ" data-chuyende="CĐ2">
+                <div class="card-header" style="background: linear-gradient(125deg, #dc2626, #ef4444);">
+                    <h2>CĐ2 - Unit 7: Lượng từ</h2>
+                    <p>Chuyên đề 2: Đọc điền từ rơi</p>
+                    <div class="badge">Quantifiers</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật sử dụng lượng từ trong bài đọc điền từ rơi.</div>
+                    <div class="btn-group">
+                        <a href="CĐ2/Unit 7.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ2: Unit 8 - Cụm động từ -->
+            <div class="card" data-unit="CĐ2-Unit8" data-unit-name="Cụm động từ" data-chuyende="CĐ2">
+                <div class="card-header" style="background: linear-gradient(125deg, #e74c3c, #f1948a);">
+                    <h2>CĐ2 - Unit 8: Cụm động từ</h2>
+                    <p>Chuyên đề 2: Đọc điền từ rơi</p>
+                    <div class="badge">Phrasal verbs</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật nhận biết và sử dụng cụm động từ trong bài đọc.</div>
+                    <div class="btn-group">
+                        <a href="CĐ2/Unit 8.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ2: Unit 9 - Cụm giới từ -->
+            <div class="card" data-unit="CĐ2-Unit9" data-unit-name="Cụm giới từ" data-chuyende="CĐ2">
+                <div class="card-header" style="background: linear-gradient(125deg, #f39c12, #f5b041);">
+                    <h2>CĐ2 - Unit 9: Cụm giới từ</h2>
+                    <p>Chuyên đề 2: Đọc điền từ rơi</p>
+                    <div class="badge">Prepositional phrases</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật sử dụng cụm giới từ trong bài đọc điền từ rơi.</div>
+                    <div class="btn-group">
+                        <a href="CĐ2/Unit 9.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ2: Unit 10 - Từ vựng -->
+            <div class="card" data-unit="CĐ2-Unit10" data-unit-name="Từ vựng" data-chuyende="CĐ2">
+                <div class="card-header" style="background: linear-gradient(125deg, #f1c40f, #f7dc6f);">
+                    <h2>CĐ2 - Unit 10: Từ vựng</h2>
+                    <p>Chuyên đề 2: Đọc điền từ rơi</p>
+                    <div class="badge">Vocabulary</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật mở rộng và lựa chọn từ vựng phù hợp trong bài đọc.</div>
+                    <div class="btn-group">
+                        <a href="CĐ2/Unit 10.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ3: Unit 11 - Đọc điền khuyết thông tin -->
+            <div class="card" data-unit="CĐ3-Unit11" data-unit-name="Đọc điền khuyết thông tin" data-chuyende="CĐ3">
+                <div class="card-header" style="background: linear-gradient(125deg, #0891b2, #06b6d4);">
+                    <h2>CĐ3 - Unit 11: Đọc điền khuyết thông tin</h2>
+                    <p>Chuyên đề 3: Đọc điền khuyết thông tin</p>
+                    <div class="badge">Cloze test</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật làm bài đọc điền khuyết thông tin, phân tích dạng câu hỏi và cách tiếp cận.</div>
+                    <div class="btn-group">
+                        <a href="CĐ3/Unit 11.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ4: Unit 12 - Sắp xếp đoạn văn -->
+            <div class="card" data-unit="CĐ4-Unit12" data-unit-name="Sắp xếp đoạn văn" data-chuyende="CĐ4">
+                <div class="card-header" style="background: linear-gradient(125deg, #ea580c, #f97316);">
+                    <h2>CĐ4 - Unit 12: Sắp xếp đoạn văn</h2>
+                    <p>Chuyên đề 4: Sắp xếp đoạn hội thoại/lá thư/đoạn văn</p>
+                    <div class="badge">Sentence arrangement</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">Chiến thuật sắp xếp đoạn hội thoại, lá thư, đoạn văn theo trật tự logic.</div>
+                    <div class="btn-group">
+                        <a href="CĐ4/Unit 12.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ5: Unit 13 (dạng 1-5) -->
+            <div class="card" data-unit="CĐ5-Unit13a" data-unit-name="Đọc hiểu - Dạng 1-5" data-chuyende="CĐ5">
+                <div class="card-header" style="background: linear-gradient(125deg, #1e3a8a, #3b82f6);">
+                    <h2>CĐ5 - Unit 13: Đọc hiểu (Dạng 1-5)</h2>
+                    <p>Chuyên đề 5: Đọc hiểu</p>
+                    <div class="badge">Dạng 1: Đồng nghĩa, trái nghĩa</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">
+                        <strong>Dạng 1:</strong> Tìm từ đồng nghĩa, trái nghĩa<br>
+                        <strong>Dạng 2:</strong> Thông tin không được đề cập<br>
+                        <strong>Dạng 3:</strong> Đại từ chỉ định (reference)<br>
+                        <strong>Dạng 4:</strong> Diễn giải (paraphrasing)<br>
+                        <strong>Dạng 5:</strong> Thông tin đúng (true)
+                    </div>
+                    <div class="btn-group">
+                        <a href="CĐ5/Unit 13-1.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CĐ5: Unit 13 (dạng 6-10) -->
+            <div class="card" data-unit="CĐ5-Unit13b" data-unit-name="Đọc hiểu - Dạng 6-10" data-chuyende="CĐ5">
+                <div class="card-header" style="background: linear-gradient(125deg, #1a5276, #2e86c1);">
+                    <h2>CĐ5 - Unit 13: Đọc hiểu (Dạng 6-10)</h2>
+                    <p>Chuyên đề 5: Đọc hiểu</p>
+                    <div class="badge">Dạng 6: Xác định đoạn chứa thông tin</div>
+                </div>
+                <div class="card-body">
+                    <div class="desc">
+                        <strong>Dạng 6:</strong> Xác định đoạn chứa thông tin<br>
+                        <strong>Dạng 7:</strong> Chèn câu vào bài đọc<br>
+                        <strong>Dạng 8:</strong> Tóm tắt đoạn<br>
+                        <strong>Dạng 9:</strong> Suy luận<br>
+                        <strong>Dạng 10:</strong> Tìm ý chính
+                    </div>
+                    <div class="btn-group">
+                        <a href="CĐ5/Unit 13-2.html" class="btn btn-strategy">Xem</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <footer>
-        Hệ thống từ vựng chuyên sâu từ trình độ B2 đến C2 | Ms.Nhi's English Class<br>
+        Ms.Nhi's English Class<br>
     </footer>
 </div>
 
@@ -657,12 +872,12 @@
         });
     });
 
-    // ============= TÌM KIẾM BÀI HỌC =============
+    // ============= TÌM KIẾM BÀI HỌC (TAB 1) =============
     const searchInput = document.getElementById('unitSearchInput');
     const searchBtn = document.getElementById('searchBtn');
     const resultDiv = document.getElementById('searchResults');
     const unitGrid = document.getElementById('unitGrid');
-    const allCards = document.querySelectorAll('.card[data-unit]');
+    const allCards = document.querySelectorAll('#unitGrid .card[data-unit]');
 
     // Danh sách tất cả bài học để tìm kiếm
     const unitData = [
@@ -739,7 +954,7 @@
         let resultsHtml = `<div class="close-search"><span id="closeSearchBtnResult">Đóng</span></div>`;
         matchedUnits.forEach(item => {
             // Tìm card tương ứng để lấy link
-            const card = document.querySelector(`.card[data-unit="${item.unit}"]`);
+            const card = document.querySelector(`#unitGrid .card[data-unit="${item.unit}"]`);
             const link = card ? card.querySelector('.btn-theory').getAttribute('href') : '#';
             
             resultsHtml += `
@@ -760,7 +975,7 @@
         if (closeBtn) closeBtn.onclick = closeSearchBox;
     }
 
-    // Gắn sự kiện cho nút tìm kiếm
+    // Gắn sự kiện cho nút tìm kiếm TAB 1
     if (searchBtn) {
         searchBtn.addEventListener('click', performSearch);
     }
@@ -768,10 +983,127 @@
         searchInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') performSearch();
         });
-        // Xóa tìm kiếm khi input rỗng
         searchInput.addEventListener('input', function() {
             if (this.value.trim() === '') {
                 closeSearchBox();
+            }
+        });
+    }
+
+    // ============= TÌM KIẾM BÀI HỌC (TAB 2: CHIẾN THUẬT) =============
+    const strategySearchInput = document.getElementById('strategySearchInput');
+    const strategySearchBtn = document.getElementById('strategySearchBtn');
+    const strategyResultDiv = document.getElementById('strategySearchResults');
+    const strategyGrid = document.getElementById('strategyGrid');
+    const strategyCards = document.querySelectorAll('#strategyGrid .card[data-unit]');
+
+    // Danh sách bài học chiến thuật
+    const strategyUnitData = [
+        { unit: 'CĐ1-Unit1', name: 'Word form', chuyende: 'CĐ1', description: 'Chiến thuật nhận biết và biến đổi từ loại trong bài đọc điền quảng cáo.' },
+        { unit: 'CĐ1-Unit2', name: 'Trật tự từ', chuyende: 'CĐ1', description: 'Chiến thuật xác định trật tự từ đúng trong câu và đoạn văn quảng cáo.' },
+        { unit: 'CĐ1-Unit3', name: 'Rút gọn mệnh đề quan hệ', chuyende: 'CĐ1', description: 'Chiến thuật nhận biết và rút gọn mệnh đề quan hệ trong bài đọc.' },
+        { unit: 'CĐ1-Unit4', name: 'Giới từ và cụm giới từ', chuyende: 'CĐ1', description: 'Chiến thuật sử dụng giới từ và cụm giới từ chính xác trong bài đọc.' },
+        { unit: 'CĐ1-Unit5', name: 'Collocations', chuyende: 'CĐ1', description: 'Chiến thuật nhận biết và sử dụng các cụm từ kết hợp thông dụng.' },
+        { unit: 'CĐ1-Unit6', name: 'V-ing/to V', chuyende: 'CĐ1', description: 'Chiến thuật phân biệt và sử dụng V-ing, to V và V nguyên thể.' },
+        { unit: 'CĐ2-Unit7', name: 'Lượng từ', chuyende: 'CĐ2', description: 'Chiến thuật sử dụng lượng từ trong bài đọc điền từ rơi.' },
+        { unit: 'CĐ2-Unit8', name: 'Cụm động từ', chuyende: 'CĐ2', description: 'Chiến thuật nhận biết và sử dụng cụm động từ trong bài đọc.' },
+        { unit: 'CĐ2-Unit9', name: 'Cụm giới từ', chuyende: 'CĐ2', description: 'Chiến thuật sử dụng cụm giới từ trong bài đọc điền từ rơi.' },
+        { unit: 'CĐ2-Unit10', name: 'Từ vựng', chuyende: 'CĐ2', description: 'Chiến thuật mở rộng và lựa chọn từ vựng phù hợp trong bài đọc.' },
+        { unit: 'CĐ3-Unit11', name: 'Đọc điền khuyết thông tin', chuyende: 'CĐ3', description: 'Chiến thuật làm bài đọc điền khuyết thông tin, phân tích dạng câu hỏi và cách tiếp cận.' },
+        { unit: 'CĐ4-Unit12', name: 'Sắp xếp đoạn văn', chuyende: 'CĐ4', description: 'Chiến thuật sắp xếp đoạn hội thoại, lá thư, đoạn văn theo trật tự logic.' },
+        { unit: 'CĐ5-Unit13a', name: 'Đọc hiểu - Dạng 1-5', chuyende: 'CĐ5', description: 'Chiến thuật làm các dạng: đồng nghĩa/trái nghĩa, thông tin không được đề cập, đại từ chỉ định, diễn giải, thông tin đúng.' },
+        { unit: 'CĐ5-Unit13b', name: 'Đọc hiểu - Dạng 6-10', chuyende: 'CĐ5', description: 'Chiến thuật làm các dạng: xác định đoạn chứa thông tin, chèn câu, tóm tắt đoạn, suy luận, tìm ý chính.' }
+    ];
+
+    function closeStrategySearchBox() {
+        if (strategyResultDiv) {
+            strategyResultDiv.style.display = "none";
+            strategyResultDiv.innerHTML = "";
+        }
+        if (strategySearchInput) strategySearchInput.value = "";
+        // Hiện lại tất cả các card
+        strategyCards.forEach(card => {
+            card.style.display = 'flex';
+        });
+    }
+
+    function performStrategySearch() {
+        if (!strategySearchInput || !strategyResultDiv) return;
+        
+        const keyword = strategySearchInput.value.trim().toLowerCase();
+        
+        if (keyword === "") {
+            closeStrategySearchBox();
+            return;
+        }
+
+        // Lọc các bài học phù hợp
+        const matchedUnits = strategyUnitData.filter(item =>
+            item.unit.toLowerCase().includes(keyword) ||
+            item.name.toLowerCase().includes(keyword) ||
+            item.chuyende.toLowerCase().includes(keyword) ||
+            item.description.toLowerCase().includes(keyword)
+        );
+
+        // Nếu có kết quả, ẩn grid và hiển thị kết quả tìm kiếm
+        if (matchedUnits.length === 0) {
+            // Ẩn tất cả card
+            strategyCards.forEach(card => {
+                card.style.display = 'none';
+            });
+            
+            strategyResultDiv.style.display = "block";
+            strategyResultDiv.innerHTML = `
+                <div class="close-search"><span id="closeStrategySearchBtnNoResult">Đóng</span></div>
+                <div class="no-result">Không tìm thấy bài học "${strategySearchInput.value}". Hãy thử từ khóa khác nhé!</div>
+            `;
+            const closeBtn = document.getElementById('closeStrategySearchBtnNoResult');
+            if (closeBtn) closeBtn.onclick = closeStrategySearchBox;
+            return;
+        }
+
+        // Ẩn tất cả card
+        strategyCards.forEach(card => {
+            card.style.display = 'none';
+        });
+
+        // Hiển thị kết quả
+        let resultsHtml = `<div class="close-search"><span id="closeStrategySearchBtnResult">Đóng</span></div>`;
+        matchedUnits.forEach(item => {
+            // Tìm card tương ứng để lấy link
+            const card = document.querySelector(`#strategyGrid .card[data-unit="${item.unit}"]`);
+            const link = card ? card.querySelector('.btn-strategy').getAttribute('href') : '#';
+            const displayName = card ? card.querySelector('.card-header h2').textContent : item.name;
+            
+            resultsHtml += `
+                <div class="result-card" onclick="window.location.href='${link}'">
+                    <a href="${link}">
+                        <strong>${displayName}</strong>
+                        <div class="unit-topic">📂 ${item.chuyende}</div>
+                        <div class="unit-desc">${item.description}</div>
+                    </a>
+                </div>
+            `;
+        });
+        
+        strategyResultDiv.style.display = "block";
+        strategyResultDiv.innerHTML = resultsHtml;
+        
+        const closeBtn = document.getElementById('closeStrategySearchBtnResult');
+        if (closeBtn) closeBtn.onclick = closeStrategySearchBox;
+    }
+
+    // Gắn sự kiện cho nút tìm kiếm TAB 2
+    if (strategySearchBtn) {
+        strategySearchBtn.addEventListener('click', performStrategySearch);
+    }
+    if (strategySearchInput) {
+        strategySearchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performStrategySearch();
+        });
+        strategySearchInput.addEventListener('input', function() {
+            if (this.value.trim() === '') {
+                closeStrategySearchBox();
             }
         });
     }
