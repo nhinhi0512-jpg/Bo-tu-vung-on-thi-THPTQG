@@ -1107,6 +1107,24 @@
             }
         });
     }
+
+    // ============= XỬ LÝ CHUYỂN TAB TỪ URL =============
+    // Đọc tham số URL và mở tab tương ứng
+    window.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const tabParam = urlParams.get('tab');
+        
+        if (tabParam === 'strategy') {
+            // Tìm nút tab chiến thuật và click vào nó
+            const strategyTab = document.querySelector('.tab-btn[data-tab="tab-strategy"]');
+            if (strategyTab) {
+                strategyTab.click();
+            }
+            // Xóa parameter trên URL để không bị lưu lại
+            const newUrl = window.location.pathname;
+            window.history.replaceState({}, document.title, newUrl);
+        }
+    });
 </script>
 
 </body>
