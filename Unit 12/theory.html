@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 12: Traveling - Từ vựng THPTQG | Cô Quỳnh Nhi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px 16px 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .home-btn:hover {
+            background: #fbbf24;
+            color: #0f172a;
+            border-color: #fbbf24;
+            transform: scale(0.97);
+        }
+
+        .home-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .header-title {
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .header-title span {
+            color: #fcd34d;
+        }
+
+        .header-badge {
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s ease;
+        }
+
+        .search-wrapper:focus-within {
+            border-color: #fbbf24;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.1);
+        }
+
+        .search-wrapper .search-icon {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .search-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            padding: 8px 0;
+            min-width: 100px;
+        }
+
+        .search-wrapper input::placeholder {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .search-wrapper .clear-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: none;
+        }
+
+        .search-wrapper .clear-btn:hover {
+            color: #f1f5f9;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-wrapper .clear-btn.visible {
+            display: block;
+        }
+
+        .search-result-count {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            flex-shrink: 0;
+        }
+
+        /* ===== MAIN TABS ===== */
+        .main-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .main-tab-btn {
+            padding: 14px 32px;
+            border: 2px solid rgba(251, 191, 36, 0.2);
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-tab-btn:hover {
+            color: #e2e8f0;
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .main-tab-btn.active {
+            background: #fbbf24;
+            color: #0f172a;
+            border-color: #fbbf24;
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.25);
+        }
+
+        .main-tab-content {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .main-tab-content.active-main {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SUB TABS ===== */
+        .sub-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sub-tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sub-tab-btn:hover {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-tab-btn.active {
+            background: #fbbf24;
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2);
+        }
+
+        .sub-tab-btn .icon {
+            font-size: 1.1rem;
+        }
+
+        .sub-tab-content {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .sub-tab-content.active-sub {
+            display: block;
+        }
+
+        /* ===== VOCAB CARD ===== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                border-radius: 28px;
+                padding: 12px 16px;
+            }
+            .main-tab-btn {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+            .sub-tab-btn {
+                padding: 8px 14px;
+                font-size: 0.75rem;
+            }
+            .search-wrapper {
+                padding: 6px 12px;
+            }
+            .search-wrapper input {
+                font-size: 0.85rem;
+            }
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 22px 22px;
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+            border-left: 5px solid #fbbf24;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .vocab-card.hidden {
+            display: none;
+        }
+
+        .vocab-card .word-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vocab-card .word {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .vocab-card .level {
+            font-size: 0.6rem;
+            background: #f1f5f9;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.5px;
+        }
+
+        .vocab-card .ipa {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .vocab-card .meaning {
+            color: #1e293b;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 8px;
+            padding: 8px 14px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .vocab-card .example {
+            color: #475569;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border-left: 3px solid #94a3b8;
+            line-height: 1.5;
+        }
+
+        .vocab-card .example::before {
+            content: "📌 ";
+            font-style: normal;
+        }
+
+        .vocab-card .collocations {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #fef3c7;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #92400e;
+            line-height: 1.6;
+        }
+
+        .vocab-card .collocations::before {
+            content: "🔗 Collocations: ";
+            font-weight: 700;
+        }
+
+        .vocab-card .word-family {
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #e0f2fe;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            color: #0369a1;
+            line-height: 1.7;
+        }
+
+        .vocab-card .word-family::before {
+            content: "📚 Word family: ";
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .vocab-card .word-family .wf-item {
+            display: block;
+            padding: 2px 0;
+        }
+
+        .vocab-card .word-family .wf-item .wf-word {
+            font-weight: 600;
+            color: #0c4a6e;
+        }
+
+        .vocab-card .word-family .wf-item .wf-example {
+            color: #475569;
+            font-style: italic;
+        }
+
+        .vocab-card .pos-tag {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pos-tag.noun { background: #dbeafe; color: #1d4ed8; }
+        .pos-tag.verb { background: #d1fae5; color: #059669; }
+        .pos-tag.adj { background: #fce7f3; color: #be185d; }
+        .pos-tag.adv { background: #fef08a; color: #854d0e; }
+        .pos-tag.phrase { background: #e0e7ff; color: #4338ca; }
+
+        .empty-msg {
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 24px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-left">
+            <a href="../index.html" class="home-btn">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                Trang chủ
+            </a>
+            <div class="header-title">
+                🌍 Unit 12: <span>Traveling</span>
+            </div>
+        </div>
+        <div class="header-badge">
+            🧠 Từ vựng B2–C1
+        </div>
+    </header>
+
+    <!-- ===== MAIN TABS ===== -->
+    <div class="main-tabs">
+        <button class="main-tab-btn active" data-main="main-test1">
+            📘 TEST 01
+        </button>
+        <button class="main-tab-btn" data-main="main-test2">
+            📗 TEST 02
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ===== MAIN TAB: TEST 01 ===== -->
+    <!-- ========================================================= -->
+    <div id="main-test1" class="main-tab-content active-main">
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" data-search-container="test1">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test1">
+            <button class="clear-btn" data-clear-btn="test1">✕</button>
+            <span class="search-result-count" data-result-count="test1">0/0</span>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="test1-nouns">
+                <span class="icon">🏷️</span> Danh từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-verbs">
+                <span class="icon">⚡</span> Động từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-adj">
+                <span class="icon">🎨</span> Tính từ
+            </button>
+        </div>
+
+        <div id="test1-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test1NounGrid"></div></div>
+        <div id="test1-verbs" class="sub-tab-content"><div class="vocab-grid" id="test1VerbGrid"></div></div>
+        <div id="test1-adj" class="sub-tab-content"><div class="vocab-grid" id="test1AdjGrid"></div></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ===== MAIN TAB: TEST 02 ===== -->
+    <!-- ========================================================= -->
+    <div id="main-test2" class="main-tab-content">
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" data-search-container="test2">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test2">
+            <button class="clear-btn" data-clear-btn="test2">✕</button>
+            <span class="search-result-count" data-result-count="test2">0/0</span>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="test2-nouns">
+                <span class="icon">🏷️</span> Danh từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-verbs">
+                <span class="icon">⚡</span> Động từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-adj">
+                <span class="icon">🎨</span> Tính từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-phrases">
+                <span class="icon">🔗</span> Cụm từ
+            </button>
+        </div>
+
+        <div id="test2-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test2NounGrid"></div></div>
+        <div id="test2-verbs" class="sub-tab-content"><div class="vocab-grid" id="test2VerbGrid"></div></div>
+        <div id="test2-adj" class="sub-tab-content"><div class="vocab-grid" id="test2AdjGrid"></div></div>
+        <div id="test2-phrases" class="sub-tab-content"><div class="vocab-grid" id="test2PhraseGrid"></div></div>
+    </div>
+
+    <footer>
+        Hệ thống từ vựng chuyên sâu luyện thi THPTQG | Ms.Nhi's English Class<br>
+        Unit 12: Traveling
+    </footer>
+</div>
+
+<script>
+    // ================================================================
+    //  DATA: UNIT 12 - TRAVELING (TEST 1 & TEST 2)
+    //  Từ đã có ở Unit 9 và Unit 11 sẽ không được lặp lại
+    // ================================================================
+    const vocabularyData = [
+        // ===================== TEST 01 =====================
+        // ---- NOUNS ----
+        { word: "ecotourism", ipa: "/ˈiː.koʊ.tʊr.ɪ.zəm/", meaning: "du lịch sinh thái", level: "B2", pos: "noun", test: "test1",
+          example: "Ecotourism offers travelers a new way to connect with nature through forest walks and wildlife watching.",
+          collocations: "promote ecotourism, sustainable ecotourism, ecotourism destination",
+          wordFamily: "eco-friendly (adj): thân thiện với môi trường<br>ecology (n): sinh thái học" },
+        { word: "wildlife", ipa: "/ˈwaɪld.laɪf/", meaning: "động vật hoang dã", level: "B2", pos: "noun", test: "test1",
+          example: "Ecotourism includes activities like wildlife watching in protected areas.",
+          collocations: "wildlife watching, wildlife conservation, wildlife habitat",
+          wordFamily: "wild (adj): hoang dã" },
+        { word: "impact", ipa: "/ˈɪm.pækt/", meaning: "tác động, ảnh hưởng", level: "B2", pos: "noun", test: "test1",
+          example: "Tourists are now more conscious of the impact their presence may cause.",
+          collocations: "have an impact on, environmental impact, significant impact",
+          wordFamily: "impact (v): tác động" },
+        { word: "ecosystem", ipa: "/ˈiː.koʊ.sɪs.təm/", meaning: "hệ sinh thái", level: "B2", pos: "noun", test: "test1",
+          example: "Ecotourism encourages tourists not to disturb local ecosystems.",
+          collocations: "local ecosystem, marine ecosystem, fragile ecosystem",
+          wordFamily: "ecological (adj): thuộc về sinh thái" },
+        { word: "pollution", ipa: "/pəˈluː.ʃən/", meaning: "sự ô nhiễm", level: "B2", pos: "noun", test: "test1",
+          example: "Instead of contributing to pollution, ecotourism helps spread awareness.",
+          collocations: "environmental pollution, air pollution, reduce pollution",
+          wordFamily: "pollute (v): làm ô nhiễm<br>polluted (adj): bị ô nhiễm<br>pollutant (n): chất gây ô nhiễm" },
+        { word: "awareness", ipa: "/əˈweə.nəs/", meaning: "sự nhận thức, ý thức", level: "B2", pos: "noun", test: "test1",
+          example: "Ecotourism helps spread awareness and respect for the environment.",
+          collocations: "raise awareness, environmental awareness, public awareness",
+          wordFamily: "aware (adj): nhận thức<br>unaware (adj): không nhận thức" },
+        { word: "landmark", ipa: "/ˈlænd.mɑːrk/", meaning: "địa danh nổi tiếng, công trình kiến trúc", level: "B2", pos: "noun", test: "test1",
+          example: "Virtual tours allow people to enjoy famous landmarks without flying.",
+          collocations: "famous landmark, historical landmark, visit landmarks",
+          wordFamily: "landmark (adj): mang tính bước ngoặt" },
+        { word: "expense", ipa: "/ɪkˈspens/", meaning: "chi phí", level: "B2", pos: "noun", test: "test1",
+          example: "Virtual tours help cut down on travel expenses and time.",
+          collocations: "travel expenses, living expenses, cut down on expenses",
+          wordFamily: "expensive (adj): đắt đỏ<br>expenditure (n): sự chi tiêu" },
+        { word: "exploration", ipa: "/ˌek.spləˈreɪ.ʃən/", meaning: "sự khám phá", level: "B2", pos: "noun", test: "test1",
+          example: "Virtual travel offers a safer form of exploration for many people.",
+          collocations: "space exploration, cultural exploration, exploration of new places",
+          wordFamily: "explore (v): khám phá<br>explorer (n): nhà thám hiểm" },
+        { word: "preservation", ipa: "/ˌprez.əˈveɪ.ʃən/", meaning: "sự bảo tồn", level: "C1", pos: "noun", test: "test1",
+          example: "Cultural tourism plays an important role in helping communities preserve their heritage.",
+          collocations: "cultural preservation, environmental preservation, heritage preservation",
+          wordFamily: "preserve (v): bảo tồn<br>preserved (adj): được bảo tồn" },
+        { word: "heritage", ipa: "/ˈher.ɪ.tɪdʒ/", meaning: "di sản", level: "B2", pos: "noun", test: "test1",
+          example: "Cultural tourism helps local communities preserve and promote their heritage.",
+          collocations: "cultural heritage, world heritage site, heritage preservation",
+          wordFamily: "hereditary (adj): di truyền" },
+        { word: "curiosity", ipa: "/ˌkjʊə.riˈɒs.ə.ti/", meaning: "sự tò mò, sự ham hiểu biết", level: "B2", pos: "noun", test: "test1",
+          example: "VR field trips can spark students' curiosity about geography and history.",
+          collocations: "spark curiosity, satisfy curiosity, natural curiosity",
+          wordFamily: "curious (adj): tò mò<br>curiously (adv): một cách tò mò" },
+        { word: "empathy", ipa: "/ˈem.pə.θi/", meaning: "sự đồng cảm", level: "C1", pos: "noun", test: "test1",
+          example: "Students learn the value of empathy and open-mindedness when traveling.",
+          collocations: "feel empathy, show empathy, lack empathy",
+          wordFamily: "empathetic (adj): đồng cảm" },
+        { word: "open-mindedness", ipa: "/ˌəʊ.pənˈmaɪn.dɪd.nəs/", meaning: "sự cởi mở, tư tưởng khoáng đạt", level: "C1", pos: "noun", test: "test1",
+          example: "Travel helps students develop open-mindedness and empathy.",
+          collocations: "value of open-mindedness, promote open-mindedness",
+          wordFamily: "open-minded (adj): cởi mở<br>close-minded (adj): bảo thủ" },
+        { word: "boost", ipa: "/buːst/", meaning: "sự thúc đẩy, tăng cường", level: "B2", pos: "noun", test: "test1",
+          example: "Cultural tourism provides an economic boost by encouraging visitors to spend money.",
+          collocations: "economic boost, boost confidence, major boost",
+          wordFamily: "boost (v): thúc đẩy<br>booster (n): người/vật thúc đẩy" },
+        { word: "itinerary", ipa: "/aɪˈtɪn.ər.ə.ri/", meaning: "hành trình, lộ trình", level: "C1", pos: "noun", test: "test1",
+          example: "Sharing your itinerary with a trusted adult is a good way to stay safe.",
+          collocations: "travel itinerary, detailed itinerary, plan an itinerary",
+          wordFamily: "" },
+
+        // ---- VERBS ----
+        { word: "define", ipa: "/dɪˈfaɪn/", meaning: "xác định, định nghĩa", level: "B2", pos: "verb", test: "test1",
+          example: "Cultural tourism helps visitors appreciate the stories that define a community.",
+          collocations: "define a community, define identity, clearly defined",
+          wordFamily: "definition (n): sự định nghĩa<br>definite (adj): rõ ràng" },
+        { word: "navigate", ipa: "/ˈnæv.ɪ.ɡeɪt/", meaning: "điều hướng, tìm đường", level: "B2", pos: "verb", test: "test1",
+          example: "Teenagers navigate new cities or countries on their own.",
+          collocations: "navigate a city, navigate through challenges, navigate the system",
+          wordFamily: "navigation (n): sự điều hướng<br>navigator (n): hoa tiêu" },
+        { word: "acquire", ipa: "/əˈkwaɪər/", meaning: "tiếp thu, đạt được (kỹ năng)", level: "B2", pos: "verb", test: "test1",
+          example: "Teenagers acquire valuable life skills when traveling alone.",
+          collocations: "acquire skills, acquire knowledge, acquire experience",
+          wordFamily: "acquisition (n): sự tiếp thu" },
+        { word: "transform", ipa: "/trænsˈfɔːm/", meaning: "biến đổi, thay đổi hoàn toàn", level: "B2", pos: "verb", test: "test1",
+          example: "Travel can transform your perspective on the world.",
+          collocations: "transform lives, transform perception, transform a space",
+          wordFamily: "transformation (n): sự biến đổi<br>transformative (adj): có tính thay đổi" },
+
+        // ---- ADJECTIVES ----
+        { word: "conscious", ipa: "/ˈkɒn.ʃəs/", meaning: "có ý thức, nhận thức được", level: "B2", pos: "adj", test: "test1",
+          example: "Tourists are now more conscious of the impact their presence may cause.",
+          collocations: "conscious of, environmentally conscious, become conscious",
+          wordFamily: "consciousness (n): sự nhận thức<br>unconsciously (adv): một cách vô thức" },
+        { word: "virtual", ipa: "/ˈvɜː.tʃu.əl/", meaning: "ảo (thực tế ảo)", level: "B2", pos: "adj", test: "test1",
+          example: "With virtual tours, people can enjoy famous landmarks without flying.",
+          collocations: "virtual tour, virtual reality, virtual classroom",
+          wordFamily: "virtually (adv): gần như, về mặt ảo" },
+        { word: "enriching", ipa: "/ɪnˈrɪtʃ.ɪŋ/", meaning: "giàu có, phong phú, mang lại giá trị", level: "C1", pos: "adj", test: "test1",
+          example: "Cultural tourism offers a unique and enriching experience.",
+          collocations: "enriching experience, enriching journey, culturally enriching",
+          wordFamily: "enrich (v): làm giàu, làm phong phú<br>enrichment (n): sự làm giàu" },
+        { word: "transformative", ipa: "/trænsˈfɔː.mə.tɪv/", meaning: "có tính thay đổi, mang tính chuyển đổi", level: "C1", pos: "adj", test: "test1",
+          example: "Cultural tourism can be an eye-opening and transformative experience.",
+          collocations: "transformative experience, transformative power",
+          wordFamily: "transform (v): biến đổi<br>transformation (n): sự biến đổi" },
+        { word: "interconnected", ipa: "/ˌɪn.tə.kəˈnek.tɪd/", meaning: "liên kết với nhau, có mối quan hệ", level: "C1", pos: "adj", test: "test1",
+          example: "Empathy is essential for thriving in today's interconnected world.",
+          collocations: "interconnected world, interconnected system, globally interconnected",
+          wordFamily: "interconnect (v): kết nối với nhau<br>connection (n): sự kết nối" },
+        { word: "diverse", ipa: "/daɪˈvɜːs/", meaning: "đa dạng", level: "B2", pos: "adj", test: "test1",
+          example: "Cultural tourism helps maintain the rich and diverse cultural landscape.",
+          collocations: "diverse culture, diverse background, diverse landscape",
+          wordFamily: "diversity (n): sự đa dạng<br>diversify (v): đa dạng hóa" },
+        { word: "unfamiliar", ipa: "/ˌʌn.fəˈmɪl.i.ər/", meaning: "không quen thuộc, lạ lẫm", level: "B2", pos: "adj", test: "test1",
+          example: "Teenagers may face safety concerns in unfamiliar places.",
+          collocations: "unfamiliar place, unfamiliar surroundings, unfamiliar with",
+          wordFamily: "familiar (adj): quen thuộc<br>familiarity (n): sự quen thuộc" },
+        { word: "appropriate", ipa: "/əˈprəʊ.pri.ət/", meaning: "phù hợp, thích hợp", level: "B2", pos: "adj", test: "test1",
+          example: "Parents can help teenagers choose appropriate destinations.",
+          collocations: "appropriate destination, appropriate behavior, highly appropriate",
+          wordFamily: "appropriately (adv): một cách phù hợp<br>appropriateness (n): sự phù hợp" },
+
+        // ===================== TEST 02 =====================
+        // ---- NOUNS ----
+        { word: "limestone", ipa: "/ˈlaɪm.stəʊn/", meaning: "đá vôi", level: "B2", pos: "noun", test: "test2",
+          example: "Ha Long Bay is famous for its limestone cliffs and unique geological value.",
+          collocations: "limestone cliffs, limestone caves, limestone formation",
+          wordFamily: "" },
+        { word: "regulation", ipa: "/ˌreɡ.jəˈleɪ.ʃən/", meaning: "quy định, quy tắc", level: "B2", pos: "noun", test: "test2",
+          example: "Authorities have introduced stricter regulations to protect the bay.",
+          collocations: "strict regulations, government regulations, environmental regulations",
+          wordFamily: "regulate (v): điều chỉnh<br>regulatory (adj): thuộc về quy định" },
+        { word: "discovery", ipa: "/dɪˈskʌv.ər.i/", meaning: "sự khám phá, điều được khám phá", level: "B2", pos: "noun", test: "test2",
+          example: "Students can make exciting discoveries when exploring their hometowns.",
+          collocations: "make a discovery, scientific discovery, exciting discovery",
+          wordFamily: "discover (v): khám phá<br>discoverer (n): người khám phá" },
+        { word: "overuse", ipa: "/ˌəʊ.vəˈjuːz/", meaning: "sự sử dụng quá mức", level: "C1", pos: "noun", test: "test2",
+          example: "Exploring lesser-known places helps protect tourist spots from overuse.",
+          collocations: "protect from overuse, prevent overuse, overuse of resources",
+          wordFamily: "overuse (v): sử dụng quá nhiều" },
+        { word: "self-reliance", ipa: "/ˌself.rɪˈlaɪ.əns/", meaning: "sự tự lực, tính tự lập", level: "C1", pos: "noun", test: "test2",
+          example: "Travel experiences foster greater self-reliance, confidence, and emotional intelligence.",
+          collocations: "foster self-reliance, develop self-reliance, sense of self-reliance",
+          wordFamily: "self-reliant (adj): tự lực" },
+        { word: "adaptability", ipa: "/əˌdæp.təˈbɪl.ə.ti/", meaning: "khả năng thích nghi", level: "C1", pos: "noun", test: "test2",
+          example: "Travel helps students develop independence, adaptability, and resilience.",
+          collocations: "develop adaptability, demonstrate adaptability, high adaptability",
+          wordFamily: "adapt (v): thích nghi<br>adaptable (adj): có thể thích nghi<br>adaptation (n): sự thích nghi" },
+        { word: "resilience", ipa: "/rɪˈzɪl.i.əns/", meaning: "khả năng phục hồi, sự kiên cường", level: "C1", pos: "noun", test: "test2",
+          example: "Travel helps students develop resilience and emotional intelligence.",
+          collocations: "build resilience, demonstrate resilience, mental resilience",
+          wordFamily: "resilient (adj): có khả năng phục hồi" },
+        { word: "emotional intelligence", ipa: "/ɪˈməʊ.ʃən.əl ɪnˈtel.ɪ.dʒəns/", meaning: "trí tuệ cảm xúc", level: "C1", pos: "noun", test: "test2",
+          example: "Travel experiences foster self-reliance, confidence, and emotional intelligence.",
+          collocations: "develop emotional intelligence, high emotional intelligence",
+          wordFamily: "emotional (adj): thuộc cảm xúc<br>intelligent (adj): thông minh" },
+        { word: "worldview", ipa: "/ˈwɜːld.vjuː/", meaning: "thế giới quan, cách nhìn nhận về thế giới", level: "C1", pos: "noun", test: "test2",
+          example: "Experiencing new perspectives can alter students' worldview.",
+          collocations: "alter worldview, broaden worldview, shape worldview",
+          wordFamily: "view (n/v): quan điểm<br>world (n): thế giới" },
+        { word: "maturity", ipa: "/məˈtʃʊə.rə.ti/", meaning: "sự trưởng thành", level: "B2", pos: "noun", test: "test2",
+          example: "Each trip offers a unique opportunity to learn lessons in maturity.",
+          collocations: "reach maturity, emotional maturity, show maturity",
+          wordFamily: "mature (adj/v): trưởng thành<br>immature (adj): non nớt" },
+        { word: "commitment", ipa: "/kəˈmɪt.mənt/", meaning: "sự cam kết, sự tận tâm", level: "B2", pos: "noun", test: "test2",
+          example: "Travel helps individuals develop a commitment to lifelong learning.",
+          collocations: "make a commitment, strong commitment, lifelong commitment",
+          wordFamily: "commit (v): cam kết<br>committed (adj): tận tâm" },
+        { word: "overtourism", ipa: "/ˌəʊ.vəˈtʊə.rɪ.zəm/", meaning: "tình trạng quá tải du lịch", level: "C1", pos: "noun", test: "test2",
+          example: "Overtourism leads to overcrowding, pollution, and the loss of local culture.",
+          collocations: "overtourism problem, address overtourism, overtourism crisis",
+          wordFamily: "over- (prefix): quá mức<br>tourism (n): du lịch" },
+        { word: "overcrowding", ipa: "/ˌəʊ.vəˈkraʊ.dɪŋ/", meaning: "sự quá đông, tình trạng quá tải", level: "B2", pos: "noun", test: "test2",
+          example: "Overcrowding at tourist destinations leads to pollution and cultural loss.",
+          collocations: "overcrowding problem, prevent overcrowding, overcrowding in cities",
+          wordFamily: "overcrowd (v): làm quá đông<br>overcrowded (adj): quá đông" },
+        { word: "resident", ipa: "/ˈrez.ɪ.dənt/", meaning: "cư dân", level: "B2", pos: "noun", test: "test2",
+          example: "Residents may face increased living costs due to overtourism.",
+          collocations: "local residents, permanent resident, residents of a city",
+          wordFamily: "reside (v): cư trú<br>residence (n): nơi cư trú<br>residential (adj): thuộc về khu dân cư" },
+        { word: "mindset", ipa: "/ˈmaɪnd.set/", meaning: "tư duy, cách suy nghĩ", level: "C1", pos: "noun", test: "test2",
+          example: "It's crucial to adopt a 'green tourism' mindset.",
+          collocations: "adopt a mindset, shift mindset, positive mindset",
+          wordFamily: "mind (n): tâm trí<br>set (v/n): đặt, bộ" },
+        { word: "cap", ipa: "/kæp/", meaning: "giới hạn (số lượng), mức trần", level: "C1", pos: "noun", test: "test2",
+          example: "Pompeii has introduced a daily cap of 20,000 visitors to protect its ruins.",
+          collocations: "daily cap, visitor cap, impose a cap",
+          wordFamily: "cap (v): giới hạn" },
+
+        // ---- VERBS ----
+        { word: "safeguard", ipa: "/ˈseɪf.ɡɑːd/", meaning: "bảo vệ, bảo đảm an toàn", level: "C1", pos: "verb", test: "test2",
+          example: "Limiting visitor numbers helps safeguard the natural beauty of the islands.",
+          collocations: "safeguard the environment, safeguard heritage, safeguard future",
+          wordFamily: "safeguard (n): sự bảo vệ" },
+        { word: "incorporate", ipa: "/ɪnˈkɔː.pə.reɪt/", meaning: "tích hợp, bao gồm", level: "C1", pos: "verb", test: "test2",
+          example: "Schools can incorporate eco-friendly travel lessons into their curricula.",
+          collocations: "incorporate into, incorporate lessons, incorporate feedback",
+          wordFamily: "incorporation (n): sự tích hợp" },
+
+        // ---- ADJECTIVES ----
+        { word: "breathtaking", ipa: "/ˈbreθˌteɪ.kɪŋ/", meaning: "ngoạn mục, đẹp đến nghẹt thở", level: "B2", pos: "adj", test: "test2",
+          example: "Ha Long Bay is known for its breathtaking limestone cliffs.",
+          collocations: "breathtaking view, breathtaking scenery, breathtaking beauty",
+          wordFamily: "breathtakingly (adv): một cách ngoạn mục" },
+        { word: "geological", ipa: "/ˌdʒiː.əˈlɒdʒ.ɪ.kəl/", meaning: "thuộc về địa chất", level: "C1", pos: "adj", test: "test2",
+          example: "Ha Long Bay is recognized for its unique geological value.",
+          collocations: "geological value, geological formation, geological features",
+          wordFamily: "geology (n): địa chất học<br>geologically (adv): về mặt địa chất" },
+        { word: "fragile", ipa: "/ˈfrædʒ.aɪl/", meaning: "mong manh, dễ bị tổn thương", level: "B2", pos: "adj", test: "test2",
+          example: "Careless activities are threatening the bay's fragile ecosystem.",
+          collocations: "fragile ecosystem, fragile environment, fragile state",
+          wordFamily: "fragility (n): sự mong manh" },
+        { word: "drastic", ipa: "/ˈdræs.tɪk/", meaning: "quyết liệt, mạnh mẽ", level: "B2", pos: "adj", test: "test2",
+          example: "Authorities have begun to take drastic actions to address these challenges.",
+          collocations: "drastic action, drastic measures, drastic change",
+          wordFamily: "drastically (adv): một cách quyết liệt" },
+        { word: "iconic", ipa: "/aɪˈkɒn.ɪk/", meaning: "mang tính biểu tượng", level: "C1", pos: "adj", test: "test2",
+          example: "Ha Long Bay is an iconic symbol of Vietnam.",
+          collocations: "iconic symbol, iconic landmark, iconic image",
+          wordFamily: "icon (n): biểu tượng<br>iconically (adv): một cách mang tính biểu tượng" },
+        { word: "stunning", ipa: "/ˈstʌn.ɪŋ/", meaning: "tuyệt đẹp, ngoạn mục", level: "B2", pos: "adj", test: "test2",
+          example: "There are small towns and nature spots that are truly stunning.",
+          collocations: "stunning view, stunning scenery, stunning beauty",
+          wordFamily: "stun (v): làm sửng sốt<br>stunningly (adv): một cách tuyệt đẹp" },
+        { word: "invaluable", ipa: "/ɪnˈvæl.ju.ə.bəl/", meaning: "vô giá, quý báu", level: "C1", pos: "adj", test: "test2",
+          example: "Traveling provides students with invaluable opportunities to learn.",
+          collocations: "invaluable experience, invaluable opportunity, invaluable contribution",
+          wordFamily: "value (n/v): giá trị<br>valuable (adj): có giá trị<br>valueless (adj): vô giá trị" },
+        { word: "sustainable", ipa: "/səˈsteɪ.nə.bəl/", meaning: "bền vững", level: "B2", pos: "adj", test: "test2",
+          example: "Controlling visitor numbers can lead to more sustainable tourism.",
+          collocations: "sustainable tourism, sustainable development, sustainable practices",
+          wordFamily: "sustain (v): duy trì<br>sustainability (n): sự bền vững<br>sustainably (adv): một cách bền vững" },
+
+        // ---- PHRASES ----
+        { word: "cut down on", ipa: "/kʌt daʊn ɒn/", meaning: "cắt giảm (chi phí, thời gian)", level: "B2", pos: "phrase", test: "test2",
+          example: "Virtual tours help cut down on travel expenses and time.",
+          collocations: "cut down on expenses, cut down on sugar, cut down on waste",
+          wordFamily: "" },
+        { word: "regardless of", ipa: "/rɪˈɡɑːd.ləs ɒv/", meaning: "bất kể, không phụ thuộc vào", level: "B2", pos: "phrase", test: "test2",
+          example: "Virtual travel helps students experience cultures regardless of their location.",
+          collocations: "regardless of age, regardless of background, regardless of cost",
+          wordFamily: "regard (v/n): coi là, sự quan tâm" },
+        { word: "in addition to", ipa: "/ɪn əˈdɪʃ.ən tuː/", meaning: "ngoài ra, thêm vào đó", level: "B2", pos: "phrase", test: "test2",
+          example: "In addition to helping the economy, exploring lesser-known places protects crowded spots.",
+          collocations: "in addition to doing, in addition to something",
+          wordFamily: "addition (n): sự thêm vào<br>additional (adj): bổ sung" },
+        { word: "build up", ipa: "/bɪld ʌp/", meaning: "xây dựng, tăng cường dần dần", level: "B2", pos: "phrase", test: "test2",
+          example: "Schools can help build up awareness of cultural heritage in lesser-known areas.",
+          collocations: "build up awareness, build up confidence, build up strength",
+          wordFamily: "build (v): xây dựng<br>building (n): tòa nhà" },
+        { word: "dispersed tourism", ipa: "/dɪˈspɜːst ˈtʊə.rɪ.zəm/", meaning: "du lịch phân tán", level: "C1", pos: "phrase", test: "test2",
+          example: "Encouraging dispersed tourism helps reduce pressure on heavily visited areas.",
+          collocations: "promote dispersed tourism, dispersed tourism strategy",
+          wordFamily: "disperse (v): phân tán<br>dispersion (n): sự phân tán" }
+    ];
+
+    // ================================================================
+    //  RENDER FUNCTIONS
+    // ================================================================
+
+    function renderVocabCards(containerId, data) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        if (data.length === 0) {
+            container.innerHTML = `<div class="empty-msg">📭 Chưa có từ vựng nào trong mục này.</div>`;
+            return;
+        }
+
+        let html = '';
+        data.forEach((item, index) => {
+            const posClass = item.pos === 'noun' ? 'noun' : item.pos === 'verb' ? 'verb' : item.pos === 'adj' ? 'adj' : 'phrase';
+            const posLabel = item.pos === 'noun' ? 'Danh từ' : item.pos === 'verb' ? 'Động từ' : item.pos === 'adj' ? 'Tính từ' : 'Cụm từ';
+
+            let wfHtml = '';
+            if (item.wordFamily) {
+                const parts = item.wordFamily.split('<br>');
+                parts.forEach(part => {
+                    if (part.trim()) {
+                        wfHtml += `<span class="wf-item">${part}</span>`;
+                    }
+                });
+            }
+
+            html += `
+                <div class="vocab-card" id="card-${containerId}-${index}" data-word="${item.word.toLowerCase()}" data-meaning="${item.meaning.toLowerCase()}">
+                    <div class="word-row">
+                        <div class="word">${item.word} <span class="level">${item.level}</span></div>
+                        <span class="pos-tag ${posClass}">${posLabel}</span>
+                    </div>
+                    <div class="ipa">${item.ipa}</div>
+                    <div class="meaning">${item.meaning}</div>
+                    <div class="example">${item.example}</div>
+                    ${item.collocations ? `<div class="collocations">${item.collocations}</div>` : ''}
+                    ${item.wordFamily ? `<div class="word-family">${wfHtml}</div>` : ''}
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    // ================================================================
+    //  SEARCH FUNCTIONALITY
+    // ================================================================
+
+    function initSearch(testId) {
+        const container = document.querySelector(`[data-search-container="${testId}"]`);
+        if (!container) return;
+
+        const input = container.querySelector(`[data-search-input="${testId}"]`);
+        const clearBtn = container.querySelector(`[data-clear-btn="${testId}"]`);
+        const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
+
+        const mainContent = document.getElementById(`main-${testId}`);
+        const allCards = mainContent.querySelectorAll('.vocab-card');
+
+        function updateCount(visibleCount, totalCount) {
+            resultCount.textContent = `${visibleCount}/${totalCount}`;
+        }
+
+        function performSearch() {
+            const searchTerm = input.value.toLowerCase().trim();
+            let visibleCount = 0;
+            const totalCount = allCards.length;
+
+            allCards.forEach(card => {
+                const word = card.dataset.word || '';
+                const meaning = card.dataset.meaning || '';
+                const text = word + ' ' + meaning;
+
+                if (searchTerm === '' || text.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (searchTerm !== '') {
+                clearBtn.classList.add('visible');
+            } else {
+                clearBtn.classList.remove('visible');
+            }
+
+            updateCount(visibleCount, totalCount);
+        }
+
+        input.addEventListener('input', performSearch);
+
+        clearBtn.addEventListener('click', function() {
+            input.value = '';
+            performSearch();
+            input.focus();
+        });
+
+        updateCount(allCards.length, allCards.length);
+    }
+
+    // ================================================================
+    //  TAB SWITCHING
+    // ================================================================
+
+    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = this.dataset.main;
+
+            document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.remove('active-main'));
+            document.getElementById(target).classList.add('active-main');
+
+            const mainContent = document.getElementById(target);
+            const firstSubTab = mainContent.querySelector('.sub-tab-btn');
+            if (firstSubTab) {
+                firstSubTab.click();
+            }
+
+            const testId = target.replace('main-', '');
+            const container = document.querySelector(`[data-search-container="${testId}"]`);
+            if (container) {
+                const input = container.querySelector(`[data-search-input="${testId}"]`);
+                const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
+                const mainContent2 = document.getElementById(target);
+                const allCards = mainContent2.querySelectorAll('.vocab-card:not(.hidden)');
+                const totalCards = mainContent2.querySelectorAll('.vocab-card');
+                if (resultCount && input) {
+                    const visibleCount = allCards.length;
+                    resultCount.textContent = `${visibleCount}/${totalCards.length}`;
+                }
+            }
+        });
+    });
+
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = this.dataset.sub;
+
+            const parentMain = this.closest('.main-tab-content');
+            if (!parentMain) return;
+
+            parentMain.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
+            document.getElementById(target).classList.add('active-sub');
+
+            const mainId = parentMain.id;
+            const testId = mainId.replace('main-', '');
+            const container = document.querySelector(`[data-search-container="${testId}"]`);
+            if (container) {
+                const input = container.querySelector(`[data-search-input="${testId}"]`);
+                if (input) {
+                    input.dispatchEvent(new Event('input'));
+                }
+            }
+        });
+    });
+
+    // ================================================================
+    //  INITIALIZE ALL GRIDS
+    // ================================================================
+
+    function initGrids() {
+        renderVocabCards('test1NounGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'noun'));
+        renderVocabCards('test1VerbGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'verb'));
+        renderVocabCards('test1AdjGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adj'));
+
+        renderVocabCards('test2NounGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'noun'));
+        renderVocabCards('test2VerbGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'verb'));
+        renderVocabCards('test2AdjGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adj'));
+        renderVocabCards('test2PhraseGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'phrase'));
+
+        setTimeout(() => {
+            initSearch('test1');
+            initSearch('test2');
+        }, 100);
+    }
+
+    initGrids();
+
+    console.log('✅ Unit 12: Traveling đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
+</script>
+
+</body>
+</html>
