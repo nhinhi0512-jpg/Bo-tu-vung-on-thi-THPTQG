@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 11: Entertainment - Từ vựng THPTQG | Cô Quỳnh Nhi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px 16px 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #f1f5f9;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .home-btn:hover {
+            background: #fbbf24;
+            color: #0f172a;
+            border-color: #fbbf24;
+            transform: scale(0.97);
+        }
+
+        .home-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .header-title {
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .header-title span {
+            color: #fcd34d;
+        }
+
+        .header-badge {
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s ease;
+        }
+
+        .search-wrapper:focus-within {
+            border-color: #fbbf24;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.1);
+        }
+
+        .search-wrapper .search-icon {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .search-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            padding: 8px 0;
+            min-width: 100px;
+        }
+
+        .search-wrapper input::placeholder {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .search-wrapper .clear-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            display: none;
+        }
+
+        .search-wrapper .clear-btn:hover {
+            color: #f1f5f9;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-wrapper .clear-btn.visible {
+            display: block;
+        }
+
+        .search-result-count {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            flex-shrink: 0;
+        }
+
+        /* ===== MAIN TABS ===== */
+        .main-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .main-tab-btn {
+            padding: 14px 32px;
+            border: 2px solid rgba(251, 191, 36, 0.2);
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-tab-btn:hover {
+            color: #e2e8f0;
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .main-tab-btn.active {
+            background: #fbbf24;
+            color: #0f172a;
+            border-color: #fbbf24;
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.25);
+        }
+
+        .main-tab-content {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .main-tab-content.active-main {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SUB TABS ===== */
+        .sub-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sub-tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sub-tab-btn:hover {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-tab-btn.active {
+            background: #fbbf24;
+            color: #0f172a;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2);
+        }
+
+        .sub-tab-btn .icon {
+            font-size: 1.1rem;
+        }
+
+        .sub-tab-content {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .sub-tab-content.active-sub {
+            display: block;
+        }
+
+        /* ===== VOCAB CARD ===== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                border-radius: 28px;
+                padding: 12px 16px;
+            }
+            .main-tab-btn {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+            .sub-tab-btn {
+                padding: 8px 14px;
+                font-size: 0.75rem;
+            }
+            .search-wrapper {
+                padding: 6px 12px;
+            }
+            .search-wrapper input {
+                font-size: 0.85rem;
+            }
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 22px 22px;
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+            border-left: 5px solid #fbbf24;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .vocab-card.hidden {
+            display: none;
+        }
+
+        .vocab-card .word-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vocab-card .word {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .vocab-card .level {
+            font-size: 0.6rem;
+            background: #f1f5f9;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.5px;
+        }
+
+        .vocab-card .ipa {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .vocab-card .meaning {
+            color: #1e293b;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 8px;
+            padding: 8px 14px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .vocab-card .example {
+            color: #475569;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border-left: 3px solid #94a3b8;
+            line-height: 1.5;
+        }
+
+        .vocab-card .example::before {
+            content: "📌 ";
+            font-style: normal;
+        }
+
+        .vocab-card .collocations {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #fef3c7;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #92400e;
+            line-height: 1.6;
+        }
+
+        .vocab-card .collocations::before {
+            content: "🔗 Collocations: ";
+            font-weight: 700;
+        }
+
+        .vocab-card .word-family {
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #e0f2fe;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            color: #0369a1;
+            line-height: 1.7;
+        }
+
+        .vocab-card .word-family::before {
+            content: "📚 Word family: ";
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .vocab-card .word-family .wf-item {
+            display: block;
+            padding: 2px 0;
+        }
+
+        .vocab-card .word-family .wf-item .wf-word {
+            font-weight: 600;
+            color: #0c4a6e;
+        }
+
+        .vocab-card .word-family .wf-item .wf-example {
+            color: #475569;
+            font-style: italic;
+        }
+
+        .vocab-card .pos-tag {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pos-tag.noun { background: #dbeafe; color: #1d4ed8; }
+        .pos-tag.verb { background: #d1fae5; color: #059669; }
+        .pos-tag.adj { background: #fce7f3; color: #be185d; }
+        .pos-tag.adv { background: #fef08a; color: #854d0e; }
+        .pos-tag.phrase { background: #e0e7ff; color: #4338ca; }
+
+        .empty-msg {
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 24px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-left">
+            <a href="../index.html" class="home-btn">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                Trang chủ
+            </a>
+            <div class="header-title">
+                🎬 Unit 11: <span>Entertainment</span>
+            </div>
+        </div>
+        <div class="header-badge">
+            🧠 Từ vựng B2–C1
+        </div>
+    </header>
+
+    <!-- ===== MAIN TABS ===== -->
+    <div class="main-tabs">
+        <button class="main-tab-btn active" data-main="main-test1">
+            📘 TEST 01
+        </button>
+        <button class="main-tab-btn" data-main="main-test2">
+            📗 TEST 02
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ===== MAIN TAB: TEST 01 ===== -->
+    <!-- ========================================================= -->
+    <div id="main-test1" class="main-tab-content active-main">
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" data-search-container="test1">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test1">
+            <button class="clear-btn" data-clear-btn="test1">✕</button>
+            <span class="search-result-count" data-result-count="test1">0/0</span>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="test1-nouns">
+                <span class="icon">🏷️</span> Danh từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-verbs">
+                <span class="icon">⚡</span> Động từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-adj">
+                <span class="icon">🎨</span> Tính từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-adv">
+                <span class="icon">🔄</span> Trạng từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test1-phrases">
+                <span class="icon">🔗</span> Cụm từ
+            </button>
+        </div>
+
+        <div id="test1-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test1NounGrid"></div></div>
+        <div id="test1-verbs" class="sub-tab-content"><div class="vocab-grid" id="test1VerbGrid"></div></div>
+        <div id="test1-adj" class="sub-tab-content"><div class="vocab-grid" id="test1AdjGrid"></div></div>
+        <div id="test1-adv" class="sub-tab-content"><div class="vocab-grid" id="test1AdvGrid"></div></div>
+        <div id="test1-phrases" class="sub-tab-content"><div class="vocab-grid" id="test1PhraseGrid"></div></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ===== MAIN TAB: TEST 02 ===== -->
+    <!-- ========================================================= -->
+    <div id="main-test2" class="main-tab-content">
+
+        <!-- Search Bar -->
+        <div class="search-wrapper" data-search-container="test2">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test2">
+            <button class="clear-btn" data-clear-btn="test2">✕</button>
+            <span class="search-result-count" data-result-count="test2">0/0</span>
+        </div>
+
+        <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="test2-nouns">
+                <span class="icon">🏷️</span> Danh từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-verbs">
+                <span class="icon">⚡</span> Động từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-adj">
+                <span class="icon">🎨</span> Tính từ
+            </button>
+            <button class="sub-tab-btn" data-sub="test2-phrases">
+                <span class="icon">🔗</span> Cụm từ
+            </button>
+        </div>
+
+        <div id="test2-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test2NounGrid"></div></div>
+        <div id="test2-verbs" class="sub-tab-content"><div class="vocab-grid" id="test2VerbGrid"></div></div>
+        <div id="test2-adj" class="sub-tab-content"><div class="vocab-grid" id="test2AdjGrid"></div></div>
+        <div id="test2-phrases" class="sub-tab-content"><div class="vocab-grid" id="test2PhraseGrid"></div></div>
+    </div>
+
+    <footer>
+        Hệ thống từ vựng chuyên sâu luyện thi THPTQG | Ms.Nhi's English Class<br>
+        Unit 11: Entertainment
+    </footer>
+</div>
+
+<script>
+    // ================================================================
+    //  DATA: UNIT 11 - ENTERTAINMENT (TEST 1 & TEST 2)
+    //  Từ đã có ở Unit 9 sẽ không được lặp lại
+    // ================================================================
+    const vocabularyData = [
+        // ===================== TEST 01 =====================
+        // ---- NOUNS ----
+        { word: "soundtrack", ipa: "/ˈsaʊnd.træk/", meaning: "nhạc phim", level: "B2", pos: "noun", test: "test1",
+          example: "The soundtrack of that movie became more popular than the film itself.",
+          collocations: "movie soundtrack, original soundtrack, listen to the soundtrack",
+          wordFamily: "sound (n): âm thanh<br>track (n): bản nhạc" },
+        { word: "genre", ipa: "/ˈʒɑːn.rə/", meaning: "thể loại (âm nhạc, phim ảnh)", level: "B2", pos: "noun", test: "test1",
+          example: "Young people often choose uplifting genres to promote focus.",
+          collocations: "music genre, film genre, popular genre",
+          wordFamily: "" },
+        { word: "melody", ipa: "/ˈmel.ə.di/", meaning: "giai điệu", level: "B2", pos: "noun", test: "test1",
+          example: "Calm melodies help people feel more centered and relaxed.",
+          collocations: "calm melody, beautiful melody, familiar melody",
+          wordFamily: "melodic (adj): du dương<br>melodious (adj): êm tai" },
+        { word: "tension", ipa: "/ˈten.ʃən/", meaning: "sự căng thẳng", level: "B2", pos: "noun", test: "test1",
+          example: "Classical music can help ease emotional tension after a long day.",
+          collocations: "ease tension, emotional tension, muscle tension",
+          wordFamily: "tense (adj): căng thẳng<br>tensely (adv): một cách căng thẳng" },
+        { word: "therapy", ipa: "/ˈθer.ə.pi/", meaning: "liệu pháp, sự điều trị", level: "B2", pos: "noun", test: "test1",
+          example: "Music therapy is now widely used to help patients with mental health issues.",
+          collocations: "music therapy, physical therapy, undergo therapy",
+          wordFamily: "therapist (n): nhà trị liệu<br>therapeutic (adj): có tính chất trị liệu" },
+        { word: "depression", ipa: "/dɪˈpreʃ.ən/", meaning: "bệnh trầm cảm", level: "B2", pos: "noun", test: "test1",
+          example: "Music can be an effective tool for people suffering from depression.",
+          collocations: "suffer from depression, treat depression, clinical depression",
+          wordFamily: "depress (v): làm suy sụp<br>depressed (adj): bị trầm cảm<br>depressing (adj): gây chán nản" },
+        { word: "autism", ipa: "/ˈɔː.tɪ.zəm/", meaning: "chứng tự kỷ", level: "B2", pos: "noun", test: "test1",
+          example: "Music therapy has shown positive results in children with autism.",
+          collocations: "autism spectrum, child with autism, diagnose autism",
+          wordFamily: "autistic (adj): (thuộc về) tự kỷ" },
+        { word: "phenomenon", ipa: "/fəˈnɒm.ɪ.nən/", meaning: "hiện tượng", level: "B2", pos: "noun", test: "test1",
+          example: "K-pop has become a global cultural phenomenon.",
+          collocations: "global phenomenon, cultural phenomenon, social phenomenon",
+          wordFamily: "phenomenal (adj): phi thường" },
+        { word: "spotlight", ipa: "/ˈspɒt.laɪt/", meaning: "ánh đèn sân khấu, sự chú ý của công chúng", level: "C1", pos: "noun", test: "test1",
+          example: "Idols face immense pressure under the constant spotlight.",
+          collocations: "in the spotlight, under the spotlight, public spotlight",
+          wordFamily: "spotlight (v): thu hút sự chú ý" },
+        { word: "controversy", ipa: "/ˈkɒn.trə.vɜː.si/", meaning: "cuộc tranh cãi, sự gây tranh cãi", level: "C1", pos: "noun", test: "test1",
+          example: "There has been controversy over the extreme beauty standards in K-pop.",
+          collocations: "cause controversy, arise controversy, public controversy",
+          wordFamily: "controversial (adj): gây tranh cãi" },
+        { word: "standard", ipa: "/ˈstæn.dəd/", meaning: "tiêu chuẩn, chuẩn mực", level: "B2", pos: "noun", test: "test1",
+          example: "Beauty standards in the entertainment industry can be unrealistic.",
+          collocations: "beauty standards, high standards, living standards",
+          wordFamily: "standardize (v): tiêu chuẩn hóa<br>standard (adj): tiêu chuẩn" },
+        { word: "acquisition", ipa: "/ˌæk.wɪˈzɪʃ.ən/", meaning: "sự tiếp thu (ngôn ngữ, kiến thức)", level: "C1", pos: "noun", test: "test1",
+          example: "K-pop can support language acquisition for Korean learners.",
+          collocations: "language acquisition, skill acquisition, knowledge acquisition",
+          wordFamily: "acquire (v): tiếp thu, đạt được" },
+        { word: "scale", ipa: "/skeɪl/", meaning: "quy mô, mức độ", level: "B2", pos: "noun", test: "test1",
+          example: "Students should reflect on the power of pop culture on a global scale.",
+          collocations: "global scale, large scale, on a scale of",
+          wordFamily: "scale (v): leo lên, thu nhỏ" },
+        { word: "glamour", ipa: "/ˈɡlæm.ər/", meaning: "sự hào nhoáng, sức hấp dẫn bề ngoài", level: "C1", pos: "noun", test: "test1",
+          example: "Students should look beyond the glamour and explore the hard work behind the scenes.",
+          collocations: "fame and glamour, glamour of showbiz",
+          wordFamily: "glamorous (adj): hào nhoáng" },
+        { word: "empathy", ipa: "/ˈem.pə.θi/", meaning: "sự đồng cảm", level: "C1", pos: "noun", test: "test1",
+          example: "Documentaries foster empathy and social awareness in viewers.",
+          collocations: "feel empathy, show empathy, lack empathy",
+          wordFamily: "empathetic (adj): đồng cảm" },
+        { word: "perception", ipa: "/pəˈsep.ʃən/", meaning: "nhận thức, sự cảm nhận", level: "C1", pos: "noun", test: "test1",
+          example: "Documentaries shape our perception of global issues.",
+          collocations: "shape perception, visual perception, public perception",
+          wordFamily: "perceive (v): nhận thức, cảm nhận<br>perceptive (adj): nhạy bén" },
+        { word: "teamwork", ipa: "/ˈtiːm.wɜːk/", meaning: "sự làm việc nhóm, tinh thần đồng đội", level: "B2", pos: "noun", test: "test1",
+          example: "Team-based games require good teamwork and communication.",
+          collocations: "require teamwork, promote teamwork, effective teamwork",
+          wordFamily: "team (n): đội, nhóm<br>worker (n): người lao động" },
+        { word: "disorder", ipa: "/dɪsˈɔː.dər/", meaning: "chứng rối loạn, sự mất trật tự", level: "B2", pos: "noun", test: "test1",
+          example: "The WHO includes 'gaming disorder' in its list of health problems.",
+          collocations: "mental disorder, eating disorder, personality disorder",
+          wordFamily: "disordered (adj): hỗn loạn, rối loạn" },
+        { word: "self-control", ipa: "/ˌself.kənˈtrəʊl/", meaning: "sự tự kiểm soát, sự tự chủ", level: "C1", pos: "noun", test: "test1",
+          example: "To enjoy gaming benefits, people need to have self-control.",
+          collocations: "exercise self-control, lack self-control, lose self-control",
+          wordFamily: "self-controlled (adj): biết tự chủ" },
+
+        // ---- VERBS ----
+        { word: "release", ipa: "/rɪˈliːs/", meaning: "phát hành (phim, nhạc, sách)", level: "B2", pos: "verb", test: "test1",
+          example: "The new album is scheduled to release in early 2025.",
+          collocations: "release a film/album, release date, press release",
+          wordFamily: "release (n): sự phát hành<br>released (adj): được phát hành" },
+        { word: "deliver", ipa: "/dɪˈlɪv.ər/", meaning: "truyền tải (thông điệp)", level: "B2", pos: "verb", test: "test1",
+          example: "A good film must deliver meaningful messages to the audience.",
+          collocations: "deliver a message, deliver a speech, deliver results",
+          wordFamily: "delivery (n): sự phân phát, sự truyền đạt" },
+        { word: "enhance", ipa: "/ɪnˈhɑːns/", meaning: "nâng cao, tăng cường", level: "B2", pos: "verb", test: "test1",
+          example: "This multimedia approach enhances understanding of the subject.",
+          collocations: "enhance learning, enhance ability, enhance performance",
+          wordFamily: "enhancement (n): sự nâng cao" },
+        { word: "broaden", ipa: "/ˈbrɔː.dən/", meaning: "mở rộng (kiến thức, tầm nhìn)", level: "B2", pos: "verb", test: "test1",
+          example: "Documentaries broaden perspectives and encourage critical thinking.",
+          collocations: "broaden perspective/outlook, broaden horizons, broaden knowledge",
+          wordFamily: "broad (adj): rộng<br>broadly (adv): rộng rãi" },
+        { word: "aggravate", ipa: "/ˈæɡ.rə.veɪt/", meaning: "làm trầm trọng thêm, làm xấu đi", level: "C1", pos: "verb", test: "test1",
+          example: "Playing games for too long can aggravate school results and health.",
+          collocations: "aggravate a problem, aggravate the situation, aggravate symptoms",
+          wordFamily: "aggravation (n): sự làm trầm trọng thêm" },
+
+        // ---- ADJECTIVES ----
+        { word: "emotional", ipa: "/ɪˈməʊ.ʃən.əl/", meaning: "thuộc về cảm xúc, xúc động", level: "B2", pos: "adj", test: "test1",
+          example: "The film's ending was deeply emotional and made everyone cry.",
+          collocations: "emotional scene, emotional support, emotional response",
+          wordFamily: "emotion (n): cảm xúc<br>emotionally (adv): một cách xúc động" },
+        { word: "captivating", ipa: "/ˈkæp.tɪ.veɪ.tɪŋ/", meaning: "lôi cuốn, hấp dẫn", level: "C1", pos: "adj", test: "test1",
+          example: "The documentary offered a captivating look into the life of the artist.",
+          collocations: "captivating performance, captivating story, captivating beauty",
+          wordFamily: "captivate (v): làm say mê<br>captivation (n): sự say mê" },
+        { word: "immersive", ipa: "/ɪˈmɜː.sɪv/", meaning: "mang tính trải nghiệm, lôi cuốn sự tham gia", level: "C1", pos: "adj", test: "test1",
+          example: "Documentaries provide an immersive learning experience.",
+          collocations: "immersive experience, immersive learning",
+          wordFamily: "immerse (v): nhấn chìm, đắm mình<br>immersion (n): sự đắm chìm" },
+        { word: "tangible", ipa: "/ˈtæn.dʒə.bəl/", meaning: "hữu hình, cụ thể, rõ ràng", level: "C1", pos: "adj", test: "test1",
+          example: "Documentaries make abstract concepts more tangible.",
+          collocations: "tangible example, tangible benefits, tangible evidence",
+          wordFamily: "tangibly (adv): một cách rõ ràng<br>intangible (adj): vô hình" },
+        { word: "addictive", ipa: "/əˈdɪk.tɪv/", meaning: "gây nghiện", level: "C1", pos: "adj", test: "test1",
+          example: "It is better to avoid games that are violent or addictive.",
+          collocations: "addictive game, addictive substance, highly addictive",
+          wordFamily: "addict (n): người nghiện<br>addiction (n): sự nghiện<br>addicted (adj): bị nghiện" },
+
+        // ---- ADVERBS ----
+        { word: "eagerly", ipa: "/ˈiː.ɡər.li/", meaning: "một cách háo hức, mong chờ", level: "B2", pos: "adv", test: "test1",
+          example: "Fans are eagerly waiting for the sequel to be released.",
+          collocations: "eagerly anticipate, eagerly await, eagerly agree",
+          wordFamily: "eager (adj): háo hức<br>eagerness (n): sự háo hức" },
+
+        // ---- PHRASES ----
+        { word: "account for", ipa: "/əˈkaʊnt fɔːr/", meaning: "chiếm, giải thích cho", level: "B2", pos: "phrase", test: "test1",
+          example: "In many adaptations, the movie version accounts for only a small portion of the book.",
+          collocations: "account for a portion, account for the difference",
+          wordFamily: "account (n): sự giải thích, tài khoản" },
+        { word: "rely on", ipa: "/rɪˈlaɪ ɒn/", meaning: "phụ thuộc vào, dựa vào", level: "B1", pos: "phrase", test: "test1",
+          example: "Many students rely too much on movies instead of reading the books.",
+          collocations: "rely heavily on, rely on someone/something",
+          wordFamily: "reliable (adj): đáng tin cậy<br>reliance (n): sự phụ thuộc" },
+        { word: "figure out", ipa: "/ˈfɪɡ.ər aʊt/", meaning: "tìm ra, hiểu rõ (giải pháp)", level: "B2", pos: "phrase", test: "test1",
+          example: "It's important to figure out which type of music helps you concentrate best.",
+          collocations: "figure out a way, figure out the problem",
+          wordFamily: "figure (n/v): con số, hình dáng; nghĩ, tính toán" },
+        { word: "relieve stress", ipa: "/rɪˈliːv stres/", meaning: "làm giảm căng thẳng", level: "B2", pos: "phrase", test: "test1",
+          example: "The game Tetris can help relieve stress after a hard day.",
+          collocations: "relieve tension, relieve anxiety, relieve symptoms",
+          wordFamily: "relief (n): sự làm dịu<br>relieved (adj): cảm thấy nhẹ nhõm" },
+        { word: "critical thinking", ipa: "/ˈkrɪt.ɪ.kəl ˈθɪŋ.kɪŋ/", meaning: "tư duy phản biện", level: "C1", pos: "phrase", test: "test1",
+          example: "Video games can improve critical thinking and problem-solving skills.",
+          collocations: "develop critical thinking, encourage critical thinking",
+          wordFamily: "critical (adj): phê phán, quan trọng<br>criticize (v): chỉ trích" },
+
+        // ===================== TEST 02 =====================
+        // ---- NOUNS (Từ đã có ở Test 1 không lặp lại) ----
+        { word: "episode", ipa: "/ˈep.ɪ.səʊd/", meaning: "tập (phim)", level: "B2", pos: "noun", test: "test2",
+          example: "As the next episodes approach, audiences eagerly anticipate more twists.",
+          collocations: "next episode, final episode, episode release",
+          wordFamily: "" },
+        { word: "viewer", ipa: "/ˈvjuː.ər/", meaning: "người xem, khán giả", level: "B2", pos: "noun", test: "test2",
+          example: "The show has captured the hearts of viewers around the world.",
+          collocations: "television viewer, viewer rating, viewer engagement",
+          wordFamily: "view (v/n): nhìn, quan điểm<br>viewing (n): sự xem" },
+        { word: "critic", ipa: "/ˈkrɪt.ɪk/", meaning: "nhà phê bình", level: "B2", pos: "noun", test: "test2",
+          example: "Critics praise its strong visual storytelling and delicate pacing.",
+          collocations: "film critic, music critic, art critic",
+          wordFamily: "critical (adj): phê bình, quan trọng<br>criticize (v): chỉ trích<br>criticism (n): sự chỉ trích" },
+        { word: "pacing", ipa: "/ˈpeɪ.sɪŋ/", meaning: "nhịp độ (phim, câu chuyện)", level: "C1", pos: "noun", test: "test2",
+          example: "Critics praise its strong visual storytelling, delicate pacing, and memorable soundtrack.",
+          collocations: "fast pacing, slow pacing, pacing of the film",
+          wordFamily: "pace (v/n): bước đi, tốc độ" },
+        { word: "twist", ipa: "/twɪst/", meaning: "tình tiết bất ngờ, sự xoay chuyển", level: "B2", pos: "noun", test: "test2",
+          example: "Audiences eagerly anticipate more twists and unforgettable lessons.",
+          collocations: "plot twist, unexpected twist, dramatic twist",
+          wordFamily: "twist (v): xoắn, vặn" },
+        { word: "portion", ipa: "/ˈpɔː.ʃən/", meaning: "phần", level: "B2", pos: "noun", test: "test2",
+          example: "Films usually account for only a small portion of the original book.",
+          collocations: "small portion, large portion, portion of the book",
+          wordFamily: "portion (v): chia thành phần" },
+        { word: "imagination", ipa: "/ɪˌmædʒ.ɪˈneɪ.ʃən/", meaning: "trí tưởng tượng", level: "B2", pos: "noun", test: "test2",
+          example: "Books develop imagination, since readers picture everything in their own minds.",
+          collocations: "develop imagination, vivid imagination, use your imagination",
+          wordFamily: "imagine (v): tưởng tượng<br>imaginary (adj): tưởng tượng<br>imaginative (adj): giàu trí tưởng tượng" },
+        { word: "identity", ipa: "/aɪˈden.tə.ti/", meaning: "bản sắc, danh tính", level: "B2", pos: "noun", test: "test2",
+          example: "Teenagers often explore their identity through music.",
+          collocations: "cultural identity, sense of identity, discover identity",
+          wordFamily: "identify (v): nhận dạng, xác định<br>identification (n): sự nhận dạng" },
+        { word: "personality", ipa: "/ˌpɜː.sənˈæl.ə.ti/", meaning: "tính cách, nhân cách", level: "B1", pos: "noun", test: "test2",
+          example: "Music can be a way to express our personality.",
+          collocations: "personality trait, strong personality, develop personality",
+          wordFamily: "personal (adj): cá nhân<br>personally (adv): cá nhân" },
+        { word: "bond", ipa: "/bɒnd/", meaning: "sự gắn bó, mối liên kết", level: "B2", pos: "noun", test: "test2",
+          example: "Sharing music with friends is a great way to bond.",
+          collocations: "strong bond, family bond, form a bond",
+          wordFamily: "bond (v): gắn kết<br>bonding (n): sự gắn kết" },
+
+        // ---- VERBS (Từ đã có ở Test 1 không lặp lại) ----
+        { word: "absorb", ipa: "/əbˈzɔːrb/", meaning: "cuốn hút, thu hút hoàn toàn (sự chú ý)", level: "B2", pos: "verb", test: "test2",
+          example: "The audience was completely absorbed in the play.",
+          collocations: "become absorbed in, absorb attention, absorb information",
+          wordFamily: "absorbing (adj): rất thú vị<br>absorption (n): sự hấp thụ" },
+        { word: "distract", ipa: "/dɪˈstrækt/", meaning: "làm phân tâm, gây xao nhãng", level: "B2", pos: "verb", test: "test2",
+          example: "Songs with lyrics in your native language can distract you while studying.",
+          collocations: "distract attention, easily distracted, distract from work",
+          wordFamily: "distraction (n): sự phân tâm<br>distracted (adj): bị phân tâm" },
+
+        // ---- ADJECTIVES (Từ đã có ở Test 1 không lặp lại) ----
+        { word: "original", ipa: "/əˈrɪdʒ.ən.əl/", meaning: "nguyên bản, độc đáo", level: "B1", pos: "adj", test: "test2",
+          example: "It is always better to read the original version of a story.",
+          collocations: "original book, original idea, original version",
+          wordFamily: "originally (adv): ban đầu<br>originality (n): tính độc đáo" },
+        { word: "thoughtful", ipa: "/ˈθɔːt.fəl/", meaning: "sâu sắc, trầm tư, giàu suy nghĩ", level: "B2", pos: "adj", test: "test2",
+          example: "Someone who listens to slow, thoughtful songs may be going through a time of reflection.",
+          collocations: "thoughtful song, thoughtful person, thoughtful response",
+          wordFamily: "thought (n): suy nghĩ<br>thoughtfully (adv): một cách trầm tư" },
+
+        // ---- PHRASES (Từ đã có ở Test 1 không lặp lại) ----
+        { word: "rather than", ipa: "/ˈrɑː.ðər ðæn/", meaning: "hơn là, thay vì", level: "B2", pos: "phrase", test: "test2",
+          example: "Many students prefer watching film versions rather than reading the full book.",
+          collocations: "rather than do something, rather than something",
+          wordFamily: "" },
+        { word: "in light of", ipa: "/ɪn laɪt ɒv/", meaning: "trong bối cảnh, xét đến", level: "C1", pos: "phrase", test: "test2",
+          example: "In light of recent events, there has been controversy over extreme beauty standards.",
+          collocations: "in light of recent events, in light of new evidence",
+          wordFamily: "" },
+        { word: "take over", ipa: "/teɪk ˈəʊ.vər/", meaning: "chiếm lấy, tiếp quản", level: "B2", pos: "phrase", test: "test2",
+          example: "It's important not to let gaming take over your life.",
+          collocations: "take over control, take over the business",
+          wordFamily: "takeover (n): sự tiếp quản" },
+        { word: "put off", ipa: "/pʊt ɒf/", meaning: "làm nản lòng, làm mất hứng", level: "B2", pos: "phrase", test: "test2",
+          example: "Don't be put off by the fame and glamour; explore the hard work behind the scenes.",
+          collocations: "put off by something, put off doing something",
+          wordFamily: "" }
+    ];
+
+    // ================================================================
+    //  RENDER FUNCTIONS
+    // ================================================================
+
+    function renderVocabCards(containerId, data) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        if (data.length === 0) {
+            container.innerHTML = `<div class="empty-msg">📭 Chưa có từ vựng nào trong mục này.</div>`;
+            return;
+        }
+
+        let html = '';
+        data.forEach((item, index) => {
+            const posClass = item.pos === 'noun' ? 'noun' : item.pos === 'verb' ? 'verb' : item.pos === 'adj' ? 'adj' : item.pos === 'adv' ? 'adv' : 'phrase';
+            const posLabel = item.pos === 'noun' ? 'Danh từ' : item.pos === 'verb' ? 'Động từ' : item.pos === 'adj' ? 'Tính từ' : item.pos === 'adv' ? 'Trạng từ' : 'Cụm từ';
+
+            let wfHtml = '';
+            if (item.wordFamily) {
+                const parts = item.wordFamily.split('<br>');
+                parts.forEach(part => {
+                    if (part.trim()) {
+                        wfHtml += `<span class="wf-item">${part}</span>`;
+                    }
+                });
+            }
+
+            const cardId = `card-${containerId}-${index}`;
+
+            html += `
+                <div class="vocab-card" id="${cardId}" data-word="${item.word.toLowerCase()}" data-meaning="${item.meaning.toLowerCase()}">
+                    <div class="word-row">
+                        <div class="word">${item.word} <span class="level">${item.level}</span></div>
+                        <span class="pos-tag ${posClass}">${posLabel}</span>
+                    </div>
+                    <div class="ipa">${item.ipa}</div>
+                    <div class="meaning">${item.meaning}</div>
+                    <div class="example">${item.example}</div>
+                    ${item.collocations ? `<div class="collocations">${item.collocations}</div>` : ''}
+                    ${item.wordFamily ? `<div class="word-family">${wfHtml}</div>` : ''}
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    // ================================================================
+    //  SEARCH FUNCTIONALITY
+    // ================================================================
+
+    function initSearch(testId) {
+        const container = document.querySelector(`[data-search-container="${testId}"]`);
+        if (!container) return;
+
+        const input = container.querySelector(`[data-search-input="${testId}"]`);
+        const clearBtn = container.querySelector(`[data-clear-btn="${testId}"]`);
+        const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
+
+        const mainContent = document.getElementById(`main-${testId}`);
+        const allCards = mainContent.querySelectorAll('.vocab-card');
+
+        function updateCount(visibleCount, totalCount) {
+            resultCount.textContent = `${visibleCount}/${totalCount}`;
+        }
+
+        function performSearch() {
+            const searchTerm = input.value.toLowerCase().trim();
+            let visibleCount = 0;
+            const totalCount = allCards.length;
+
+            allCards.forEach(card => {
+                const word = card.dataset.word || '';
+                const meaning = card.dataset.meaning || '';
+                const text = word + ' ' + meaning;
+
+                if (searchTerm === '' || text.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (searchTerm !== '') {
+                clearBtn.classList.add('visible');
+            } else {
+                clearBtn.classList.remove('visible');
+            }
+
+            updateCount(visibleCount, totalCount);
+        }
+
+        input.addEventListener('input', performSearch);
+
+        clearBtn.addEventListener('click', function() {
+            input.value = '';
+            performSearch();
+            input.focus();
+        });
+
+        updateCount(allCards.length, allCards.length);
+    }
+
+    // ================================================================
+    //  TAB SWITCHING
+    // ================================================================
+
+    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = this.dataset.main;
+
+            document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.remove('active-main'));
+            document.getElementById(target).classList.add('active-main');
+
+            const mainContent = document.getElementById(target);
+            const firstSubTab = mainContent.querySelector('.sub-tab-btn');
+            if (firstSubTab) {
+                firstSubTab.click();
+            }
+
+            const testId = target.replace('main-', '');
+            const container = document.querySelector(`[data-search-container="${testId}"]`);
+            if (container) {
+                const input = container.querySelector(`[data-search-input="${testId}"]`);
+                const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
+                const mainContent2 = document.getElementById(target);
+                const allCards = mainContent2.querySelectorAll('.vocab-card:not(.hidden)');
+                const totalCards = mainContent2.querySelectorAll('.vocab-card');
+                if (resultCount && input) {
+                    const visibleCount = allCards.length;
+                    resultCount.textContent = `${visibleCount}/${totalCards.length}`;
+                }
+            }
+        });
+    });
+
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const target = this.dataset.sub;
+
+            const parentMain = this.closest('.main-tab-content');
+            if (!parentMain) return;
+
+            parentMain.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
+            document.getElementById(target).classList.add('active-sub');
+
+            const mainId = parentMain.id;
+            const testId = mainId.replace('main-', '');
+            const container = document.querySelector(`[data-search-container="${testId}"]`);
+            if (container) {
+                const input = container.querySelector(`[data-search-input="${testId}"]`);
+                if (input) {
+                    input.dispatchEvent(new Event('input'));
+                }
+            }
+        });
+    });
+
+    // ================================================================
+    //  INITIALIZE ALL GRIDS
+    // ================================================================
+
+    function initGrids() {
+        renderVocabCards('test1NounGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'noun'));
+        renderVocabCards('test1VerbGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'verb'));
+        renderVocabCards('test1AdjGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adj'));
+        renderVocabCards('test1AdvGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adv'));
+        renderVocabCards('test1PhraseGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'phrase'));
+
+        renderVocabCards('test2NounGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'noun'));
+        renderVocabCards('test2VerbGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'verb'));
+        renderVocabCards('test2AdjGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adj'));
+        renderVocabCards('test2PhraseGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'phrase'));
+
+        setTimeout(() => {
+            initSearch('test1');
+            initSearch('test2');
+        }, 100);
+    }
+
+    initGrids();
+
+    console.log('✅ Unit 11: Entertainment đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
+</script>
+
+</body>
+</html>
