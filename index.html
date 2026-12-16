@@ -3,8 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Hệ thống Từ vựng Tiếng Anh Luyện Thi THPTQG | Ms.Nhi's English Class</title>
+    <title>Bộ Từ Vựng Ôn Thi THPTQG | Ms. Nhi's English Class</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-canvas: #f6f2ea;
+            --bg-surface: #ffffff;
+            --bg-soft: #efeae0;
+            --bg-muted: #e5ded0;
+
+            --ink-main: #1f2430;
+            --ink-secondary: #4a5162;
+            --ink-muted: #70778a;
+
+            --pastel-lavender: #dcd2f7;
+            --pastel-lavender-ink: #3c2673;
+            --pastel-amber: #f7dfad;
+            --pastel-amber-ink: #6a4208;
+            --pastel-mint: #c6eadb;
+            --pastel-mint-ink: #16523a;
+            --pastel-rose: #f6ced4;
+            --pastel-rose-ink: #7a2332;
+            --pastel-sky: #c9e2f8;
+            --pastel-sky-ink: #174978;
+            --pastel-peach: #fad6be;
+            --pastel-peach-ink: #773612;
+
+            --primary-btn: #5b4db7;
+            --primary-btn-hover: #493ca1;
+            --secondary-btn: #287a63;
+            --secondary-btn-hover: #1f6350;
+
+            --border-subtle: #e4ddd0;
+            --border-strong: #cfc5b4;
+
+            --shadow-sm: 0 3px 10px rgba(31, 36, 48, 0.05);
+            --shadow-md: 0 10px 26px rgba(31, 36, 48, 0.08);
+            --radius-lg: 22px;
+            --radius-md: 16px;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,83 +52,169 @@
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
-            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(at 8% 4%, rgba(220, 210, 247, 0.45) 0px, transparent 42%),
+                radial-gradient(at 92% 6%, rgba(198, 234, 219, 0.45) 0px, transparent 40%),
+                radial-gradient(at 50% 96%, rgba(250, 214, 190, 0.35) 0px, transparent 45%);
+            color: var(--ink-main);
             min-height: 100vh;
-            padding: 30px 20px 50px;
+            padding: 20px 18px 50px;
+            line-height: 1.5;
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1280px;
             margin: 0 auto;
         }
 
-        .hero {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            font-size: 2.6rem;
-            background: linear-gradient(135deg, #FDE68A, #FCD34D, #FFB347);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            letter-spacing: -0.5px;
-        }
-
-        .subtitle {
-            color: #cbd5e6;
-            margin-top: 10px;
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-
-        .tabs-container {
-            margin: 20px auto 30px;
+        /* Compact Pastel Header */
+        .hero-card {
+            background: linear-gradient(125deg, #ebe3fb 0%, #f9ebd2 52%, #daf0e6 100%);
+            border: 1.5px solid #dfd6c7;
+            border-radius: var(--radius-lg);
+            padding: 20px 26px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
             display: flex;
-            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
             gap: 20px;
             flex-wrap: wrap;
         }
 
-        .tab-btn {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 215, 120, 0.4);
-            padding: 12px 36px;
-            font-size: 1.2rem;
+        .hero-left {
+            flex: 1 1 420px;
+        }
+
+        .hero-left h1 {
+            font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+            font-weight: 800;
+            color: var(--ink-main);
+            letter-spacing: -0.4px;
+            line-height: 1.2;
+        }
+
+        .hero-brand {
+            font-size: 0.95rem;
             font-weight: 700;
-            border-radius: 60px;
+            color: var(--pastel-lavender-ink);
+            margin-top: 3px;
+        }
+
+        .subtitle {
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .hero-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink-main);
             cursor: pointer;
-            transition: all 0.25s ease;
-            color: #e2e8f0;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .tool-btn:hover {
+            border-color: var(--primary-btn);
+            background: #f3f0fc;
+            color: var(--primary-btn);
+        }
+
+        .tool-btn.primary {
+            background: var(--primary-btn);
+            border-color: var(--primary-btn);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(91, 77, 183, 0.24);
+        }
+
+        .tool-btn.primary:hover {
+            background: var(--primary-btn-hover);
+            color: #fff;
+        }
+
+        .tool-btn.mint {
+            background: var(--pastel-mint);
+            border-color: #93ccb5;
+            color: var(--pastel-mint-ink);
+        }
+
+        .tool-btn.mint:hover {
+            background: #b5e3cf;
+            color: var(--pastel-mint-ink);
+        }
+
+        .tool-btn.sm {
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            border-radius: 10px;
+        }
+
+        /* Main Tabs */
+        .tabs-container {
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            padding: 11px 24px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--ink-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-btn);
+            color: var(--ink-main);
         }
 
         .tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border-color: #d9b166;
+            box-shadow: var(--shadow-sm);
         }
 
-        .tab-btn:last-child.active {
-            background: #c084fc;
-            border-color: #c084fc;
-            color: #0f172a;
-            box-shadow: 0 8px 20px rgba(192, 132, 252, 0.3);
-        }
-
-        .tab-btn:last-child {
-            border-color: rgba(192, 132, 252, 0.5);
+        .tab-btn[data-tab="tab-strategy"].active {
+            background: var(--pastel-lavender);
+            color: var(--pastel-lavender-ink);
+            border-color: #a792e2;
         }
 
         .tab-content {
             display: none;
-            animation: fadeIn 0.3s ease;
+            animation: fadeIn 0.25s ease;
         }
 
         .tab-content.active-tab {
@@ -96,281 +222,613 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Search + Chuyên đề Filter Toolbar */
+        .toolbar-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         .search-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 60px;
-            padding: 8px 20px 8px 28px;
-            max-width: 650px;
-            margin: 20px auto 25px;
+            background: var(--bg-canvas);
+            border-radius: 12px;
+            padding: 4px 6px 4px 14px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 215, 120, 0.5);
+            gap: 8px;
+            border: 1.5px solid var(--border-strong);
+        }
+
+        .search-card:focus-within {
+            border-color: var(--primary-btn);
+            background: #fff;
         }
 
         .search-card input {
             flex: 1;
             background: transparent;
             border: none;
-            padding: 14px 0;
-            font-size: 1rem;
-            color: #f1f5f9;
+            padding: 8px 0;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--ink-main);
             outline: none;
             font-weight: 500;
-            min-width: 150px;
+            min-width: 120px;
         }
 
         .search-card input::placeholder {
-            color: #9ca3af;
-            font-weight: 400;
+            color: var(--ink-muted);
         }
 
         .search-card button {
-            background: #fbbf24;
+            background: var(--primary-btn);
             border: none;
-            padding: 10px 24px;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            color: #0f172a;
+            padding: 8px 18px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
             cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: background 0.18s;
             white-space: nowrap;
         }
 
         .search-card button:hover {
-            background: #f59e0b;
-            transform: scale(0.97);
+            background: var(--primary-btn-hover);
         }
 
+        .filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-canvas);
+            color: var(--ink-secondary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary-btn);
+            color: var(--ink-main);
+        }
+
+        .filter-pill.active {
+            background: var(--pastel-lavender);
+            color: var(--pastel-lavender-ink);
+            border-color: #9f89de;
+        }
+
+        /* Search Result Box */
         .result-area {
-            max-width: 800px;
-            margin: 10px auto 0;
-            background: #1e293b;
-            border-radius: 28px;
-            padding: 0px 20px;
-            overflow: hidden;
-            transition: all 0.2s;
+            margin: 0 0 18px;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
         }
 
         .result-card {
-            background: #334155;
-            margin: 16px 0;
-            padding: 16px 20px;
-            border-radius: 28px;
-            color: white;
-            border-left: 6px solid #fbbf24;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            background: var(--bg-canvas);
+            margin-top: 10px;
+            padding: 13px 16px;
+            border-radius: 13px;
+            border-left: 5px solid var(--primary-btn);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.15s, background 0.15s;
         }
 
         .result-card:hover {
-            background: #3b465a;
-            transform: translateX(5px);
+            background: #f0ebf9;
+            transform: translateX(4px);
         }
 
         .result-card a {
             text-decoration: none;
-            color: white;
+            color: var(--ink-main);
             display: block;
         }
 
         .result-card strong {
-            color: #fcd34d;
-            font-size: 1.1rem;
+            color: var(--primary-btn);
+            font-size: 1rem;
             display: block;
         }
 
-        .result-card .unit-desc {
-            margin-top: 6px;
-            color: #94a3b8;
-            font-size: 0.9rem;
+        .result-card .unit-topic {
+            margin-top: 3px;
+            color: var(--secondary-btn);
+            font-size: 0.82rem;
+            font-weight: 700;
         }
 
-        .result-card .unit-topic {
+        .result-card .unit-desc {
             margin-top: 4px;
-            color: #c084fc;
-            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            font-size: 0.86rem;
         }
 
         .no-result {
-            color: #facc15;
-            padding: 20px;
+            color: var(--ink-muted);
+            padding: 16px;
             text-align: center;
             font-style: italic;
+            font-size: 0.9rem;
         }
 
         .close-search {
-            text-align: right;
-            padding: 12px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ink-secondary);
         }
 
-        .close-search span {
-            background: #475569;
-            display: inline-block;
-            padding: 5px 14px;
-            border-radius: 40px;
+        .close-search span.close-btn {
+            background: var(--bg-soft);
+            padding: 4px 12px;
+            border-radius: 999px;
             font-size: 0.8rem;
             cursor: pointer;
-            color: #f1f5f9;
-            transition: all 0.2s ease;
+            color: var(--ink-main);
+            border: 1px solid var(--border-strong);
         }
 
-        .close-search span:hover {
-            background: #64748b;
-        }
-
+        /* Cards Grid */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-            gap: 28px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
         }
 
         .card {
-            background: white;
-            border-radius: 32px;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            transition: transform 0.25s ease, box-shadow 0.3s;
-            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.3);
+            border: 1.5px solid var(--border-subtle);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
         }
 
         .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 28px 36px -12px rgba(0, 0, 0, 0.4);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
         }
 
         .card-header {
-            padding: 22px 20px;
-            color: white;
+            padding: 18px 20px 15px;
+            color: var(--ink-main);
+            border-bottom: 1px solid rgba(31, 36, 48, 0.08);
         }
 
         .card-header h2 {
-            font-size: 1.45rem;
-            margin-bottom: 6px;
-            font-weight: 700;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--ink-main);
+            line-height: 1.3;
         }
 
         .card-header p {
-            opacity: 0.88;
+            color: rgba(31, 36, 48, 0.78);
             font-size: 0.8rem;
-            letter-spacing: 0.3px;
+            font-weight: 600;
+            margin-top: 4px;
         }
 
         .badge {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.25);
-            padding: 4px 12px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-            margin-top: 12px;
-            font-weight: 500;
+            background: rgba(255, 255, 255, 0.82);
+            color: var(--ink-main);
+            border: 1px solid rgba(31, 36, 48, 0.12);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            margin-top: 10px;
+            font-weight: 700;
         }
 
+        .p-mint { background: linear-gradient(135deg, #c6eadb, #d8f1e6); }
+        .p-rose { background: linear-gradient(135deg, #f6ced4, #fae0e4); }
+        .p-lavender { background: linear-gradient(135deg, #dcd2f7, #eae3fb); }
+        .p-peach { background: linear-gradient(135deg, #fad6be, #fce5d5); }
+        .p-sky { background: linear-gradient(135deg, #c9e2f8, #deeeFC); }
+        .p-amber { background: linear-gradient(135deg, #f7dfad, #faeccb); }
+        .p-teal { background: linear-gradient(135deg, #bfe6e4, #d7f1ef); }
+        .p-pink { background: linear-gradient(135deg, #f5cde2, #fae1ef); }
+
         .card-body {
-            padding: 22px 20px 24px;
+            padding: 16px 20px 18px;
             flex: 1;
             display: flex;
             flex-direction: column;
         }
 
         .desc {
-            color: #334155;
-            margin-bottom: 20px;
-            font-size: 0.92rem;
-            line-height: 1.45;
+            color: var(--ink-secondary);
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            line-height: 1.5;
         }
 
         .btn-group {
             display: flex;
-            gap: 14px;
+            gap: 10px;
             margin-top: auto;
         }
 
         .btn {
             flex: 1;
-            padding: 10px 6px;
+            padding: 10px 12px;
             text-align: center;
-            border-radius: 60px;
+            border-radius: 12px;
             font-weight: 700;
             text-decoration: none;
-            font-size: 0.85rem;
-            transition: all 0.2s;
+            font-size: 0.86rem;
+            transition: all 0.18s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            font-family: inherit;
         }
 
         .btn-theory {
-            background: #3b82f6;
-            color: white;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--pastel-sky);
+            color: var(--pastel-sky-ink);
+            border-color: #a9cef0;
         }
 
-        .btn:hover {
-            opacity: 0.85;
-            transform: scale(0.97);
+        .btn-theory:hover { background: #b5d7f5; }
+
+        .btn-card-quiz {
+            background: var(--pastel-mint);
+            color: var(--pastel-mint-ink);
+            border-color: #93ccb5;
         }
+
+        .btn-card-quiz:hover { background: #b4e2ce; }
 
         .btn-strategy {
-            background: #c084fc;
-            color: #0f172a;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            background: var(--pastel-lavender);
+            color: var(--pastel-lavender-ink);
+            border-color: #c2b2ef;
         }
 
-        .btn-strategy:hover {
-            background: #a78bfa;
+        .btn-strategy:hover { background: #cec0f5; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(31, 36, 48, 0.48);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 999;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 22px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 22px 24px;
+            box-shadow: 0 22px 52px rgba(31, 36, 48, 0.22);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-head h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .close-x {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-canvas);
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--ink-secondary);
+        }
+
+        .close-x:hover {
+            background: var(--pastel-rose);
+            color: var(--pastel-rose-ink);
+        }
+
+        /* Select / Config Controls */
+        .cfg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .cfg-field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            margin-bottom: 4px;
+        }
+
+        .cfg-field select {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-canvas);
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .cfg-checks {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .cfg-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-canvas);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cfg-check:has(input:checked) {
+            background: var(--pastel-lavender);
+            border-color: #9f89de;
+            color: var(--pastel-lavender-ink);
+        }
+
+        .cfg-check input { accent-color: var(--primary-btn); }
+
+        /* 3D Flashcards (30 random B2-C1-C2 words) */
+        .fc-scene {
+            perspective: 1100px;
+            height: 290px;
+            cursor: pointer;
+            margin-bottom: 14px;
+        }
+
+        .fc-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .fc-inner.flipped { transform: rotateY(180deg); }
+
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: linear-gradient(155deg, #ffffff 0%, #f5f0fa 100%);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(155deg, #ffffff 0%, #eef8f3 100%);
+        }
+
+        .fc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lvl-badge {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .lvl-B2 { background: var(--pastel-sky); color: var(--pastel-sky-ink); }
+        .lvl-C1 { background: var(--pastel-lavender); color: var(--pastel-lavender-ink); }
+        .lvl-C2 { background: var(--pastel-rose); color: var(--pastel-rose-ink); }
+
+        .fc-center {
+            text-align: center;
+            margin: auto 0;
+        }
+
+        .fc-word {
+            font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+            font-weight: 800;
+            color: var(--ink-main);
+        }
+
+        .fc-ipa {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            margin-top: 4px;
+        }
+
+        .fc-meaning {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--secondary-btn);
+            margin-bottom: 10px;
+        }
+
+        .fc-extra {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+            text-align: left;
+            max-height: 118px;
+            overflow-y: auto;
+        }
+
+        .fc-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Quiz UI */
+        .quiz-box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-opt {
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border-strong);
+            background: #fff;
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.15s;
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--primary-btn);
+            background: #f4f1fc;
+        }
+
+        .quiz-opt.correct {
+            background: var(--pastel-mint);
+            border-color: var(--secondary-btn);
+            color: var(--pastel-mint-ink);
+        }
+
+        .quiz-opt.wrong {
+            background: var(--pastel-rose);
+            border-color: #b84255;
+            color: var(--pastel-rose-ink);
+        }
+
+        .quiz-explain {
+            margin-top: 12px;
+            padding: 11px 13px;
+            border-radius: 11px;
+            background: #fff;
+            border-left: 4px solid var(--primary-btn);
+            font-size: 0.86rem;
+            color: var(--ink-secondary);
         }
 
         footer {
             text-align: center;
-            margin-top: 65px;
-            color: #94a3b8;
-            font-size: 0.85rem;
-            border-top: 1px solid #334155;
-            padding-top: 30px;
+            margin-top: 44px;
+            color: var(--ink-muted);
+            font-size: 0.84rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 20px;
         }
 
         @media (max-width: 680px) {
-            h1 { font-size: 1.9rem; }
-            .search-card { 
-                border-radius: 40px; 
-                padding: 5px 15px;
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .search-card input {
-                padding: 12px 0;
-                text-align: center;
-            }
-            .search-card button { 
-                padding: 10px 18px;
-                justify-content: center;
-            }
+            .hero-card { padding: 16px 18px; }
             .grid { grid-template-columns: 1fr; }
-            .tab-btn { padding: 8px 24px; font-size: 1rem; }
+            .tab-btn { padding: 9px 14px; font-size: 0.88rem; }
+            .fc-scene { height: 320px; }
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <div class="hero">
-        <h1>HỆ THỐNG KIẾN THỨC ÔN THI THPTQG</h1>
-        <div class="subtitle">CẨM NANG TỪ VỰNG & CHIẾN THUẬT LÀM BÀI</div>
-    </div>
+    <!-- Compact Pastel Header -->
+    <header class="hero-card">
+        <div class="hero-left">
+            <h1>Bộ Từ Vựng Ôn Thi THPTQG</h1>
+            <div class="hero-brand">Ms. Nhi's English Class</div>
+            <div class="subtitle">12 chủ đề từ vựng trọng tâm &amp; 5 chuyên đề chiến thuật làm bài</div>
+        </div>
+        <div class="hero-right">
+            <button class="tool-btn mint" onclick="openRandomFlashcardsModal()">
+                🎴 Flashcard 30 từ ngẫu nhiên
+            </button>
+            <button class="tool-btn primary" onclick="openQuizModal()">
+                🧠 Tạo Quiz Từ Vựng
+            </button>
+        </div>
+    </header>
 
+    <!-- Main Navigation Tabs -->
     <div class="tabs-container">
         <button class="tab-btn active" data-tab="tab-b2">📘 12 chủ đề từ vựng trọng tâm</button>
         <button class="tab-btn" data-tab="tab-strategy">🎯 Chuyên đề</button>
@@ -378,16 +836,17 @@
 
     <!-- TAB 1: 12 chủ đề trọng tâm -->
     <div id="tab-b2" class="tab-content active-tab">
-        <div class="search-card">
-            <input type="text" id="unitSearchInput" placeholder="🔍 Tìm bài học ... (ví dụ: Environment, Education, Culture)" autocomplete="off">
-            <button id="searchBtn">Tìm kiếm</button>
+        <div class="toolbar-panel">
+            <div class="search-card">
+                <input type="text" id="unitSearchInput" placeholder="🔍 Tìm bài học... (VD: Environment, Education, Du lịch)" autocomplete="off">
+                <button id="searchBtn">Tìm kiếm</button>
+            </div>
         </div>
         <div id="searchResults" class="result-area" style="display: none;"></div>
 
         <div class="grid" id="unitGrid">
-            <!-- UNIT 1: Life Stories -->
             <div class="card" data-unit="Unit 1" data-unit-name="Life Stories">
-                <div class="card-header" style="background: linear-gradient(125deg, #059669, #10b981);">
+                <div class="card-header p-mint">
                     <h2>Unit 1: Life Stories</h2>
                     <p>People in History, Inspiring Journeys, Stories That Shape Us</p>
                     <div class="badge">Nhân vật lịch sử</div>
@@ -395,14 +854,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về những con người trong lịch sử, hành trình truyền cảm hứng và những câu chuyện định hình chúng ta.</div>
                     <div class="btn-group">
-                        <a href="Unit 1/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 1/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 1')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 2: Career -->
             <div class="card" data-unit="Unit 2" data-unit-name="Career">
-                <div class="card-header" style="background: linear-gradient(125deg, #dc2626, #ef4444);">
+                <div class="card-header p-rose">
                     <h2>Unit 2: Career</h2>
                     <p>The World of Work, Career Paths, Future Jobs</p>
                     <div class="badge">Định hướng nghề nghiệp</div>
@@ -410,14 +869,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về thế giới công việc, con đường sự nghiệp và các công việc tương lai.</div>
                     <div class="btn-group">
-                        <a href="Unit 2/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 2/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 2')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 3: Environment -->
             <div class="card" data-unit="Unit 3" data-unit-name="Environment">
-                <div class="card-header" style="background: linear-gradient(125deg, #7c3aed, #a78bfa);">
+                <div class="card-header p-lavender">
                     <h2>Unit 3: Environment</h2>
                     <p>Green Living, Wildlife Conservation, The Green Movement</p>
                     <div class="badge">Bảo vệ môi trường</div>
@@ -425,14 +884,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về lối sống xanh, bảo tồn động vật hoang dã và phong trào xanh.</div>
                     <div class="btn-group">
-                        <a href="Unit 3/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 3/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 3')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 4: Education -->
             <div class="card" data-unit="Unit 4" data-unit-name="Education">
-                <div class="card-header" style="background: linear-gradient(125deg, #ea580c, #f97316);">
+                <div class="card-header p-peach">
                     <h2>Unit 4: Education</h2>
                     <p>Lifelong Learning, Live and Learn, New Ways to Learn</p>
                     <div class="badge">Học tập suốt đời</div>
@@ -440,14 +899,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về học tập suốt đời, phương pháp học mới và các cách học hiện đại.</div>
                     <div class="btn-group">
-                        <a href="Unit 4/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 4/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 4')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 5: Culture -->
             <div class="card" data-unit="Unit 5" data-unit-name="Culture">
-                <div class="card-header" style="background: linear-gradient(125deg, #0891b2, #06b6d4);">
+                <div class="card-header p-sky">
                     <h2>Unit 5: Culture</h2>
                     <p>Customs and Traditions, A Multicultural World, Cultural Diversity</p>
                     <div class="badge">Đa dạng văn hóa</div>
@@ -455,14 +914,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về phong tục tập quán, thế giới đa văn hóa và sự đa dạng văn hóa.</div>
                     <div class="btn-group">
-                        <a href="Unit 5/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 5/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 5')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 6: Artificial Intelligence -->
             <div class="card" data-unit="Unit 6" data-unit-name="Artificial Intelligence">
-                <div class="card-header" style="background: linear-gradient(125deg, #b45309, #d97706);">
+                <div class="card-header p-amber">
                     <h2>Unit 6: Artificial Intelligence</h2>
                     <p>AI, Machine Learning, Future Technology</p>
                     <div class="badge">Trí tuệ nhân tạo</div>
@@ -470,14 +929,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về trí tuệ nhân tạo, học máy và công nghệ tương lai.</div>
                     <div class="btn-group">
-                        <a href="Unit 6/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 6/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 6')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 7: The Mass Media -->
             <div class="card" data-unit="Unit 7" data-unit-name="The Mass Media">
-                <div class="card-header" style="background: linear-gradient(125deg, #1e3a8a, #3b82f6);">
+                <div class="card-header p-sky">
                     <h2>Unit 7: The Mass Media</h2>
                     <p>Social Media, The World of Mass Media, The Media</p>
                     <div class="badge">Truyền thông đại chúng</div>
@@ -485,14 +944,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về mạng xã hội, thế giới truyền thông đại chúng và các phương tiện truyền thông.</div>
                     <div class="btn-group">
-                        <a href="Unit 7/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 7/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 7')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 8: Sports -->
             <div class="card" data-unit="Unit 8" data-unit-name="Sports">
-                <div class="card-header" style="background: linear-gradient(125deg, #be185d, #ec489a);">
+                <div class="card-header p-pink">
                     <h2>Unit 8: Sports</h2>
                     <p>Sports, Athletics, Fitness</p>
                     <div class="badge">Thể thao</div>
@@ -500,14 +959,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về các môn thể thao, điền kinh và thể dục thể hình.</div>
                     <div class="btn-group">
-                        <a href="Unit 8/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 8/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 8')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 9: Health -->
             <div class="card" data-unit="Unit 9" data-unit-name="Health">
-                <div class="card-header" style="background: linear-gradient(125deg, #0f766e, #14b8a6);">
+                <div class="card-header p-teal">
                     <h2>Unit 9: Health</h2>
                     <p>A Long and Healthy Life, Eat Drink and Be Healthy, Get Well</p>
                     <div class="badge">Sức khỏe</div>
@@ -515,14 +974,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về cuộc sống khỏe mạnh, dinh dưỡng và phục hồi sức khỏe.</div>
                     <div class="btn-group">
-                        <a href="Unit 9/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 9/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 9')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 10: Technology -->
             <div class="card" data-unit="Unit 10" data-unit-name="Technology">
-                <div class="card-header" style="background: linear-gradient(125deg, #6b21a5, #c084fc);">
+                <div class="card-header p-lavender">
                     <h2>Unit 10: Technology</h2>
                     <p>Inventions, New Ways to Learn, Life in the Future</p>
                     <div class="badge">Công nghệ</div>
@@ -530,14 +989,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về phát minh, cách học mới và cuộc sống trong tương lai.</div>
                     <div class="btn-group">
-                        <a href="Unit 10/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 10/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 10')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 11: Entertainment -->
             <div class="card" data-unit="Unit 11" data-unit-name="Entertainment">
-                <div class="card-header" style="background: linear-gradient(125deg, #b45309, #f59e0b);">
+                <div class="card-header p-amber">
                     <h2>Unit 11: Entertainment</h2>
                     <p>Music, Books and Films</p>
                     <div class="badge">Giải trí</div>
@@ -545,14 +1004,14 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về âm nhạc, sách vở và phim ảnh.</div>
                     <div class="btn-group">
-                        <a href="Unit 11/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 11/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 11')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
 
-            <!-- UNIT 12: Travelling -->
             <div class="card" data-unit="Unit 12" data-unit-name="Travelling">
-                <div class="card-header" style="background: linear-gradient(125deg, #1e3a8a, #2563eb);">
+                <div class="card-header p-mint">
                     <h2>Unit 12: Travelling</h2>
                     <p>Cities of the Future, Independent Life, On the Go, Ecotourism</p>
                     <div class="badge">Du lịch</div>
@@ -560,27 +1019,35 @@
                 <div class="card-body">
                     <div class="desc">Từ vựng về thành phố tương lai, cuộc sống độc lập, du lịch và sinh thái.</div>
                     <div class="btn-group">
-                        <a href="Unit 12/theory.html" class="btn btn-theory">Từ mới</a>
+                        <a href="Unit 12/theory.html" class="btn btn-theory">📖 Từ mới</a>
+                        <button class="btn btn-card-quiz" onclick="openQuizModal('Unit 12')">🧠 Quiz Unit</button>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 
     <!-- TAB 2: CHIẾN THUẬT LÀM BÀI THEO CHUYÊN ĐỀ -->
     <div id="tab-strategy" class="tab-content">
-        <!-- Thanh tìm kiếm cho tab chiến thuật -->
-        <div class="search-card">
-            <input type="text" id="strategySearchInput" placeholder="🔍 Tìm bài học ... (ví dụ: Word form, Lượng từ, Đọc hiểu)" autocomplete="off">
-            <button id="strategySearchBtn">Tìm kiếm</button>
+        <div class="toolbar-panel">
+            <div class="search-card">
+                <input type="text" id="strategySearchInput" placeholder="🔍 Tìm bài học... (VD: Word form, Lượng từ, Đọc hiểu)" autocomplete="off">
+                <button id="strategySearchBtn">Tìm kiếm</button>
+            </div>
+            <div class="filter-pills" id="cdFilterPills">
+                <button class="filter-pill active" onclick="setCdFilter('all', this)">Tất cả Chuyên đề (14)</button>
+                <button class="filter-pill" onclick="setCdFilter('CĐ1', this)">CĐ1: Quảng cáo (6)</button>
+                <button class="filter-pill" onclick="setCdFilter('CĐ2', this)">CĐ2: Điền từ rơi (4)</button>
+                <button class="filter-pill" onclick="setCdFilter('CĐ3', this)">CĐ3: Khuyết thông tin (1)</button>
+                <button class="filter-pill" onclick="setCdFilter('CĐ4', this)">CĐ4: Sắp xếp đoạn (1)</button>
+                <button class="filter-pill" onclick="setCdFilter('CĐ5', this)">CĐ5: Đọc hiểu (2)</button>
+            </div>
         </div>
         <div id="strategySearchResults" class="result-area" style="display: none;"></div>
 
         <div class="grid" id="strategyGrid">
-            <!-- CĐ1: Unit 1 - Word form -->
             <div class="card" data-unit="CĐ1-Unit1" data-unit-name="Word form" data-chuyende="CĐ1">
-                <div class="card-header" style="background: linear-gradient(125deg, #7c3aed, #a78bfa);">
+                <div class="card-header p-lavender">
                     <h2>CĐ1 - Unit 1: Word form</h2>
                     <p>Chuyên đề 1: Đọc điền quảng cáo</p>
                     <div class="badge">Từ loại</div>
@@ -588,14 +1055,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật nhận biết và biến đổi từ loại trong bài đọc điền quảng cáo.</div>
                     <div class="btn-group">
-                        <a href="CĐ1/Unit 1.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ1/Unit 1.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ1: Unit 2 - Trật tự từ -->
             <div class="card" data-unit="CĐ1-Unit2" data-unit-name="Trật tự từ" data-chuyende="CĐ1">
-                <div class="card-header" style="background: linear-gradient(125deg, #8b5cf6, #a78bfa);">
+                <div class="card-header p-lavender">
                     <h2>CĐ1 - Unit 2: Trật tự từ</h2>
                     <p>Chuyên đề 1: Đọc điền quảng cáo</p>
                     <div class="badge">Word order</div>
@@ -603,14 +1069,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật xác định trật tự từ đúng trong câu và đoạn văn quảng cáo.</div>
                     <div class="btn-group">
-                        <a href="CĐ1/Unit 2.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ1/Unit 2.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ1: Unit 3 - Rút gọn mệnh đề quan hệ -->
             <div class="card" data-unit="CĐ1-Unit3" data-unit-name="Rút gọn mệnh đề quan hệ" data-chuyende="CĐ1">
-                <div class="card-header" style="background: linear-gradient(125deg, #9b59b6, #c084fc);">
+                <div class="card-header p-lavender">
                     <h2>CĐ1 - Unit 3: Rút gọn mệnh đề quan hệ</h2>
                     <p>Chuyên đề 1: Đọc điền quảng cáo</p>
                     <div class="badge">Reduced relative clauses</div>
@@ -618,14 +1083,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật nhận biết và rút gọn mệnh đề quan hệ trong bài đọc.</div>
                     <div class="btn-group">
-                        <a href="CĐ1/Unit 3.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ1/Unit 3.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ1: Unit 4 - Giới từ và cụm giới từ -->
             <div class="card" data-unit="CĐ1-Unit4" data-unit-name="Giới từ và cụm giới từ" data-chuyende="CĐ1">
-                <div class="card-header" style="background: linear-gradient(125deg, #8e44ad, #b07cd8);">
+                <div class="card-header p-lavender">
                     <h2>CĐ1 - Unit 4: Giới từ và cụm giới từ</h2>
                     <p>Chuyên đề 1: Đọc điền quảng cáo</p>
                     <div class="badge">Prepositions</div>
@@ -633,14 +1097,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật sử dụng giới từ và cụm giới từ chính xác trong bài đọc.</div>
                     <div class="btn-group">
-                        <a href="CĐ1/Unit 4.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ1/Unit 4.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ1: Unit 5 - Collocations -->
             <div class="card" data-unit="CĐ1-Unit5" data-unit-name="Collocations" data-chuyende="CĐ1">
-                <div class="card-header" style="background: linear-gradient(125deg, #a569bd, #c39bd3);">
+                <div class="card-header p-lavender">
                     <h2>CĐ1 - Unit 5: Collocations</h2>
                     <p>Chuyên đề 1: Đọc điền quảng cáo</p>
                     <div class="badge">Cụm từ kết hợp</div>
@@ -648,14 +1111,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật nhận biết và sử dụng các cụm từ kết hợp thông dụng.</div>
                     <div class="btn-group">
-                        <a href="CĐ1/Unit 5.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ1/Unit 5.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ1: Unit 6 - Ving/to/V -->
             <div class="card" data-unit="CĐ1-Unit6" data-unit-name="V-ing/to V" data-chuyende="CĐ1">
-                <div class="card-header" style="background: linear-gradient(125deg, #b07cd8, #c9a7d8);">
+                <div class="card-header p-lavender">
                     <h2>CĐ1 - Unit 6: V-ing/to V</h2>
                     <p>Chuyên đề 1: Đọc điền quảng cáo</p>
                     <div class="badge">Verb forms</div>
@@ -663,14 +1125,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật phân biệt và sử dụng V-ing, to V và V nguyên thể.</div>
                     <div class="btn-group">
-                        <a href="CĐ1/Unit 6.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ1/Unit 6.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ2: Unit 7 - Lượng từ -->
             <div class="card" data-unit="CĐ2-Unit7" data-unit-name="Lượng từ" data-chuyende="CĐ2">
-                <div class="card-header" style="background: linear-gradient(125deg, #dc2626, #ef4444);">
+                <div class="card-header p-rose">
                     <h2>CĐ2 - Unit 7: Lượng từ</h2>
                     <p>Chuyên đề 2: Đọc điền từ rơi</p>
                     <div class="badge">Quantifiers</div>
@@ -678,14 +1139,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật sử dụng lượng từ trong bài đọc điền từ rơi.</div>
                     <div class="btn-group">
-                        <a href="CĐ2/Unit 7.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ2/Unit 7.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ2: Unit 8 - Cụm động từ -->
             <div class="card" data-unit="CĐ2-Unit8" data-unit-name="Cụm động từ" data-chuyende="CĐ2">
-                <div class="card-header" style="background: linear-gradient(125deg, #e74c3c, #f1948a);">
+                <div class="card-header p-rose">
                     <h2>CĐ2 - Unit 8: Cụm động từ</h2>
                     <p>Chuyên đề 2: Đọc điền từ rơi</p>
                     <div class="badge">Phrasal verbs</div>
@@ -693,14 +1153,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật nhận biết và sử dụng cụm động từ trong bài đọc.</div>
                     <div class="btn-group">
-                        <a href="CĐ2/Unit 8.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ2/Unit 8.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ2: Unit 9 - Cụm giới từ -->
             <div class="card" data-unit="CĐ2-Unit9" data-unit-name="Cụm giới từ" data-chuyende="CĐ2">
-                <div class="card-header" style="background: linear-gradient(125deg, #f39c12, #f5b041);">
+                <div class="card-header p-amber">
                     <h2>CĐ2 - Unit 9: Cụm giới từ</h2>
                     <p>Chuyên đề 2: Đọc điền từ rơi</p>
                     <div class="badge">Prepositional phrases</div>
@@ -708,14 +1167,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật sử dụng cụm giới từ trong bài đọc điền từ rơi.</div>
                     <div class="btn-group">
-                        <a href="CĐ2/Unit 9.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ2/Unit 9.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ2: Unit 10 - Từ vựng -->
             <div class="card" data-unit="CĐ2-Unit10" data-unit-name="Từ vựng" data-chuyende="CĐ2">
-                <div class="card-header" style="background: linear-gradient(125deg, #f1c40f, #f7dc6f);">
+                <div class="card-header p-amber">
                     <h2>CĐ2 - Unit 10: Từ vựng</h2>
                     <p>Chuyên đề 2: Đọc điền từ rơi</p>
                     <div class="badge">Vocabulary</div>
@@ -723,14 +1181,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật mở rộng và lựa chọn từ vựng phù hợp trong bài đọc.</div>
                     <div class="btn-group">
-                        <a href="CĐ2/Unit 10.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ2/Unit 10.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ3: Unit 11 - Đọc điền khuyết thông tin -->
             <div class="card" data-unit="CĐ3-Unit11" data-unit-name="Đọc điền khuyết thông tin" data-chuyende="CĐ3">
-                <div class="card-header" style="background: linear-gradient(125deg, #0891b2, #06b6d4);">
+                <div class="card-header p-teal">
                     <h2>CĐ3 - Unit 11: Đọc điền khuyết thông tin</h2>
                     <p>Chuyên đề 3: Đọc điền khuyết thông tin</p>
                     <div class="badge">Cloze test</div>
@@ -738,14 +1195,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật làm bài đọc điền khuyết thông tin, phân tích dạng câu hỏi và cách tiếp cận.</div>
                     <div class="btn-group">
-                        <a href="CĐ3/Unit 11.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ3/Unit 11.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ4: Unit 12 - Sắp xếp đoạn văn -->
             <div class="card" data-unit="CĐ4-Unit12" data-unit-name="Sắp xếp đoạn văn" data-chuyende="CĐ4">
-                <div class="card-header" style="background: linear-gradient(125deg, #ea580c, #f97316);">
+                <div class="card-header p-peach">
                     <h2>CĐ4 - Unit 12: Sắp xếp đoạn văn</h2>
                     <p>Chuyên đề 4: Sắp xếp đoạn hội thoại/lá thư/đoạn văn</p>
                     <div class="badge">Sentence arrangement</div>
@@ -753,14 +1209,13 @@
                 <div class="card-body">
                     <div class="desc">Chiến thuật sắp xếp đoạn hội thoại, lá thư, đoạn văn theo trật tự logic.</div>
                     <div class="btn-group">
-                        <a href="CĐ4/Unit 12.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ4/Unit 12.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ5: Unit 13 (dạng 1-5) -->
             <div class="card" data-unit="CĐ5-Unit13a" data-unit-name="Đọc hiểu - Dạng 1-5" data-chuyende="CĐ5">
-                <div class="card-header" style="background: linear-gradient(125deg, #1e3a8a, #3b82f6);">
+                <div class="card-header p-sky">
                     <h2>CĐ5 - Unit 13: Đọc hiểu (Dạng 1-5)</h2>
                     <p>Chuyên đề 5: Đọc hiểu</p>
                     <div class="badge">Dạng 1: Đồng nghĩa, trái nghĩa</div>
@@ -774,14 +1229,13 @@
                         <strong>Dạng 5:</strong> Thông tin đúng (true)
                     </div>
                     <div class="btn-group">
-                        <a href="CĐ5/Unit 13-1.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ5/Unit 13-1.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
 
-            <!-- CĐ5: Unit 13 (dạng 6-10) -->
             <div class="card" data-unit="CĐ5-Unit13b" data-unit-name="Đọc hiểu - Dạng 6-10" data-chuyende="CĐ5">
-                <div class="card-header" style="background: linear-gradient(125deg, #1a5276, #2e86c1);">
+                <div class="card-header p-mint">
                     <h2>CĐ5 - Unit 13: Đọc hiểu (Dạng 6-10)</h2>
                     <p>Chuyên đề 5: Đọc hiểu</p>
                     <div class="badge">Dạng 6: Xác định đoạn chứa thông tin</div>
@@ -795,7 +1249,7 @@
                         <strong>Dạng 10:</strong> Tìm ý chính
                     </div>
                     <div class="btn-group">
-                        <a href="CĐ5/Unit 13-2.html" class="btn btn-strategy">Xem</a>
+                        <a href="CĐ5/Unit 13-2.html" class="btn btn-strategy">🎯 Xem</a>
                     </div>
                 </div>
             </div>
@@ -803,39 +1257,258 @@
     </div>
 
     <footer>
-        Ms.Nhi's English Class<br>
+        Ms. Nhi's English Class · Bộ Từ Vựng Ôn Thi THPTQG
     </footer>
 </div>
 
+<!-- Random 30 Flashcards Modal -->
+<div class="modal-overlay" id="flashcardModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3>🎴 Flashcard Ngẫu Nhiên 30 Từ (B2 · C1 · C2)</h3>
+            <button class="close-x" onclick="closeFlashcardsModal()">✕</button>
+        </div>
+
+        <div class="cfg-grid">
+            <div class="cfg-field">
+                <label>Chủ đề</label>
+                <select id="fcUnitFilter" onchange="buildRandomFlashcardDeck()">
+                    <option value="all">Tất cả 12 chủ đề</option>
+                    <option value="Unit 1">Unit 1: Life Stories</option>
+                    <option value="Unit 2">Unit 2: Career</option>
+                    <option value="Unit 3">Unit 3: Environment</option>
+                    <option value="Unit 4">Unit 4: Education</option>
+                    <option value="Unit 5">Unit 5: Culture</option>
+                    <option value="Unit 6">Unit 6: Artificial Intelligence</option>
+                    <option value="Unit 7">Unit 7: The Mass Media</option>
+                    <option value="Unit 8">Unit 8: Sports</option>
+                    <option value="Unit 9">Unit 9: Health</option>
+                    <option value="Unit 10">Unit 10: Technology</option>
+                    <option value="Unit 11">Unit 11: Entertainment</option>
+                    <option value="Unit 12">Unit 12: Travelling</option>
+                </select>
+            </div>
+            <div class="cfg-field">
+                <label>Trình độ (CEFR)</label>
+                <select id="fcLevelFilter" onchange="buildRandomFlashcardDeck()">
+                    <option value="all">Tổng hợp B2 · C1 · C2</option>
+                    <option value="B2">Level B2</option>
+                    <option value="C1">Level C1 (Trọng tâm)</option>
+                    <option value="C2">Level C2 (Nâng cao)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="fcStage"></div>
+    </div>
+</div>
+
+<!-- Quiz Modal (Builder + Interactive Player) -->
+<div class="modal-overlay" id="quizModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3>🧠 Tạo Quiz Từ Vựng THPTQG</h3>
+            <button class="close-x" onclick="closeQuizModal()">✕</button>
+        </div>
+        <div id="quizBody"></div>
+    </div>
+</div>
+
 <script>
-    // ============= TAB SWITCHING LOGIC =============
+    // =========================================================================
+    // KHO TỪ VỰNG B2 - C1 (CHỦ YẾU) - C2 ĐA DẠNG THEO 12 CHỦ ĐỀ THPTQG (120 TỪ)
+    // =========================================================================
+    const THPTQG_VOCAB_BANK = [
+        // UNIT 1: Life Stories
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'C1', word: 'perseverance', pos: 'n', ipa: '/ˌpɜːsɪˈvɪərəns/', meaning: 'sự kiên trì, bền bỉ vượt khó', example: 'Her perseverance in the face of adversity inspired millions.', exampleVi: 'Sự kiên trì của cô trước nghịch cảnh đã truyền cảm hứng cho hàng triệu người.', collocations: 'sheer perseverance, show perseverance', wordFamily: 'persevere (v), perseverance (n), persevering (adj)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'C1', word: 'adversity', pos: 'n', ipa: '/ədˈvɜːsəti/', meaning: 'nghịch cảnh, hoàn cảnh khó khăn', example: 'He demonstrated remarkable courage during times of adversity.', exampleVi: 'Ông đã thể hiện lòng dũng cảm phi thường trong thời kỳ nghịch cảnh.', collocations: 'overcome adversity, in the face of adversity', wordFamily: 'adverse (adj), adversity (n), adversely (adv)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'C1', word: 'resilient', pos: 'adj', ipa: '/rɪˈzɪliənt/', meaning: 'kiên cường, mau phục hồi sau biến cố', example: 'Children are often more resilient than adults give them credit for.', exampleVi: 'Trẻ em thường kiên cường hơn những gì người lớn đánh giá.', collocations: 'emotionally resilient, highly resilient', wordFamily: 'resilience (n), resilient (adj), resiliently (adv)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'B2', word: 'dedicate', pos: 'v', ipa: '/ˈdedɪkeɪt/', meaning: 'cống hiến, dành trọn tâm huyết', example: 'She dedicated her entire career to improving rural healthcare.', exampleVi: 'Bà đã cống hiến cả sự nghiệp để cải thiện y tế nông thôn.', collocations: 'dedicate oneself to, dedicate time to', wordFamily: 'dedicate (v), dedication (n), dedicated (adj)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'C2', word: 'indomitable', pos: 'adj', ipa: '/ɪnˈdɒmɪtəbl/', meaning: 'bất khuất, không thể khuất phục', example: 'The athlete possessed an indomitable spirit despite severe injuries.', exampleVi: 'Vận động viên ấy mang tinh thần bất khuất dù chấn thương nặng.', collocations: 'indomitable spirit, indomitable courage', wordFamily: 'indomitable (adj), indomitably (adv)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'C1', word: 'emulate', pos: 'v', ipa: '/ˈemjuleɪt/', meaning: 'noi gương, phấn đấu sánh ngang', example: 'Young scientists strive to emulate Marie Curie’s groundbreaking work.', exampleVi: 'Các nhà khoa học trẻ nỗ lực noi gương công trình đột phá của Marie Curie.', collocations: 'emulate a role model, seek to emulate', wordFamily: 'emulate (v), emulation (n)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'C1', word: 'philanthropy', pos: 'n', ipa: '/fɪˈlænθrəpi/', meaning: 'lòng nhân ái, hoạt động từ thiện quy mô lớn', example: 'His philanthropy funded scholarships for underprivileged students.', exampleVi: 'Hoạt động từ thiện của ông đã tài trợ học bổng cho học sinh khó khăn.', collocations: 'corporate philanthropy, act of philanthropy', wordFamily: 'philanthropy (n), philanthropist (n), philanthropic (adj)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'B2', word: 'milestone', pos: 'n', ipa: '/ˈmaɪlstəʊn/', meaning: 'cột mốc quan trọng', example: 'Graduating with honours marked a major milestone in her life.', exampleVi: 'Tốt nghiệp loại xuất sắc đánh dấu một cột mốc lớn trong đời cô.', collocations: 'reach a milestone, landmark milestone', wordFamily: 'milestone (n)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'C1', word: 'humility', pos: 'n', ipa: '/hjuːˈmɪləti/', meaning: 'sự khiêm tốn, nhún nhường', example: 'Despite global fame, the inventor spoke with genuine humility.', exampleVi: 'Dù nổi tiếng toàn cầu, nhà phát minh vẫn nói chuyện với sự khiêm tốn chân thành.', collocations: 'sense of humility, accept with humility', wordFamily: 'humble (adj), humility (n), humbly (adv)' },
+        { unit: 'Unit 1', topic: 'Life Stories', level: 'C2', word: 'trailblazer', pos: 'n', ipa: '/ˈtreɪlbleɪzər/', meaning: 'người tiên phong mở đường', example: 'She was a trailblazer in aerospace engineering during the 1960s.', exampleVi: 'Bà là người tiên phong trong ngành kỹ thuật hàng không vũ trụ thập niên 1960.', collocations: 'true trailblazer, be a trailblazer in', wordFamily: 'trailblazer (n), trailblazing (adj)' },
+
+        // UNIT 2: Career
+        { unit: 'Unit 2', topic: 'Career', level: 'C1', word: 'lucrative', pos: 'adj', ipa: '/ˈluːkrətɪv/', meaning: 'sinh lời cao, béo bở', example: 'Data science has emerged as a highly lucrative career path.', exampleVi: 'Khoa học dữ liệu nổi lên như một con đường sự nghiệp thu nhập cao.', collocations: 'lucrative career, lucrative contract', wordFamily: 'lucrative (adj), lucratively (adv)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'C1', word: 'proficiency', pos: 'n', ipa: '/prəˈfɪʃnsi/', meaning: 'sự thành thạo, trình độ chuyên môn cao', example: 'Applicants must demonstrate proficiency in two foreign languages.', exampleVi: 'Ứng viên phải chứng minh sự thành thạo hai ngoại ngữ.', collocations: 'language proficiency, achieve proficiency in', wordFamily: 'proficient (adj), proficiency (n), proficiently (adv)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'B2', word: 'adaptable', pos: 'adj', ipa: '/əˈdæptəbl/', meaning: 'dễ thích nghi, linh hoạt', example: 'Modern employers value graduates who are adaptable to rapid change.', exampleVi: 'Nhà tuyển dụng hiện đại coi trọng sinh viên dễ thích nghi với thay đổi nhanh.', collocations: 'highly adaptable, adaptable workforce', wordFamily: 'adapt (v), adaptation (n), adaptable (adj)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'C1', word: 'remuneration', pos: 'n', ipa: '/rɪˌmjuːnəˈreɪʃn/', meaning: 'thù lao, tiền công xứng đáng', example: 'The company offers competitive remuneration and flexible hours.', exampleVi: 'Công ty đưa ra mức thù lao cạnh tranh và giờ làm linh hoạt.', collocations: 'financial remuneration, fair remuneration', wordFamily: 'remunerate (v), remuneration (n)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'C1', word: 'burnout', pos: 'n', ipa: '/ˈbɜːnaʊt/', meaning: 'sự kiệt sức vì công việc', example: 'Working excessive overtime frequently leads to severe burnout.', exampleVi: 'Làm thêm giờ quá mức thường dẫn đến kiệt sức nghiêm trọng.', collocations: 'suffer from burnout, prevent burnout', wordFamily: 'burnout (n), burn out (phr v)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'B2', word: 'vocational', pos: 'adj', ipa: '/vəʊˈkeɪʃənl/', meaning: 'thuộc về hướng nghiệp, dạy nghề', example: 'Vocational training equips students with practical skills for industry.', exampleVi: 'Đào tạo nghề trang bị cho học sinh kỹ năng thực tiễn cho ngành công nghiệp.', collocations: 'vocational training, vocational guidance', wordFamily: 'vocation (n), vocational (adj)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'C2', word: 'meritocracy', pos: 'n', ipa: '/ˌmerɪˈtɒkrəsi/', meaning: 'chế độ trọng dụng nhân tài', example: 'The organization prides itself on operating as a strict meritocracy.', exampleVi: 'Tổ chức tự hào vận hành theo nguyên tắc trọng dụng nhân tài.', collocations: 'pure meritocracy, promote meritocracy', wordFamily: 'merit (n), meritocracy (n), meritocratic (adj)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'C1', word: 'redundancy', pos: 'n', ipa: '/rɪˈdʌndənsi/', meaning: 'sự cắt giảm nhân sự, dư thừa', example: 'Automation has increased the risk of redundancy in routine jobs.', exampleVi: 'Tự động hóa làm tăng nguy cơ cắt giảm nhân sự ở các việc lặp lại.', collocations: 'face redundancy, voluntary redundancy', wordFamily: 'redundant (adj), redundancy (n)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'C1', word: 'entrepreneurial', pos: 'adj', ipa: '/ˌɒntrəprəˈnɜːriəl/', meaning: 'có tinh thần khởi nghiệp, kinh doanh', example: 'The programme nurtures entrepreneurial thinking among undergraduates.', exampleVi: 'Chương trình nuôi dưỡng tư duy khởi nghiệp cho sinh viên đại học.', collocations: 'entrepreneurial spirit, entrepreneurial skills', wordFamily: 'entrepreneur (n), entrepreneurship (n), entrepreneurial (adj)' },
+        { unit: 'Unit 2', topic: 'Career', level: 'B2', word: 'prospect', pos: 'n', ipa: '/ˈprɒspekt/', meaning: 'triển vọng, cơ hội thăng tiến', example: 'The tech sector offers promising career prospects for young engineers.', exampleVi: 'Ngành công nghệ mang lại triển vọng nghề nghiệp hứa hẹn cho kỹ sư trẻ.', collocations: 'career prospects, bright prospect', wordFamily: 'prospect (n), prospective (adj)' },
+
+        // UNIT 3: Environment
+        { unit: 'Unit 3', topic: 'Environment', level: 'C1', word: 'degrade', pos: 'v', ipa: '/dɪˈɡreɪd/', meaning: 'làm suy thoái, xuống cấp', example: 'Unregulated mining continues to degrade fragile forest ecosystems.', exampleVi: 'Khai thác khoáng sản không kiểm soát tiếp tục làm suy thoái hệ sinh thái rừng.', collocations: 'degrade the environment, soil degradation', wordFamily: 'degrade (v), degradation (n), degradable (adj)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'C1', word: 'mitigate', pos: 'v', ipa: '/ˈmɪtɪɡeɪt/', meaning: 'giảm nhẹ, làm dịu bớt (tác động)', example: 'Reforestation helps mitigate the effects of climate change.', exampleVi: 'Trồng lại rừng giúp giảm nhẹ tác động của biến đổi khí hậu.', collocations: 'mitigate climate change, mitigate risks', wordFamily: 'mitigate (v), mitigation (n)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'B2', word: 'sustainable', pos: 'adj', ipa: '/səˈsteɪnəbl/', meaning: 'bền vững, thân thiện môi trường', example: 'Governments must invest in sustainable public transport networks.', exampleVi: 'Chính phủ cần đầu tư vào mạng lưới giao thông công cộng bền vững.', collocations: 'sustainable development, environmentally sustainable', wordFamily: 'sustain (v), sustainability (n), sustainable (adj), sustainably (adv)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'C2', word: 'irreversible', pos: 'adj', ipa: '/ˌɪrɪˈvɜːsəbl/', meaning: 'không thể đảo ngược', example: 'Scientists warn of irreversible damage to coral reefs.', exampleVi: 'Các nhà khoa học cảnh báo thiệt hại không thể đảo ngược đối với rạn san hô.', collocations: 'irreversible damage, irreversible loss', wordFamily: 'reverse (v), reversible (adj), irreversible (adj)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'C1', word: 'deplete', pos: 'v', ipa: '/dɪˈpliːt/', meaning: 'làm cạn kiệt (tài nguyên)', example: 'Overfishing has severely depleted marine fish stocks.', exampleVi: 'Đánh bắt quá mức đã làm cạn kiệt nghiêm trọng nguồn cá biển.', collocations: 'deplete natural resources, ozone depletion', wordFamily: 'deplete (v), depletion (n), depleted (adj)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'C1', word: 'biodiversity', pos: 'n', ipa: '/ˌbaɪəʊdaɪˈvɜːsəti/', meaning: 'đa dạng sinh học', example: 'Protecting wetlands is vital for preserving regional biodiversity.', exampleVi: 'Bảo vệ vùng đất ngập nước rất quan trọng để gìn giữ đa dạng sinh học.', collocations: 'conserve biodiversity, loss of biodiversity', wordFamily: 'biodiversity (n), biodiverse (adj)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'C1', word: 'contaminate', pos: 'v', ipa: '/kənˈtæmɪneɪt/', meaning: 'làm ô nhiễm, nhiễm độc', example: 'Industrial runoff can contaminate local groundwater supplies.', exampleVi: 'Nước thải công nghiệp có thể làm ô nhiễm nguồn nước ngầm địa phương.', collocations: 'heavily contaminated, contaminate water', wordFamily: 'contaminate (v), contamination (n), contaminant (n)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'B2', word: 'conservation', pos: 'n', ipa: '/ˌkɒnsəˈveɪʃn/', meaning: 'sự bảo tồn', example: 'Wildlife conservation programmes require long-term international funding.', exampleVi: 'Các chương trình bảo tồn động vật hoang dã cần tài trợ quốc tế dài hạn.', collocations: 'wildlife conservation, energy conservation', wordFamily: 'conserve (v), conservation (n), conservationist (n)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'C2', word: 'ecological', pos: 'adj', ipa: '/ˌiːkəˈlɒdʒɪkl/', meaning: 'thuộc về sinh thái', example: 'Deforestation disrupts the delicate ecological balance of the region.', exampleVi: 'Nạn phá rừng phá vỡ sự cân bằng sinh thái mong manh của khu vực.', collocations: 'ecological balance, ecological footprint', wordFamily: 'ecology (n), ecological (adj), ecologically (adv)' },
+        { unit: 'Unit 3', topic: 'Environment', level: 'C1', word: 'biodegradable', pos: 'adj', ipa: '/ˌbaɪəʊdɪˈɡreɪdəbl/', meaning: 'có thể phân hủy sinh học', example: 'Many cafés have switched to biodegradable packaging.', exampleVi: 'Nhiều quán cà phê đã chuyển sang bao bì phân hủy sinh học.', collocations: 'biodegradable waste, biodegradable materials', wordFamily: 'biodegrade (v), biodegradable (adj)' },
+
+        // UNIT 4: Education
+        { unit: 'Unit 4', topic: 'Education', level: 'C1', word: 'pedagogy', pos: 'n', ipa: '/ˈpedəɡɒdʒi/', meaning: 'phương pháp sư phạm, khoa học giảng dạy', example: 'Innovative pedagogy encourages critical inquiry rather than rote learning.', exampleVi: 'Phương pháp sư phạm đổi mới khuyến khích tư duy phản biện hơn là học vẹt.', collocations: 'modern pedagogy, effective pedagogy', wordFamily: 'pedagogy (n), pedagogical (adj)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'C1', word: 'curriculum', pos: 'n', ipa: '/kəˈrɪkjələm/', meaning: 'chương trình giảng dạy', example: 'Financial literacy should be integrated into the national curriculum.', exampleVi: 'Kiến thức tài chính nên được tích hợp vào chương trình học quốc gia.', collocations: 'national curriculum, revise the curriculum', wordFamily: 'curriculum (n), curricular (adj), extracurricular (adj)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'C1', word: 'autonomous', pos: 'adj', ipa: '/ɔːˈtɒnəməs/', meaning: 'tự chủ, độc lập trong học tập', example: 'University students are expected to become autonomous learners.', exampleVi: 'Sinh viên đại học được kỳ vọng trở thành người học tự chủ.', collocations: 'autonomous learner, become autonomous', wordFamily: 'autonomy (n), autonomous (adj), autonomously (adv)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'B2', word: 'literacy', pos: 'n', ipa: '/ˈlɪtərəsi/', meaning: 'năng lực đọc viết, kiến thức nền tảng', example: 'Digital literacy is now as essential as traditional reading skills.', exampleVi: 'Năng lực số hiện nay thiết yếu không kém kỹ năng đọc viết truyền thống.', collocations: 'digital literacy, promote literacy', wordFamily: 'literate (adj), literacy (n), illiterate (adj)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'C2', word: 'erudite', pos: 'adj', ipa: '/ˈerudaɪt/', meaning: 'uyên bác, học rộng biết nhiều', example: 'The professor delivered an erudite lecture on classical linguistics.', exampleVi: 'Vị giáo sư đã có bài giảng uyên bác về ngôn ngữ học cổ điển.', collocations: 'erudite scholar, erudite commentary', wordFamily: 'erudite (adj), erudition (n)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'C1', word: 'disseminate', pos: 'v', ipa: '/dɪˈsemɪneɪt/', meaning: 'phổ biến, truyền bá (kiến thức)', example: 'Open-access journals help disseminate scientific findings worldwide.', exampleVi: 'Tạp chí truy cập mở giúp phổ biến phát hiện khoa học ra toàn cầu.', collocations: 'disseminate knowledge, disseminate information', wordFamily: 'disseminate (v), dissemination (n)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'C1', word: 'cognitive', pos: 'adj', ipa: '/ˈkɒɡnətɪv/', meaning: 'thuộc về nhận thức, tư duy', example: 'Bilingualism can enhance cognitive flexibility in young minds.', exampleVi: 'Song ngữ có thể tăng cường sự linh hoạt nhận thức ở người trẻ.', collocations: 'cognitive skills, cognitive development', wordFamily: 'cognition (n), cognitive (adj)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'B2', word: 'discipline', pos: 'n', ipa: '/ˈdɪsəplɪn/', meaning: 'kỷ luật; ngành học chuyên môn', example: 'Self-discipline is crucial when studying for competitive exams.', exampleVi: 'Tính tự kỷ luật rất quan trọng khi ôn luyện cho các kỳ thi cạnh tranh.', collocations: 'academic discipline, self-discipline', wordFamily: 'discipline (n/v), disciplined (adj)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'C1', word: 'inquisitive', pos: 'adj', ipa: '/ɪnˈkwɪzətɪv/', meaning: 'ham học hỏi, tò mò tìm tòi', example: 'An inquisitive mind drives continuous personal growth.', exampleVi: 'Tâm trí ham học hỏi thúc đẩy sự phát triển bản thân liên tục.', collocations: 'inquisitive mind, inquisitive nature', wordFamily: 'inquire (v), inquiry (n), inquisitive (adj)' },
+        { unit: 'Unit 4', topic: 'Education', level: 'C2', word: 'assimilate', pos: 'v', ipa: '/əˈsɪməleɪt/', meaning: 'tiếp thu, lĩnh hội sâu kiến thức', example: 'It takes time to assimilate complex theoretical concepts.', exampleVi: 'Cần thời gian để tiếp thu các khái niệm lý thuyết phức tạp.', collocations: 'assimilate knowledge, assimilate information', wordFamily: 'assimilate (v), assimilation (n)' },
+
+        // UNIT 5: Culture
+        { unit: 'Unit 5', topic: 'Culture', level: 'C1', word: 'multicultural', pos: 'adj', ipa: '/ˌmʌltiˈkʌltʃərəl/', meaning: 'đa văn hóa', example: 'Living in a multicultural society broadens one’s worldview.', exampleVi: 'Sống trong xã hội đa văn hóa giúp mở rộng thế giới quan.', collocations: 'multicultural society, multicultural heritage', wordFamily: 'culture (n), cultural (adj), multicultural (adj)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'C1', word: 'heritage', pos: 'n', ipa: '/ˈherɪtɪdʒ/', meaning: 'di sản văn hóa', example: 'Preserving intangible cultural heritage strengthens community identity.', exampleVi: 'Bảo tồn di sản văn hóa phi vật thể củng cố bản sắc cộng đồng.', collocations: 'cultural heritage, preserve heritage', wordFamily: 'heritage (n), inherit (v), inheritance (n)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'C1', word: 'etiquette', pos: 'n', ipa: '/ˈetɪkət/', meaning: 'phép lịch sự, nghi thức giao tiếp', example: 'Dining etiquette varies significantly from one country to another.', exampleVi: 'Nghi thức ăn uống khác nhau đáng kể giữa các quốc gia.', collocations: 'social etiquette, business etiquette', wordFamily: 'etiquette (n)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'C2', word: 'xenophobia', pos: 'n', ipa: '/ˌzenəˈfəʊbiə/', meaning: 'tâm lý bài ngoại, kỳ thị người nước ngoài', example: 'Cross-cultural exchange programmes help combat xenophobia.', exampleVi: 'Các chương trình giao lưu văn hóa giúp đẩy lùi tâm lý bài ngoại.', collocations: 'combat xenophobia, overcome xenophobia', wordFamily: 'xenophobia (n), xenophobic (adj)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'B2', word: 'customary', pos: 'adj', ipa: '/ˈkʌstəməri/', meaning: 'theo phong tục, thông lệ', example: 'It is customary to remove one’s shoes before entering the house.', exampleVi: 'Theo phong tục, mọi người cởi giày trước khi bước vào nhà.', collocations: 'customary practice, it is customary to', wordFamily: 'custom (n), customary (adj), customarily (adv)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'C1', word: 'indigenous', pos: 'adj', ipa: '/ɪnˈdɪdʒənəs/', meaning: 'bản địa, thuộc về cư dân gốc', example: 'Efforts are underway to revitalize indigenous languages.', exampleVi: 'Nhiều nỗ lực đang được thực hiện để hồi sinh các ngôn ngữ bản địa.', collocations: 'indigenous culture, indigenous communities', wordFamily: 'indigenous (adj), indigenously (adv)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'C1', word: 'homogenize', pos: 'v', ipa: '/həˈmɒdʒənaɪz/', meaning: 'đồng nhất hóa (làm mất nét riêng)', example: 'Globalization may homogenize local traditions if left unchecked.', exampleVi: 'Toàn cầu hóa có thể đồng nhất hóa truyền thống địa phương nếu thiếu gìn giữ.', collocations: 'homogenize culture, cultural homogenization', wordFamily: 'homogenize (v), homogeneous (adj), homogenization (n)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'B2', word: 'diversity', pos: 'n', ipa: '/daɪˈvɜːsəti/', meaning: 'sự đa dạng', example: 'Festivals celebrate the rich diversity of regional cuisines.', exampleVi: 'Các lễ hội tôn vinh sự đa dạng phong phú của ẩm thực vùng miền.', collocations: 'cultural diversity, embrace diversity', wordFamily: 'diverse (adj), diversity (n), diversify (v)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'C1', word: 'stereotype', pos: 'n', ipa: '/ˈsteriətaɪp/', meaning: 'định kiến rập khuôn', example: 'Authentic media representation challenges outdated stereotypes.', exampleVi: 'Sự phản ánh chân thực trên truyền thông thách thức các định kiến cũ kỹ.', collocations: 'break a stereotype, reinforce stereotypes', wordFamily: 'stereotype (n/v), stereotypical (adj)' },
+        { unit: 'Unit 5', topic: 'Culture', level: 'C2', word: 'quintessential', pos: 'adj', ipa: '/ˌkwɪntɪˈsenʃl/', meaning: 'tiêu biểu nhất, tinh túy nhất', example: 'Ao Dai is regarded as a quintessential symbol of Vietnamese culture.', exampleVi: 'Áo dài được xem là biểu tượng tinh túy nhất của văn hóa Việt Nam.', collocations: 'quintessential example, quintessential symbol', wordFamily: 'quintessential (adj), quintessence (n)' },
+
+        // UNIT 6: Artificial Intelligence
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'C1', word: 'algorithm', pos: 'n', ipa: '/ˈælɡərɪðəm/', meaning: 'thuật toán', example: 'Recommendation algorithms tailor content to each user’s preferences.', exampleVi: 'Thuật toán gợi ý điều chỉnh nội dung theo sở thích từng người dùng.', collocations: 'complex algorithm, biased algorithm', wordFamily: 'algorithm (n), algorithmic (adj)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'C1', word: 'automate', pos: 'v', ipa: '/ˈɔːtəmeɪt/', meaning: 'tự động hóa', example: 'Factories increasingly automate repetitive assembly tasks.', exampleVi: 'Các nhà máy ngày càng tự động hóa các khâu lắp ráp lặp lại.', collocations: 'fully automated, automate processes', wordFamily: 'automate (v), automation (n), automatic (adj)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'C1', word: 'simulate', pos: 'v', ipa: '/ˈsɪmjuleɪt/', meaning: 'mô phỏng, giả lập', example: 'AI models can simulate complex weather patterns accurately.', exampleVi: 'Các mô hình AI có thể mô phỏng chính xác các hình thái thời tiết phức tạp.', collocations: 'simulate reality, computer simulation', wordFamily: 'simulate (v), simulation (n), simulated (adj)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'C2', word: 'ubiquitous', pos: 'adj', ipa: '/juːˈbɪkwɪtəs/', meaning: 'có mặt ở khắp mọi nơi', example: 'Voice assistants have become ubiquitous in modern households.', exampleVi: 'Trợ lý giọng nói đã trở nên phổ biến khắp mọi gia đình hiện đại.', collocations: 'ubiquitous technology, become ubiquitous', wordFamily: 'ubiquitous (adj), ubiquity (n)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'C1', word: 'ethical', pos: 'adj', ipa: '/ˈeθɪkl/', meaning: 'thuộc về đạo đức, chuẩn mực', example: 'Developers must address ethical concerns surrounding facial recognition.', exampleVi: 'Nhà phát triển phải giải quyết các lo ngại đạo đức quanh nhận diện khuôn mặt.', collocations: 'ethical implications, ethical guidelines', wordFamily: 'ethic (n), ethics (n), ethical (adj), ethically (adv)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'B2', word: 'sophisticated', pos: 'adj', ipa: '/səˈfɪstɪkeɪtɪd/', meaning: 'tinh vi, hiện đại bậc cao', example: 'Medical imaging relies on sophisticated neural networks.', exampleVi: 'Chẩn đoán hình ảnh y khoa dựa vào mạng nơ-ron tinh vi.', collocations: 'sophisticated software, highly sophisticated', wordFamily: 'sophisticated (adj), sophistication (n)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'C1', word: 'cognitive', pos: 'adj', ipa: '/ˈkɒɡnətɪv/', meaning: 'mô phỏng nhận thức, trí tuệ', example: 'Unlike human brains, machines lack genuine emotional cognition.', exampleVi: 'Khác với bộ não người, máy móc thiếu nhận thức cảm xúc thực sự.', collocations: 'cognitive computing, cognitive capacity', wordFamily: 'cognition (n), cognitive (adj)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'C1', word: 'displace', pos: 'v', ipa: '/dɪsˈpleɪs/', meaning: 'thay thế, làm mất chỗ đứng', example: 'Experts debate whether generative AI will displace white-collar workers.', exampleVi: 'Chuyên gia tranh luận liệu AI tạo sinh có thay thế lao động văn phòng hay không.', collocations: 'displace workers, job displacement', wordFamily: 'displace (v), displacement (n)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'B2', word: 'diagnostic', pos: 'adj', ipa: '/ˌdaɪəɡˈnɒstɪk/', meaning: 'dùng để chẩn đoán', example: 'AI-powered diagnostic tools detect anomalies much earlier.', exampleVi: 'Công cụ chẩn đoán bằng AI phát hiện bất thường sớm hơn nhiều.', collocations: 'diagnostic tool, diagnostic accuracy', wordFamily: 'diagnose (v), diagnosis (n), diagnostic (adj)' },
+        { unit: 'Unit 6', topic: 'Artificial Intelligence', level: 'C2', word: 'unprecedented', pos: 'adj', ipa: '/ʌnˈpresɪdentɪd/', meaning: 'chưa từng có tiền lệ', example: 'Generative models process language at an unprecedented scale.', exampleVi: 'Các mô hình tạo sinh xử lý ngôn ngữ ở quy mô chưa từng có.', collocations: 'unprecedented pace, at an unprecedented scale', wordFamily: 'precedent (n), unprecedented (adj)' },
+
+        // UNIT 7: The Mass Media
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'C1', word: 'disinformation', pos: 'n', ipa: '/ˌdɪsɪnfəˈmeɪʃn/', meaning: 'thông tin sai lệch có chủ đích', example: 'Fact-checking platforms are essential to counter online disinformation.', exampleVi: 'Nền tảng kiểm chứng thông tin rất cần thiết để chống tin giả có chủ đích.', collocations: 'spread disinformation, combat disinformation', wordFamily: 'inform (v), information (n), disinformation (n)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'C1', word: 'sensationalize', pos: 'v', ipa: '/senˈseɪʃənəlaɪz/', meaning: 'giật gân hóa, thổi phồng tin tức', example: 'Tabloids often sensationalize minor events to attract clicks.', exampleVi: 'Báo lá cải thường giật gân hóa sự việc nhỏ để câu lượt nhấp.', collocations: 'sensationalize news, sensationalist media', wordFamily: 'sensation (n), sensational (adj), sensationalize (v)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'B2', word: 'credible', pos: 'adj', ipa: '/ˈkredəbl/', meaning: 'đáng tin cậy, có cơ sở', example: 'Readers should verify whether a news outlet cites credible sources.', exampleVi: 'Độc giả nên kiểm tra xem trang tin có dẫn nguồn đáng tin cậy không.', collocations: 'credible source, credible evidence', wordFamily: 'credit (n), credible (adj), credibility (n)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'C1', word: 'manipulate', pos: 'v', ipa: '/məˈnɪpjuleɪt/', meaning: 'thao túng (dư luận, dữ liệu)', example: 'Edited clips can easily manipulate public perception.', exampleVi: 'Các đoạn video cắt ghép có thể dễ dàng thao túng nhận thức công chúng.', collocations: 'manipulate public opinion, media manipulation', wordFamily: 'manipulate (v), manipulation (n), manipulative (adj)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'C2', word: 'echo chamber', pos: 'n', ipa: '/ˈekəʊ tʃeɪmbər/', meaning: 'hiệu ứng buồng vang (chỉ nghe ý kiến giống mình)', example: 'Social feeds trap users inside ideological echo chambers.', exampleVi: 'Bảng tin mạng xã hội nhốt người dùng trong các buồng vang quan điểm.', collocations: 'digital echo chamber, escape an echo chamber', wordFamily: 'echo (n/v), chamber (n)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'C1', word: 'censorship', pos: 'n', ipa: '/ˈsensəʃɪp/', meaning: 'sự kiểm duyệt nội dung', example: 'Debates continue over balancing online safety against censorship.', exampleVi: 'Tranh luận vẫn tiếp diễn về việc cân bằng an toàn mạng với kiểm duyệt.', collocations: 'strict censorship, impose censorship', wordFamily: 'censor (v/n), censorship (n)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'B2', word: 'interactive', pos: 'adj', ipa: '/ˌɪntərˈæktɪv/', meaning: 'có tính tương tác cao', example: 'Podcasts and livestreams offer a highly interactive experience.', exampleVi: 'Podcast và phát trực tiếp mang lại trải nghiệm tương tác cao.', collocations: 'interactive media, interactive platform', wordFamily: 'interact (v), interaction (n), interactive (adj)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'C1', word: 'scrutinize', pos: 'v', ipa: '/ˈskruːtɪnaɪz/', meaning: 'xem xét kỹ lưỡng, soi xét cẩn trọng', example: 'Investigative journalists scrutinize official financial reports.', exampleVi: 'Nhà báo điều tra xem xét kỹ lưỡng các báo cáo tài chính chính thức.', collocations: 'closely scrutinize, public scrutiny', wordFamily: 'scrutinize (v), scrutiny (n)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'C1', word: 'viral', pos: 'adj', ipa: '/ˈvaɪrəl/', meaning: 'lan truyền nhanh chóng trên mạng', example: 'The charity campaign went viral within twenty-four hours.', exampleVi: 'Chiến dịch từ thiện đã lan truyền chóng mặt trong vòng 24 giờ.', collocations: 'go viral, viral video', wordFamily: 'viral (adj), virally (adv)' },
+        { unit: 'Unit 7', topic: 'The Mass Media', level: 'C2', word: 'impartial', pos: 'adj', ipa: '/ɪmˈpɑːʃl/', meaning: 'công tâm, không thiên vị', example: 'Public broadcasters are obligated to deliver impartial reporting.', exampleVi: 'Đài phát thanh công có nghĩa vụ đưa tin công tâm, không thiên vị.', collocations: 'impartial journalism, remain impartial', wordFamily: 'partial (adj), impartial (adj), impartiality (n)' },
+
+        // UNIT 8: Sports
+        { unit: 'Unit 8', topic: 'Sports', level: 'C1', word: 'endurance', pos: 'n', ipa: '/ɪnˈdjʊərəns/', meaning: 'sức bền, khả năng chịu đựng lâu dài', example: 'Marathon running demands extraordinary physical and mental endurance.', exampleVi: 'Chạy marathon đòi hỏi sức bền thể chất và tinh thần phi thường.', collocations: 'build endurance, test of endurance', wordFamily: 'endure (v), endurance (n), enduring (adj)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'C1', word: 'sportsmanship', pos: 'n', ipa: '/ˈspɔːtsmənʃɪp/', meaning: 'tinh thần thượng võ trong thể thao', example: 'Shaking hands after a fierce match exemplifies true sportsmanship.', exampleVi: 'Bắt tay sau trận đấu quyết liệt thể hiện tinh thần thể thao đích thực.', collocations: 'good sportsmanship, display sportsmanship', wordFamily: 'sportsman (n), sportsmanship (n)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'B2', word: 'stamina', pos: 'n', ipa: '/ˈstæmɪnə/', meaning: 'thể lực bền bỉ, sức dẻo dai', example: 'Interval training significantly boosts cardiovascular stamina.', exampleVi: 'Tập luyện ngắt quãng giúp tăng đáng kể sức bền tim mạch.', collocations: 'build stamina, lack stamina', wordFamily: 'stamina (n)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'C1', word: 'adrenaline', pos: 'n', ipa: '/əˈdrenəlɪn/', meaning: 'cảm giác phấn khích tột độ', example: 'Extreme sports give participants a powerful adrenaline rush.', exampleVi: 'Thể thao mạo hiểm mang lại cảm giác phấn khích mạnh mẽ cho người chơi.', collocations: 'adrenaline rush, surge of adrenaline', wordFamily: 'adrenaline (n)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'C1', word: 'agility', pos: 'n', ipa: '/əˈdʒɪləti/', meaning: 'sự nhanh nhẹn, linh hoạt', example: 'Badminton players require lightning-fast reflexes and agility.', exampleVi: 'Vận động viên cầu lông cần phản xạ chớp nhoáng và sự nhanh nhẹn.', collocations: 'mental agility, physical agility', wordFamily: 'agile (adj), agility (n)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'C2', word: 'tenacious', pos: 'adj', ipa: '/təˈneɪʃəs/', meaning: 'ngoan cường, bám trụ quyết liệt', example: 'The underdog team put up a tenacious defence throughout the final.', exampleVi: 'Đội cửa dưới đã chơi phòng ngự ngoan cường suốt trận chung kết.', collocations: 'tenacious defender, tenacious effort', wordFamily: 'tenacious (adj), tenacity (n)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'B2', word: 'spectator', pos: 'n', ipa: '/spekˈteɪtər/', meaning: 'khán giả xem trực tiếp tại sân', example: 'Over fifty thousand spectators packed the national stadium.', exampleVi: 'Hơn năm mươi nghìn khán giả đã lấp kín sân vận động quốc gia.', collocations: 'spectator sport, attract spectators', wordFamily: 'spectator (n), spectacle (n), spectacular (adj)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'C1', word: 'disqualify', pos: 'v', ipa: '/dɪsˈkwɒlɪfaɪ/', meaning: 'tước quyền thi đấu, loại khỏi giải', example: 'The sprinter was disqualified following a false start.', exampleVi: 'Vận động viên chạy nước rút bị truất quyền thi đấu do xuất phát lỗi.', collocations: 'disqualify from competition, face disqualification', wordFamily: 'qualify (v), disqualify (v), disqualification (n)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'C1', word: 'camaraderie', pos: 'n', ipa: '/ˌkæməˈrɑːdəri/', meaning: 'tình đồng đội gắn bó', example: 'Team sports foster lifelong camaraderie among players.', exampleVi: 'Thể thao đồng đội bồi đắp tình đồng đội gắn bó lâu dài.', collocations: 'team camaraderie, sense of camaraderie', wordFamily: 'camaraderie (n)' },
+        { unit: 'Unit 8', topic: 'Sports', level: 'C2', word: 'gruelling', pos: 'adj', ipa: '/ˈɡruːəlɪŋ/', meaning: 'khắc nghiệt, vắt kiệt sức lực', example: 'Cyclists endured a gruelling mountain stage in pouring rain.', exampleVi: 'Các tay đua trải qua chặng leo núi khắc nghiệt dưới mưa lớn.', collocations: 'gruelling schedule, gruelling training', wordFamily: 'gruelling (adj)' },
+
+        // UNIT 9: Health
+        { unit: 'Unit 9', topic: 'Health', level: 'C1', word: 'sedentary', pos: 'adj', ipa: '/ˈsedntri/', meaning: 'ít vận động, ngồi nhiều', example: 'A sedentary lifestyle increases the risk of metabolic disorders.', exampleVi: 'Lối sống ít vận động làm tăng nguy cơ rối loạn chuyển hóa.', collocations: 'sedentary lifestyle, sedentary job', wordFamily: 'sedentary (adj)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'C1', word: 'immune', pos: 'adj', ipa: '/ɪˈmjuːn/', meaning: 'thuộc về miễn dịch, miễn nhiễm', example: 'Adequate sleep strengthens the body’s immune response.', exampleVi: 'Ngủ đủ giấc củng cố phản ứng miễn dịch của cơ thể.', collocations: 'immune system, immune response', wordFamily: 'immune (adj), immunity (n), immunize (v)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'B2', word: 'nutritious', pos: 'adj', ipa: '/njuːˈtrɪʃəs/', meaning: 'giàu dinh dưỡng, bổ dưỡng', example: 'School canteens should serve balanced and nutritious meals.', exampleVi: 'Căn-tin trường học nên phục vụ bữa ăn cân bằng và giàu dinh dưỡng.', collocations: 'nutritious diet, nutritious food', wordFamily: 'nutrition (n), nutritious (adj), nutrient (n)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'C1', word: 'longevity', pos: 'n', ipa: '/lɒnˈdʒevəti/', meaning: 'tuổi thọ cao, sự trường thọ', example: 'Regular walking and social ties contribute to human longevity.', exampleVi: 'Đi bộ đều đặn và gắn kết xã hội góp phần kéo dài tuổi thọ.', collocations: 'human longevity, secret to longevity', wordFamily: 'longevity (n)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'C1', word: 'alleviate', pos: 'v', ipa: '/əˈliːvieɪt/', meaning: 'làm thuyên giảm (đau đớn, căng thẳng)', example: 'Mindfulness meditation can alleviate chronic stress.', exampleVi: 'Thiền chánh niệm có thể làm dịu căng thẳng kéo dài.', collocations: 'alleviate symptoms, alleviate pain', wordFamily: 'alleviate (v), alleviation (n)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'C2', word: 'susceptible', pos: 'adj', ipa: '/səˈseptəbl/', meaning: 'dễ bị tổn thương, dễ mắc bệnh', example: 'Exhausted individuals are more susceptible to seasonal infections.', exampleVi: 'Người kiệt sức dễ mắc các bệnh nhiễm trùng theo mùa hơn.', collocations: 'susceptible to illness, highly susceptible', wordFamily: 'susceptible (adj), susceptibility (n)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'C1', word: 'preventative', pos: 'adj', ipa: '/prɪˈventətɪv/', meaning: 'mang tính phòng ngừa', example: 'Annual check-ups are a cornerstone of preventative medicine.', exampleVi: 'Khám sức khỏe định kỳ là nền tảng của y học dự phòng.', collocations: 'preventative care, preventative measures', wordFamily: 'prevent (v), prevention (n), preventative (adj)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'B2', word: 'recuperate', pos: 'v', ipa: '/rɪˈkuːpəreɪt/', meaning: 'hồi phục sức khỏe sau ốm', example: 'She spent two weeks in the countryside to recuperate after surgery.', exampleVi: 'Cô dành hai tuần ở vùng quê để hồi phục sau ca phẫu thuật.', collocations: 'recuperate from illness, time to recuperate', wordFamily: 'recuperate (v), recuperation (n)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'C1', word: 'wholesome', pos: 'adj', ipa: '/ˈhəʊlsəm/', meaning: 'lành mạnh, tốt cho sức khỏe', example: 'Cooking at home encourages wholesome eating habits.', exampleVi: 'Nấu ăn tại nhà khuyến khích thói quen ăn uống lành mạnh.', collocations: 'wholesome food, wholesome lifestyle', wordFamily: 'wholesome (adj)' },
+        { unit: 'Unit 9', topic: 'Health', level: 'C2', word: 'debilitating', pos: 'adj', ipa: '/dɪˈbɪlɪteɪtɪŋ/', meaning: 'làm suy nhược, suy kiệt cơ thể', example: 'Migraines can be a debilitating condition affecting daily productivity.', exampleVi: 'Đau nửa đầu có thể là tình trạng gây suy nhược ảnh hưởng năng suất hằng ngày.', collocations: 'debilitating disease, debilitating effect', wordFamily: 'debilitate (v), debilitating (adj)' },
+
+        // UNIT 10: Technology
+        { unit: 'Unit 10', topic: 'Technology', level: 'C1', word: 'breakthrough', pos: 'n', ipa: '/ˈbreɪkθruː/', meaning: 'bước đột phá khoa học', example: 'Battery storage breakthroughs will accelerate clean energy adoption.', exampleVi: 'Đột phá về lưu trữ pin sẽ thúc đẩy việc ứng dụng năng lượng sạch.', collocations: 'major breakthrough, scientific breakthrough', wordFamily: 'breakthrough (n)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'C1', word: 'obsolete', pos: 'adj', ipa: '/ˌɒbsəˈliːt/', meaning: 'lỗi thời, không còn được dùng nữa', example: 'Rapid software updates quickly render older hardware obsolete.', exampleVi: 'Cập nhật phần mềm nhanh chóng khiến phần cứng cũ trở nên lỗi thời.', collocations: 'become obsolete, render obsolete', wordFamily: 'obsolete (adj), obsolescence (n)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'B2', word: 'cutting-edge', pos: 'adj', ipa: '/ˌkʌtɪŋ ˈedʒ/', meaning: 'tiên tiến nhất, tối tân', example: 'The laboratory is equipped with cutting-edge robotics.', exampleVi: 'Phòng thí nghiệm được trang bị công nghệ robot tối tân nhất.', collocations: 'cutting-edge technology, cutting-edge research', wordFamily: 'cutting-edge (adj)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'C1', word: 'versatile', pos: 'adj', ipa: '/ˈvɜːsətaɪl/', meaning: 'đa năng, linh hoạt nhiều công dụng', example: 'Graphene is a versatile material with applications in electronics.', exampleVi: 'Graphene là vật liệu đa năng có nhiều ứng dụng trong điện tử.', collocations: 'versatile device, remarkably versatile', wordFamily: 'versatile (adj), versatility (n)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'C2', word: 'paradigm', pos: 'n', ipa: '/ˈpærədaɪm/', meaning: 'mô hình tư duy, hệ chuẩn mực mới', example: 'Cloud computing triggered a major paradigm shift in software delivery.', exampleVi: 'Điện toán đám mây tạo ra sự chuyển dịch mô hình lớn trong cung cấp phần mềm.', collocations: 'paradigm shift, new paradigm', wordFamily: 'paradigm (n), paradigmatic (adj)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'C1', word: 'innovative', pos: 'adj', ipa: '/ˈɪnəveɪtɪv/', meaning: 'sáng tạo, mang tính đổi mới', example: 'Startups thrive by proposing innovative solutions to everyday problems.', exampleVi: 'Các công ty khởi nghiệp phát triển nhờ đề xuất giải pháp đổi mới.', collocations: 'innovative approach, innovative design', wordFamily: 'innovate (v), innovation (n), innovative (adj)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'C1', word: 'encrypt', pos: 'v', ipa: '/ɪnˈkrɪpt/', meaning: 'mã hóa (dữ liệu bảo mật)', example: 'Messaging apps encrypt conversations to safeguard user privacy.', exampleVi: 'Ứng dụng nhắn tin mã hóa hội thoại để bảo vệ quyền riêng tư người dùng.', collocations: 'encrypt data, end-to-end encryption', wordFamily: 'encrypt (v), encryption (n), encrypted (adj)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'B2', word: 'feasible', pos: 'adj', ipa: '/ˈfiːzəbl/', meaning: 'khả thi, có thể thực hiện được', example: 'Engineers confirmed that building a solar-powered ferry is feasible.', exampleVi: 'Các kỹ sư xác nhận việc đóng phà chạy năng lượng mặt trời là khả thi.', collocations: 'economically feasible, technically feasible', wordFamily: 'feasible (adj), feasibility (n)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'C1', word: 'seamless', pos: 'adj', ipa: '/ˈsiːmləs/', meaning: 'mượt mà, liền mạch không gián đoạn', example: 'Users expect a seamless transition between mobile and desktop apps.', exampleVi: 'Người dùng kỳ vọng sự chuyển tiếp mượt mà giữa ứng dụng điện thoại và máy tính.', collocations: 'seamless integration, seamless experience', wordFamily: 'seamless (adj), seamlessly (adv)' },
+        { unit: 'Unit 10', topic: 'Technology', level: 'C2', word: 'augment', pos: 'v', ipa: '/ɔːɡˈment/', meaning: 'tăng cường, bổ sung mở rộng', example: 'Augmented reality glasses overlay helpful data onto real-world views.', exampleVi: 'Kính thực tế tăng cường phủ dữ liệu hữu ích lên khung cảnh thực tế.', collocations: 'augment reality, augment capabilities', wordFamily: 'augment (v), augmentation (n), augmented (adj)' },
+
+        // UNIT 11: Entertainment
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'C1', word: 'captivating', pos: 'adj', ipa: '/ˈkæptɪveɪtɪŋ/', meaning: 'cuốn hút, mê hoặc lòng người', example: 'The documentary offers a captivating glimpse into deep-sea life.', exampleVi: 'Bộ phim tài liệu mang đến góc nhìn đầy cuốn hút về sinh vật biển sâu.', collocations: 'captivating performance, captivating story', wordFamily: 'captivate (v), captivating (adj)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'C1', word: 'acclaimed', pos: 'adj', ipa: '/əˈkleɪmd/', meaning: 'được giới phê bình ca ngợi nồng nhiệt', example: 'The critically acclaimed novel was adapted into an award-winning film.', exampleVi: 'Cuốn tiểu thuyết được ca ngợi đã được chuyển thể thành phim đoạt giải.', collocations: 'critically acclaimed, internationally acclaimed', wordFamily: 'acclaim (n/v), acclaimed (adj)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'B2', word: 'genre', pos: 'n', ipa: '/ˈʒɒnrə/', meaning: 'thể loại (nhạc, phim, sách)', example: 'Streaming services categorize thousands of titles by genre.', exampleVi: 'Dịch vụ phát trực tuyến phân loại hàng nghìn tác phẩm theo thể loại.', collocations: 'literary genre, music genre', wordFamily: 'genre (n)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'C1', word: 'immersive', pos: 'adj', ipa: '/ɪˈmɜːsɪv/', meaning: 'đắm chìm, sống động như thật', example: 'Modern cinema sound systems create an immersive atmosphere.', exampleVi: 'Hệ thống âm thanh rạp hiện đại tạo bầu không khí đắm chìm.', collocations: 'immersive experience, immersive storytelling', wordFamily: 'immerse (v), immersion (n), immersive (adj)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'C2', word: 'evocative', pos: 'adj', ipa: '/ɪˈvɒkətɪv/', meaning: 'gợi cảm xúc sâu sắc, gợi nhớ', example: 'The soundtrack features evocative melodies inspired by folk music.', exampleVi: 'Nhạc phim có những giai điệu giàu sức gợi lấy cảm hứng từ dân ca.', collocations: 'evocative imagery, deeply evocative', wordFamily: 'evoke (v), evocative (adj)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'C1', word: 'protagonist', pos: 'n', ipa: '/prəˈtæɡənɪst/', meaning: 'nhân vật chính (trong truyện, phim)', example: 'The protagonist undergoes a profound moral transformation.', exampleVi: 'Nhân vật chính trải qua sự chuyển biến sâu sắc về đạo đức.', collocations: 'central protagonist, sympathetic protagonist', wordFamily: 'protagonist (n)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'C1', word: 'binge-watch', pos: 'v', ipa: '/ˈbɪndʒ wɒtʃ/', meaning: 'cày phim liên tục nhiều tập', example: 'Many viewers binge-watch an entire season over a single weekend.', exampleVi: 'Nhiều khán giả xem liền một mạch cả mùa phim chỉ trong cuối tuần.', collocations: 'binge-watch a series, binge-watching habit', wordFamily: 'binge-watch (v)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'B2', word: 'masterpiece', pos: 'n', ipa: '/ˈmɑːstəpiːs/', meaning: 'kiệt tác nghệ thuật', example: 'The symphony is widely hailed as the composer’s finest masterpiece.', exampleVi: 'Bản giao hưởng được ca ngợi rộng rãi là kiệt tác hay nhất của nhạc sĩ.', collocations: 'literary masterpiece, timeless masterpiece', wordFamily: 'masterpiece (n)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'C1', word: 'cathartic', pos: 'adj', ipa: '/kəˈθɑːtɪk/', meaning: 'giúp giải tỏa cảm xúc', example: 'Listening to expressive music can be a deeply cathartic experience.', exampleVi: 'Nghe nhạc giàu cảm xúc có thể là trải nghiệm giải tỏa tinh thần sâu sắc.', collocations: 'cathartic experience, cathartic release', wordFamily: 'catharsis (n), cathartic (adj)' },
+        { unit: 'Unit 11', topic: 'Entertainment', level: 'C2', word: 'ephemeral', pos: 'adj', ipa: '/ɪˈfemərəl/', meaning: 'phù du, ngắn ngủi chóng tàn', example: 'Internet fame is often ephemeral compared with classic literature.', exampleVi: 'Danh tiếng trên mạng thường ngắn ngủi hơn nhiều so với văn học kinh điển.', collocations: 'ephemeral fame, ephemeral trend', wordFamily: 'ephemeral (adj)' },
+
+        // UNIT 12: Travelling
+        { unit: 'Unit 12', topic: 'Travelling', level: 'C1', word: 'itinerary', pos: 'n', ipa: '/aɪˈtɪnərəri/', meaning: 'lịch trình chuyến đi chi tiết', example: 'We left room in our itinerary for spontaneous exploration.', exampleVi: 'Chúng tôi chừa khoảng trống trong lịch trình để tự do khám phá.', collocations: 'detailed itinerary, plan an itinerary', wordFamily: 'itinerary (n)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'C1', word: 'ecotourism', pos: 'n', ipa: '/ˈiːkəʊtʊərɪzəm/', meaning: 'du lịch sinh thái có trách nhiệm', example: 'Responsible ecotourism generates income for local conservation.', exampleVi: 'Du lịch sinh thái có trách nhiệm tạo nguồn thu cho bảo tồn địa phương.', collocations: 'promote ecotourism, sustainable ecotourism', wordFamily: 'ecotourism (n), ecotourist (n)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'B2', word: 'picturesque', pos: 'adj', ipa: '/ˌpɪktʃəˈresk/', meaning: 'đẹp như tranh vẽ', example: 'Tourists flocked to the picturesque coastal village at sunset.', exampleVi: 'Du khách đổ về ngôi làng ven biển đẹp như tranh lúc hoàng hôn.', collocations: 'picturesque village, picturesque scenery', wordFamily: 'picturesque (adj)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'C1', word: 'hospitality', pos: 'n', ipa: '/ˌhɒspɪˈtæləti/', meaning: 'lòng hiếu khách; ngành dịch vụ lưu trú', example: 'Visitors warmly praised the genuine hospitality of local residents.', exampleVi: 'Du khách khen ngợi nồng nhiệt lòng hiếu khách chân thành của người dân.', collocations: 'warm hospitality, hospitality industry', wordFamily: 'hospitable (adj), hospitality (n)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'C2', word: 'wanderlust', pos: 'n', ipa: '/ˈwɒndəlʌst/', meaning: 'niềm đam mê xê dịch, khám phá', example: 'Reading travel memoirs awakened her lifelong wanderlust.', exampleVi: 'Đọc hồi ký du lịch đã khơi dậy niềm đam mê xê dịch suốt đời của cô.', collocations: 'satisfy wanderlust, sense of wanderlust', wordFamily: 'wanderlust (n)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'C1', word: 'excursion', pos: 'n', ipa: '/ɪkˈskɜːʃn/', meaning: 'chuyến tham quan ngắn ngày', example: 'The resort organizes guided excursions to nearby limestone caves.', exampleVi: 'Khu nghỉ dưỡng tổ chức các chuyến tham quan có hướng dẫn tới hang đá vôi.', collocations: 'day excursion, go on an excursion', wordFamily: 'excursion (n)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'C1', word: 'unspoilt', pos: 'adj', ipa: '/ˌʌnˈspɔɪlt/', meaning: 'hoang sơ, chưa bị thương mại hóa', example: 'Hikers seek unspoilt trails far away from crowded resorts.', exampleVi: 'Người leo núi tìm kiếm những cung đường hoang sơ xa khu nghỉ dưỡng đông đúc.', collocations: 'unspoilt nature, unspoilt beaches', wordFamily: 'spoil (v), unspoilt (adj)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'B2', word: 'accommodate', pos: 'v', ipa: '/əˈkɒmədeɪt/', meaning: 'cung cấp chỗ ở; đáp ứng nhu cầu', example: 'Eco-lodges are designed to accommodate guests with minimal impact.', exampleVi: 'Nhà nghỉ sinh thái được thiết kế đón khách với tác động tối thiểu.', collocations: 'accommodate tourists, accommodation facilities', wordFamily: 'accommodate (v), accommodation (n)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'C1', word: 'overtourism', pos: 'n', ipa: '/ˌəʊvəˈtʊərɪzəm/', meaning: 'tình trạng quá tải du lịch', example: 'Historic cities are introducing visitor caps to curb overtourism.', exampleVi: 'Các thành phố cổ đang áp dụng giới hạn khách để kiềm chế quá tải du lịch.', collocations: 'curb overtourism, tackle overtourism', wordFamily: 'overtourism (n), tourist (n)' },
+        { unit: 'Unit 12', topic: 'Travelling', level: 'C2', word: 'off the beaten track', pos: 'idiom', ipa: '/ɒf ðə ˌbiːtn ˈtræk/', meaning: 'nơi hẻo lánh, ít khách du lịch biết đến', example: 'We preferred exploring villages off the beaten track.', exampleVi: 'Chúng tôi thích khám phá những ngôi làng yên tĩnh ít người lui tới.', collocations: 'travel off the beaten track', wordFamily: 'idiom' }
+    ];
+
+    // =========================================================================
+    // TAB SWITCHING LOGIC
+    // =========================================================================
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
 
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const targetTab = btn.getAttribute('data-tab');
-            
             tabBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            
             tabContents.forEach(content => {
-                content.classList.remove('active-tab');
-                if (content.id === targetTab) {
-                    content.classList.add('active-tab');
-                }
+                content.classList.toggle('active-tab', content.id === targetTab);
             });
         });
     });
 
-    // ============= TÌM KIẾM BÀI HỌC (TAB 1) =============
+    // =========================================================================
+    // SEARCH & CHUYÊN ĐỀ FILTER
+    // =========================================================================
+    let activeCdFilter = 'all';
+
+    function normalizeVi(str) {
+        return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function setCdFilter(cd, btnEl) {
+        activeCdFilter = cd;
+        document.querySelectorAll('#cdFilterPills .filter-pill').forEach(p => p.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        applyStrategyCdFilter();
+    }
+
+    function applyStrategyCdFilter() {
+        document.querySelectorAll('#strategyGrid .card[data-unit]').forEach(card => {
+            const cd = card.getAttribute('data-chuyende');
+            card.style.display = (activeCdFilter === 'all' || cd === activeCdFilter) ? 'flex' : 'none';
+        });
+    }
+
     const searchInput = document.getElementById('unitSearchInput');
     const searchBtn = document.getElementById('searchBtn');
     const resultDiv = document.getElementById('searchResults');
-    const unitGrid = document.getElementById('unitGrid');
     const allCards = document.querySelectorAll('#unitGrid .card[data-unit]');
 
-    // Danh sách tất cả bài học để tìm kiếm
     const unitData = [
         { unit: 'Unit 1', name: 'Life Stories', topic: 'Nhân vật lịch sử', description: 'Từ vựng về những con người trong lịch sử, hành trình truyền cảm hứng và những câu chuyện định hình chúng ta.' },
         { unit: 'Unit 2', name: 'Career', topic: 'Định hướng nghề nghiệp', description: 'Từ vựng về thế giới công việc, con đường sự nghiệp và các công việc tương lai.' },
@@ -848,68 +1521,49 @@
         { unit: 'Unit 9', name: 'Health', topic: 'Sức khỏe', description: 'Từ vựng về cuộc sống khỏe mạnh, dinh dưỡng và phục hồi sức khỏe.' },
         { unit: 'Unit 10', name: 'Technology', topic: 'Công nghệ', description: 'Từ vựng về phát minh, cách học mới và cuộc sống trong tương lai.' },
         { unit: 'Unit 11', name: 'Entertainment', topic: 'Giải trí', description: 'Từ vựng về âm nhạc, sách vở và phim ảnh.' },
-        { unit: 'Unit 12', name: 'Travelling', topic: 'Du lịch', description: 'Từ vựng về thành phố tương lai, cuộc sống độc lập, du lịch và sinh thái.' },
+        { unit: 'Unit 12', name: 'Travelling', topic: 'Du lịch', description: 'Từ vựng về thành phố tương lai, cuộc sống độc lập, du lịch và sinh thái.' }
     ];
 
     function closeSearchBox() {
         if (resultDiv) {
-            resultDiv.style.display = "none";
-            resultDiv.innerHTML = "";
+            resultDiv.style.display = 'none';
+            resultDiv.innerHTML = '';
         }
-        if (searchInput) searchInput.value = "";
-        // Hiện lại tất cả các card
-        allCards.forEach(card => {
-            card.style.display = 'flex';
-        });
+        if (searchInput) searchInput.value = '';
+        allCards.forEach(card => { card.style.display = 'flex'; });
     }
 
     function performSearch() {
         if (!searchInput || !resultDiv) return;
-        
-        const keyword = searchInput.value.trim().toLowerCase();
-        
-        if (keyword === "") {
+        const keyword = normalizeVi(searchInput.value.trim());
+        if (keyword === '') {
             closeSearchBox();
             return;
         }
 
-        // Lọc các bài học phù hợp
         const matchedUnits = unitData.filter(item =>
-            item.unit.toLowerCase().includes(keyword) ||
-            item.name.toLowerCase().includes(keyword) ||
-            item.topic.toLowerCase().includes(keyword) ||
-            item.description.toLowerCase().includes(keyword)
+            normalizeVi(item.unit).includes(keyword) ||
+            normalizeVi(item.name).includes(keyword) ||
+            normalizeVi(item.topic).includes(keyword) ||
+            normalizeVi(item.description).includes(keyword)
         );
 
-        // Nếu có kết quả, ẩn grid và hiển thị kết quả tìm kiếm
+        allCards.forEach(card => { card.style.display = 'none'; });
+
         if (matchedUnits.length === 0) {
-            // Ẩn tất cả card
-            allCards.forEach(card => {
-                card.style.display = 'none';
-            });
-            
-            resultDiv.style.display = "block";
+            resultDiv.style.display = 'block';
             resultDiv.innerHTML = `
-                <div class="close-search"><span id="closeSearchBtnNoResult">Đóng</span></div>
-                <div class="no-result">Không tìm thấy bài học "${searchInput.value}". Hãy thử từ khóa khác nhé!</div>
+                <div class="close-search"><span>Kết quả tìm kiếm</span><span class="close-btn" id="closeSearchBtnNoResult">Đóng</span></div>
+                <div class="no-result">Không tìm thấy bài học "${escapeHtml(searchInput.value)}". Hãy thử từ khóa khác nhé!</div>
             `;
-            const closeBtn = document.getElementById('closeSearchBtnNoResult');
-            if (closeBtn) closeBtn.onclick = closeSearchBox;
+            document.getElementById('closeSearchBtnNoResult').onclick = closeSearchBox;
             return;
         }
 
-        // Ẩn tất cả card
-        allCards.forEach(card => {
-            card.style.display = 'none';
-        });
-
-        // Hiển thị kết quả
-        let resultsHtml = `<div class="close-search"><span id="closeSearchBtnResult">Đóng</span></div>`;
+        let resultsHtml = `<div class="close-search"><span>Tìm thấy ${matchedUnits.length} bài học</span><span class="close-btn" id="closeSearchBtnResult">Đóng</span></div>`;
         matchedUnits.forEach(item => {
-            // Tìm card tương ứng để lấy link
             const card = document.querySelector(`#unitGrid .card[data-unit="${item.unit}"]`);
             const link = card ? card.querySelector('.btn-theory').getAttribute('href') : '#';
-            
             resultsHtml += `
                 <div class="result-card" onclick="window.location.href='${link}'">
                     <a href="${link}">
@@ -920,37 +1574,23 @@
                 </div>
             `;
         });
-        
-        resultDiv.style.display = "block";
+
+        resultDiv.style.display = 'block';
         resultDiv.innerHTML = resultsHtml;
-        
-        const closeBtn = document.getElementById('closeSearchBtnResult');
-        if (closeBtn) closeBtn.onclick = closeSearchBox;
+        document.getElementById('closeSearchBtnResult').onclick = closeSearchBox;
     }
 
-    // Gắn sự kiện cho nút tìm kiếm TAB 1
-    if (searchBtn) {
-        searchBtn.addEventListener('click', performSearch);
-    }
+    if (searchBtn) searchBtn.addEventListener('click', performSearch);
     if (searchInput) {
-        searchInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') performSearch();
-        });
-        searchInput.addEventListener('input', function() {
-            if (this.value.trim() === '') {
-                closeSearchBox();
-            }
-        });
+        searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') performSearch(); });
+        searchInput.addEventListener('input', function() { if (this.value.trim() === '') closeSearchBox(); });
     }
 
-    // ============= TÌM KIẾM BÀI HỌC (TAB 2: CHIẾN THUẬT) =============
     const strategySearchInput = document.getElementById('strategySearchInput');
     const strategySearchBtn = document.getElementById('strategySearchBtn');
     const strategyResultDiv = document.getElementById('strategySearchResults');
-    const strategyGrid = document.getElementById('strategyGrid');
     const strategyCards = document.querySelectorAll('#strategyGrid .card[data-unit]');
 
-    // Danh sách bài học chiến thuật
     const strategyUnitData = [
         { unit: 'CĐ1-Unit1', name: 'Word form', chuyende: 'CĐ1', description: 'Chiến thuật nhận biết và biến đổi từ loại trong bài đọc điền quảng cáo.' },
         { unit: 'CĐ1-Unit2', name: 'Trật tự từ', chuyende: 'CĐ1', description: 'Chiến thuật xác định trật tự từ đúng trong câu và đoạn văn quảng cáo.' },
@@ -970,64 +1610,45 @@
 
     function closeStrategySearchBox() {
         if (strategyResultDiv) {
-            strategyResultDiv.style.display = "none";
-            strategyResultDiv.innerHTML = "";
+            strategyResultDiv.style.display = 'none';
+            strategyResultDiv.innerHTML = '';
         }
-        if (strategySearchInput) strategySearchInput.value = "";
-        // Hiện lại tất cả các card
-        strategyCards.forEach(card => {
-            card.style.display = 'flex';
-        });
+        if (strategySearchInput) strategySearchInput.value = '';
+        applyStrategyCdFilter();
     }
 
     function performStrategySearch() {
         if (!strategySearchInput || !strategyResultDiv) return;
-        
-        const keyword = strategySearchInput.value.trim().toLowerCase();
-        
-        if (keyword === "") {
+        const keyword = normalizeVi(strategySearchInput.value.trim());
+        if (keyword === '') {
             closeStrategySearchBox();
             return;
         }
 
-        // Lọc các bài học phù hợp
         const matchedUnits = strategyUnitData.filter(item =>
-            item.unit.toLowerCase().includes(keyword) ||
-            item.name.toLowerCase().includes(keyword) ||
-            item.chuyende.toLowerCase().includes(keyword) ||
-            item.description.toLowerCase().includes(keyword)
+            normalizeVi(item.unit).includes(keyword) ||
+            normalizeVi(item.name).includes(keyword) ||
+            normalizeVi(item.chuyende).includes(keyword) ||
+            normalizeVi(item.description).includes(keyword)
         );
 
-        // Nếu có kết quả, ẩn grid và hiển thị kết quả tìm kiếm
+        strategyCards.forEach(card => { card.style.display = 'none'; });
+
         if (matchedUnits.length === 0) {
-            // Ẩn tất cả card
-            strategyCards.forEach(card => {
-                card.style.display = 'none';
-            });
-            
-            strategyResultDiv.style.display = "block";
+            strategyResultDiv.style.display = 'block';
             strategyResultDiv.innerHTML = `
-                <div class="close-search"><span id="closeStrategySearchBtnNoResult">Đóng</span></div>
-                <div class="no-result">Không tìm thấy bài học "${strategySearchInput.value}". Hãy thử từ khóa khác nhé!</div>
+                <div class="close-search"><span>Kết quả tìm kiếm</span><span class="close-btn" id="closeStrategySearchBtnNoResult">Đóng</span></div>
+                <div class="no-result">Không tìm thấy bài học "${escapeHtml(strategySearchInput.value)}". Hãy thử từ khóa khác nhé!</div>
             `;
-            const closeBtn = document.getElementById('closeStrategySearchBtnNoResult');
-            if (closeBtn) closeBtn.onclick = closeStrategySearchBox;
+            document.getElementById('closeStrategySearchBtnNoResult').onclick = closeStrategySearchBox;
             return;
         }
 
-        // Ẩn tất cả card
-        strategyCards.forEach(card => {
-            card.style.display = 'none';
-        });
-
-        // Hiển thị kết quả
-        let resultsHtml = `<div class="close-search"><span id="closeStrategySearchBtnResult">Đóng</span></div>`;
+        let resultsHtml = `<div class="close-search"><span>Tìm thấy ${matchedUnits.length} bài chuyên đề</span><span class="close-btn" id="closeStrategySearchBtnResult">Đóng</span></div>`;
         matchedUnits.forEach(item => {
-            // Tìm card tương ứng để lấy link
             const card = document.querySelector(`#strategyGrid .card[data-unit="${item.unit}"]`);
             const link = card ? card.querySelector('.btn-strategy').getAttribute('href') : '#';
             const displayName = card ? card.querySelector('.card-header h2').textContent : item.name;
-            
             resultsHtml += `
                 <div class="result-card" onclick="window.location.href='${link}'">
                     <a href="${link}">
@@ -1038,47 +1659,463 @@
                 </div>
             `;
         });
-        
-        strategyResultDiv.style.display = "block";
+
+        strategyResultDiv.style.display = 'block';
         strategyResultDiv.innerHTML = resultsHtml;
-        
-        const closeBtn = document.getElementById('closeStrategySearchBtnResult');
-        if (closeBtn) closeBtn.onclick = closeStrategySearchBox;
+        document.getElementById('closeStrategySearchBtnResult').onclick = closeStrategySearchBox;
     }
 
-    // Gắn sự kiện cho nút tìm kiếm TAB 2
-    if (strategySearchBtn) {
-        strategySearchBtn.addEventListener('click', performStrategySearch);
-    }
+    if (strategySearchBtn) strategySearchBtn.addEventListener('click', performStrategySearch);
     if (strategySearchInput) {
-        strategySearchInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') performStrategySearch();
-        });
-        strategySearchInput.addEventListener('input', function() {
-            if (this.value.trim() === '') {
-                closeStrategySearchBox();
+        strategySearchInput.addEventListener('keypress', e => { if (e.key === 'Enter') performStrategySearch(); });
+        strategySearchInput.addEventListener('input', function() { if (this.value.trim() === '') closeStrategySearchBox(); });
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function speakWord(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // FLASHCARD NGẪU NHIÊN 30 TỪ (LEVEL B2 - C1 - C2)
+    // =========================================================================
+    let fcDeck = [];
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    function openRandomFlashcardsModal() {
+        document.getElementById('flashcardModal').classList.add('active');
+        buildRandomFlashcardDeck();
+    }
+
+    function closeFlashcardsModal() {
+        document.getElementById('flashcardModal').classList.remove('active');
+    }
+
+    function buildRandomFlashcardDeck() {
+        const unitVal = document.getElementById('fcUnitFilter').value;
+        const lvlVal = document.getElementById('fcLevelFilter').value;
+
+        const pool = THPTQG_VOCAB_BANK.filter(w =>
+            (unitVal === 'all' || w.unit === unitVal) &&
+            (lvlVal === 'all' || w.level === lvlVal)
+        );
+
+        fcDeck = shuffleArray(pool).slice(0, 30);
+        fcIdx = 0;
+        fcFlipped = false;
+        renderFlashcardView();
+    }
+
+    function renderFlashcardView() {
+        const stage = document.getElementById('fcStage');
+        if (fcDeck.length === 0) {
+            stage.innerHTML = `<div class="no-result">Không có từ vựng phù hợp với bộ lọc này.</div>`;
+            return;
+        }
+
+        const item = fcDeck[fcIdx];
+        stage.innerHTML = `
+            <div class="fc-scene" onclick="flipFc()">
+                <div class="fc-inner ${fcFlipped ? 'flipped' : ''}" id="fcInnerBox">
+                    <div class="fc-face">
+                        <div class="fc-top">
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--ink-secondary);">${escapeHtml(item.unit)} · ${escapeHtml(item.topic)}</span>
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <span class="lvl-badge lvl-${item.level}">${item.level}</span>
+                                <button class="tool-btn sm" onclick="event.stopPropagation(); speakWord(this.dataset.word)" data-word="${escapeHtml(item.word)}" title="Nghe phát âm">🔊</button>
+                            </div>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-word">${escapeHtml(item.word)} <span style="font-size:0.95rem; font-weight:600; color:var(--ink-muted);">(${escapeHtml(item.pos)})</span></div>
+                            <div class="fc-ipa">${escapeHtml(item.ipa)}</div>
+                        </div>
+                        <div style="text-align:center; font-size:0.78rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn vào thẻ (hoặc phím Space) để lật xem nghĩa &amp; collocations
+                        </div>
+                    </div>
+
+                    <div class="fc-face fc-back">
+                        <div class="fc-top">
+                            <span class="lvl-badge lvl-${item.level}">${item.level} · ${escapeHtml(item.unit)}</span>
+                            <button class="tool-btn sm" onclick="event.stopPropagation(); speakWord(this.dataset.word)" data-word="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-meaning">${escapeHtml(item.meaning)}</div>
+                            <div class="fc-extra">
+                                <div><strong>Ex:</strong> ${escapeHtml(item.example)} <em>(${escapeHtml(item.exampleVi)})</em></div>
+                                <div style="margin-top:4px;"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>
+                                <div style="margin-top:4px;"><strong>Word Family:</strong> ${escapeHtml(item.wordFamily)}</div>
+                            </div>
+                        </div>
+                        <div style="text-align:center; font-size:0.78rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn để quay lại mặt trước
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fc-controls">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button class="tool-btn sm" onclick="stepFc(-1)">← Trước</button>
+                    <span style="font-size:0.86rem; font-weight:700;">Thẻ ${fcIdx + 1} / ${fcDeck.length}</span>
+                    <button class="tool-btn sm" onclick="stepFc(1)">Tiếp →</button>
+                </div>
+                <button class="tool-btn sm mint" onclick="buildRandomFlashcardDeck()">🔄 Tạo bộ 30 thẻ mới</button>
+            </div>
+        `;
+    }
+
+    function flipFc() {
+        fcFlipped = !fcFlipped;
+        const el = document.getElementById('fcInnerBox');
+        if (el) el.classList.toggle('flipped', fcFlipped);
+    }
+
+    function stepFc(delta) {
+        if (fcDeck.length === 0) return;
+        fcIdx = (fcIdx + delta + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcardView();
+    }
+
+    // =========================================================================
+    // TẠO QUIZ TỪ VỰNG (NGHĨA / WORD FORM / COLLOCATION)
+    // =========================================================================
+    let quizQs = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+
+    function openQuizModal(presetUnit = 'all') {
+        document.getElementById('quizModal').classList.add('active');
+        renderQuizBuilder(presetUnit);
+    }
+
+    function closeQuizModal() {
+        document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function renderQuizBuilder(presetUnit = 'all') {
+        const body = document.getElementById('quizBody');
+        body.innerHTML = `
+            <div class="cfg-grid">
+                <div class="cfg-field">
+                    <label>Chủ đề từ vựng</label>
+                    <select id="qzUnit">
+                        <option value="all">Tất cả 12 chủ đề</option>
+                        ${unitData.map(u => `<option value="${u.unit}" ${presetUnit === u.unit ? 'selected' : ''}>${u.unit}: ${u.name}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="cfg-field">
+                    <label>Trình độ (CEFR)</label>
+                    <select id="qzLevel">
+                        <option value="all">Tổng hợp B2 · C1 · C2</option>
+                        <option value="B2">Level B2</option>
+                        <option value="C1">Level C1 (Trọng tâm)</option>
+                        <option value="C2">Level C2 (Nâng cao)</option>
+                    </select>
+                </div>
+                <div class="cfg-field">
+                    <label>Số câu hỏi</label>
+                    <select id="qzCount">
+                        <option value="10" selected>10 câu</option>
+                        <option value="15">15 câu</option>
+                        <option value="20">20 câu</option>
+                        <option value="30">30 câu</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="font-size:0.8rem; font-weight:700; color:var(--ink-secondary); margin-bottom:6px;">Dạng câu hỏi:</div>
+            <div class="cfg-checks">
+                <label class="cfg-check"><input type="checkbox" id="qzMeaning" checked> Nghĩa của từ</label>
+                <label class="cfg-check"><input type="checkbox" id="qzWordForm" checked> Word Form</label>
+                <label class="cfg-check"><input type="checkbox" id="qzCollocation" checked> Collocation</label>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button class="tool-btn" onclick="closeQuizModal()">Đóng</button>
+                <button class="tool-btn primary" onclick="startVocabQuiz()">▶ Bắt đầu làm Quiz</button>
+            </div>
+        `;
+    }
+
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function makeMeaningQ(item, allBank) {
+        const dir = Math.random() < 0.6 ? 'EN_VI' : 'VI_EN';
+        const others = shuffleArray(allBank.filter(w => w.word !== item.word));
+        if (dir === 'EN_VI') {
+            const opts = shuffleArray([item.meaning, ...others.slice(0, 3).map(o => o.meaning)]);
+            return {
+                tag: `Nghĩa của từ · ${item.level} · ${item.unit}`,
+                prompt: `Từ "${item.word}" (${item.pos}) có nghĩa là gì?`,
+                context: item.example,
+                options: opts,
+                answer: item.meaning,
+                item
+            };
+        }
+        const opts = shuffleArray([item.word, ...others.slice(0, 3).map(o => o.word)]);
+        const masked = item.example.replace(new RegExp(`\\b${escapeRegex(item.word)}\\w*\\b`, 'gi'), '________');
+        return {
+            tag: `Nghĩa của từ · ${item.level} · ${item.unit}`,
+            prompt: `Từ tiếng Anh nào có nghĩa "${item.meaning}"?`,
+            context: masked,
+            options: opts,
+            answer: item.word,
+            item
+        };
+    }
+
+    function makeWordFormQ(item) {
+        if (!item.wordFamily || item.wordFamily === 'idiom') return null;
+        const forms = item.wordFamily.split(',').map(s => s.replace(/\([^)]*\)/g, '').trim()).filter(Boolean);
+        if (forms.length < 2) return null;
+
+        for (const form of forms.slice().sort((a, b) => b.length - a.length)) {
+            const rx = new RegExp(`\\b(${escapeRegex(form)}(?:s|es|ed|ing)?)\\b`, 'i');
+            const m = item.example.match(rx);
+            if (m) {
+                const ans = m[1];
+                const masked = item.example.replace(rx, '________');
+                const distractors = [];
+                const seen = new Set([ans.toLowerCase()]);
+                for (const f of shuffleArray(forms)) {
+                    if (!seen.has(f.toLowerCase())) {
+                        seen.add(f.toLowerCase());
+                        distractors.push(f);
+                    }
+                    if (distractors.length === 3) break;
+                }
+                const baseClean = item.word.toLowerCase();
+                const fallbacks = [baseClean + 'ly', baseClean + 's', baseClean + 'ed', baseClean + 'ing'];
+                for (const fb of fallbacks) {
+                    if (distractors.length >= 3) break;
+                    if (!seen.has(fb)) { seen.add(fb); distractors.push(fb); }
+                }
+                return {
+                    tag: `Word Form · ${item.level} · ${item.unit}`,
+                    prompt: `Chọn dạng đúng của từ (${item.word}) để điền vào chỗ trống:`,
+                    context: `${masked} (${item.exampleVi})`,
+                    options: shuffleArray([ans, ...distractors]),
+                    answer: ans,
+                    item
+                };
+            }
+        }
+        return null;
+    }
+
+    const COLL_VERBS = ['make', 'do', 'take', 'give', 'have', 'get', 'put', 'set', 'keep', 'pay', 'build', 'reach', 'combat', 'promote', 'reduce'];
+    const COLL_PREPS = ['in', 'on', 'at', 'to', 'for', 'with', 'of', 'from', 'by', 'into'];
+
+    function makeCollocationQ(item, allBank) {
+        const cols = (item.collocations || '').split(',').map(s => s.trim()).filter(s => s.split(' ').length >= 2);
+        if (cols.length === 0) return null;
+        const chosen = cols[Math.floor(Math.random() * cols.length)];
+        const words = chosen.split(' ');
+        const baseLower = item.word.toLowerCase();
+        let blankIdx = words.findIndex(w => !['a', 'an', 'the'].includes(w.toLowerCase()) && w.toLowerCase() !== baseLower);
+        if (blankIdx === -1) blankIdx = 0;
+
+        const ans = words[blankIdx];
+        const ansLower = ans.toLowerCase();
+        const masked = words.map((w, i) => i === blankIdx ? '________' : w).join(' ');
+
+        const seen = new Set([ansLower]);
+        const targetShape = words.map((w, i) => i === blankIdx ? '*' : w.toLowerCase()).join(' ');
+        cols.forEach(c => {
+            const cw = c.split(' ');
+            if (cw.length === words.length && cw.map((w, i) => i === blankIdx ? '*' : w.toLowerCase()).join(' ') === targetShape) {
+                seen.add(cw[blankIdx].toLowerCase());
             }
         });
+
+        let candPool = COLL_VERBS.includes(ansLower) ? COLL_VERBS : (COLL_PREPS.includes(ansLower) ? COLL_PREPS : []);
+        if (candPool.length === 0) {
+            const poolWords = [];
+            allBank.forEach(w => (w.collocations || '').split(',').forEach(c => c.trim().split(' ').forEach(t => {
+                if (t.length >= 3 && !['the', 'and', 'for'].includes(t.toLowerCase())) poolWords.push(t.toLowerCase());
+            })));
+            candPool = [...poolWords, ...COLL_VERBS];
+        }
+
+        const distractors = [];
+        for (const c of shuffleArray(candPool)) {
+            if (!seen.has(c.toLowerCase())) {
+                seen.add(c.toLowerCase());
+                distractors.push(c);
+            }
+            if (distractors.length === 3) break;
+        }
+        if (distractors.length < 1) return null;
+
+        return {
+            tag: `Collocation · ${item.level} · ${item.unit}`,
+            prompt: `Chọn từ phù hợp hoàn thành cụm từ (liên quan đến "${item.word}"):`,
+            context: `${masked} — Nghĩa từ gốc: ${item.meaning}`,
+            options: shuffleArray([ans, ...distractors]),
+            answer: ans,
+            item
+        };
     }
 
-    // ============= XỬ LÝ CHUYỂN TAB TỪ URL =============
-    // Đọc tham số URL và mở tab tương ứng
+    function startVocabQuiz() {
+        const unitVal = document.getElementById('qzUnit').value;
+        const lvlVal = document.getElementById('qzLevel').value;
+        const count = parseInt(document.getElementById('qzCount').value, 10) || 10;
+        const modes = [];
+        if (document.getElementById('qzMeaning').checked) modes.push('meaning');
+        if (document.getElementById('qzWordForm').checked) modes.push('wordform');
+        if (document.getElementById('qzCollocation').checked) modes.push('collocation');
+
+        if (modes.length === 0) return alert('Hãy chọn ít nhất 1 dạng câu hỏi!');
+
+        const pool = THPTQG_VOCAB_BANK.filter(w =>
+            (unitVal === 'all' || w.unit === unitVal) &&
+            (lvlVal === 'all' || w.level === lvlVal)
+        );
+        const fallbackPool = pool.length >= 4 ? pool : THPTQG_VOCAB_BANK;
+
+        const shuffled = shuffleArray(pool);
+        const qs = [];
+        const sigs = new Set();
+
+        for (let round = 0; round < 3 && qs.length < count; round++) {
+            for (let i = 0; i < shuffled.length && qs.length < count; i++) {
+                const item = shuffled[i];
+                const mode = modes[(i + round) % modes.length];
+                let q = null;
+                if (mode === 'meaning') q = makeMeaningQ(item, fallbackPool);
+                else if (mode === 'wordform') q = makeWordFormQ(item);
+                else if (mode === 'collocation') q = makeCollocationQ(item, THPTQG_VOCAB_BANK);
+
+                if (!q) continue;
+                const sig = `${mode}::${item.word}::${q.answer}`;
+                if (sigs.has(sig)) continue;
+                sigs.add(sig);
+                qs.push(q);
+            }
+        }
+
+        if (qs.length === 0) return alert('Không đủ dữ liệu để tạo câu hỏi với bộ lọc này.');
+        quizQs = shuffleArray(qs).slice(0, count);
+        quizIdx = 0;
+        quizScore = 0;
+        renderQuizStep();
+    }
+
+    function renderQuizStep() {
+        const body = document.getElementById('quizBody');
+        if (quizIdx >= quizQs.length) {
+            const pct = Math.round((quizScore / quizQs.length) * 100);
+            body.innerHTML = `
+                <div class="quiz-box" style="text-align:center;">
+                    <h2 style="margin-bottom:6px;">🎉 Kết quả: ${quizScore}/${quizQs.length} câu đúng (${pct}%)</h2>
+                    <p style="color:var(--ink-secondary); font-size:0.9rem; margin-bottom:16px;">
+                        ${pct >= 80 ? 'Rất chắc từ vựng B2–C2! Tiếp tục giữ phong độ nhé.' : 'Hãy ôn thêm bằng Flashcard 30 từ ngẫu nhiên rồi thử lại nhé!'}
+                    </p>
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <button class="tool-btn" onclick="closeQuizModal()">Đóng</button>
+                        <button class="tool-btn mint" onclick="closeQuizModal(); openRandomFlashcardsModal();">🎴 Ôn Flashcard</button>
+                        <button class="tool-btn primary" onclick="renderQuizBuilder()">Tạo Quiz mới</button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const q = quizQs[quizIdx];
+        body.innerHTML = `
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700; color:var(--ink-secondary); margin-bottom:10px;">
+                <span>Câu ${quizIdx + 1} / ${quizQs.length} · ${escapeHtml(q.tag)}</span>
+                <span>Điểm: ${quizScore}</span>
+            </div>
+            <div class="quiz-box">
+                <div style="font-weight:700; font-size:1rem; margin-bottom:6px;">${escapeHtml(q.prompt)}</div>
+                <div style="font-size:0.88rem; color:var(--ink-secondary); margin-bottom:8px;">${escapeHtml(q.context)}</div>
+                <div id="qzOpts">
+                    ${q.options.map((opt, idx) => `<button class="quiz-opt" onclick="submitQuizChoice(${idx})">${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</button>`).join('')}
+                </div>
+                <div id="qzFeedback"></div>
+            </div>
+        `;
+    }
+
+    function submitQuizChoice(optIdx) {
+        const q = quizQs[quizIdx];
+        const chosen = q.options[optIdx];
+        const isCorrect = chosen.toLowerCase() === q.answer.toLowerCase();
+        if (isCorrect) quizScore++;
+
+        document.querySelectorAll('#qzOpts .quiz-opt').forEach((btn, i) => {
+            btn.disabled = true;
+            const v = q.options[i].toLowerCase();
+            if (v === q.answer.toLowerCase()) btn.classList.add('correct');
+            else if (i === optIdx && !isCorrect) btn.classList.add('wrong');
+        });
+
+        const item = q.item;
+        document.getElementById('qzFeedback').innerHTML = `
+            <div class="quiz-explain">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>${isCorrect ? '✓ Chính xác!' : `✗ Chưa đúng — Đáp án: "${escapeHtml(q.answer)}"`}</strong>
+                    <button class="tool-btn sm" onclick="speakWord(this.dataset.word)" data-word="${escapeHtml(item.word)}">🔊</button>
+                </div>
+                <div style="margin-top:4px;"><strong>${escapeHtml(item.word)}</strong> (${escapeHtml(item.pos)}) ${escapeHtml(item.ipa)} — ${escapeHtml(item.meaning)}</div>
+                <div><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>
+                <div><strong>Word Family:</strong> ${escapeHtml(item.wordFamily)}</div>
+            </div>
+            <div style="text-align:right; margin-top:12px;">
+                <button class="tool-btn primary" onclick="quizIdx++; renderQuizStep();">
+                    ${quizIdx + 1 < quizQs.length ? 'Câu tiếp theo →' : 'Xem kết quả'}
+                </button>
+            </div>
+        `;
+    }
+
+    // Keyboard shortcuts for Flashcard modal
+    document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('flashcardModal').classList.contains('active')) return;
+        if (e.code === 'Space') { e.preventDefault(); flipFc(); }
+        else if (e.key === 'ArrowRight') stepFc(1);
+        else if (e.key === 'ArrowLeft') stepFc(-1);
+    });
+
+    // URL tab param
     window.addEventListener('DOMContentLoaded', function() {
         const urlParams = new URLSearchParams(window.location.search);
-        const tabParam = urlParams.get('tab');
-        
-        if (tabParam === 'strategy') {
-            // Tìm nút tab chiến thuật và click vào nó
+        if (urlParams.get('tab') === 'strategy') {
             const strategyTab = document.querySelector('.tab-btn[data-tab="tab-strategy"]');
-            if (strategyTab) {
-                strategyTab.click();
-            }
-            // Xóa parameter trên URL để không bị lưu lại
-            const newUrl = window.location.pathname;
-            window.history.replaceState({}, document.title, newUrl);
+            if (strategyTab) strategyTab.click();
+            window.history.replaceState({}, document.title, window.location.pathname);
         }
     });
 </script>
-
 </body>
 </html>
