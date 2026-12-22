@@ -2,798 +2,1450 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 3: Environment - Từ vựng THPTQG | Cô Quỳnh Nhi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Unit 3: Environment | Ms. Nhi's English Class</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg-canvas: #f6f2ea;
+            --bg-surface: #ffffff;
+            --bg-soft: #efeae0;
+            --bg-muted: #e5ded0;
+
+            --ink-main: #1f2430;
+            --ink-secondary: #4a5162;
+            --ink-muted: #70778a;
+
+            --pastel-lavender: #dcd2f7;
+            --pastel-lavender-ink: #3c2673;
+            --pastel-amber: #f7dfad;
+            --pastel-amber-ink: #6a4208;
+            --pastel-mint: #c6eadb;
+            --pastel-mint-ink: #16523a;
+            --pastel-rose: #f6ced4;
+            --pastel-rose-ink: #7a2332;
+            --pastel-sky: #c9e2f8;
+            --pastel-sky-ink: #174978;
+            --pastel-peach: #fad6be;
+            --pastel-peach-ink: #773612;
+
+            --primary-btn: #5b4db7;
+            --primary-btn-hover: #493ca1;
+            --secondary-btn: #287a63;
+            --secondary-btn-hover: #1f6350;
+
+            --border-subtle: #e4ddd0;
+            --border-strong: #cfc5b4;
+
+            --shadow-sm: 0 3px 10px rgba(31, 36, 48, 0.05);
+            --shadow-md: 0 10px 26px rgba(31, 36, 48, 0.08);
+            --radius-lg: 22px;
+            --radius-md: 16px;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(at 8% 4%, rgba(220, 210, 247, 0.45) 0px, transparent 42%),
+                radial-gradient(at 92% 6%, rgba(198, 234, 219, 0.45) 0px, transparent 40%),
+                radial-gradient(at 50% 96%, rgba(250, 214, 190, 0.35) 0px, transparent 45%);
+            color: var(--ink-main);
             min-height: 100vh;
-            padding: 20px 16px 50px;
+            padding: 20px 18px 50px;
+            line-height: 1.5;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1280px; margin: 0 auto; }
 
-        /* ===== HEADER ===== */
-        .header {
+        /* Header */
+        .hero-card {
+            background: linear-gradient(125deg, #c6eadb 0%, #f9ebd2 52%, #ebe3fb 100%);
+            border: 1.5px solid #dfd6c7;
+            border-radius: var(--radius-lg);
+            padding: 20px 26px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 24px;
-            padding: 12px 20px;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(12px);
-            border-radius: 60px;
-            border: 1px solid rgba(251, 191, 36, 0.2);
         }
 
-        .header-left {
-            display: flex;
+        .hero-left h1 {
+            font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+            font-weight: 800;
+            color: var(--ink-main);
+            letter-spacing: -0.4px;
+            line-height: 1.2;
+        }
+
+        .hero-brand {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--pastel-mint-ink);
+            margin-top: 3px;
+        }
+
+        .subtitle {
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .tool-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink-main);
+            cursor: pointer;
+            display: inline-flex;
             align-items: center;
-            gap: 14px;
+            gap: 7px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            white-space: nowrap;
         }
 
-        .home-btn {
+        .tool-btn:hover {
+            border-color: var(--primary-btn);
+            background: #f3f0fc;
+            color: var(--primary-btn);
+        }
+
+        .tool-btn.primary {
+            background: var(--primary-btn);
+            border-color: var(--primary-btn);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(91, 77, 183, 0.24);
+        }
+
+        .tool-btn.primary:hover { background: var(--primary-btn-hover); color: #fff; }
+
+        .tool-btn.mint {
+            background: var(--pastel-mint);
+            border-color: #93ccb5;
+            color: var(--pastel-mint-ink);
+        }
+
+        .tool-btn.mint:hover { background: #b5e3cf; color: var(--pastel-mint-ink); }
+
+        .tool-btn.sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; }
+
+        /* Main Tabs */
+        .tabs-container {
+            margin: 0 auto 20px;
             display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            padding: 11px 24px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--ink-secondary);
+            display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            padding: 8px 18px;
-            border-radius: 40px;
-            color: #f1f5f9;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.25s ease;
         }
 
-        .home-btn:hover {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            transform: scale(0.97);
+        .tab-btn:hover { border-color: var(--primary-btn); color: var(--ink-main); }
+
+        .tab-btn.active {
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border-color: #d9b166;
+            box-shadow: var(--shadow-sm);
         }
 
-        .home-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
+        .tab-btn[data-tab="tab-practice"].active {
+            background: var(--pastel-lavender);
+            color: var(--pastel-lavender-ink);
+            border-color: #a792e2;
         }
 
-        .header-title {
-            color: #f1f5f9;
-            font-size: 1.1rem;
-            font-weight: 600;
+        .tab-btn[data-tab="tab-flashcard"].active {
+            background: var(--pastel-mint);
+            color: var(--pastel-mint-ink);
+            border-color: #8cc9b0;
         }
 
-        .header-title span {
-            color: #fcd34d;
-        }
+        .tab-content { display: none; animation: fadeIn 0.25s ease; }
+        .tab-content.active-tab { display: block; }
 
-        .header-badge {
-            background: #fbbf24;
-            color: #0f172a;
-            padding: 4px 16px;
-            border-radius: 40px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
-        }
-
-        .badge-count {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-        }
-
-        /* ===== MAIN TABS ===== */
-        .main-tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .main-tab-btn {
-            padding: 14px 32px;
-            border: 2px solid rgba(251, 191, 36, 0.2);
-            border-radius: 60px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .main-tab-btn:hover {
-            color: #e2e8f0;
-            border-color: rgba(251, 191, 36, 0.4);
-        }
-
-        .main-tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.25);
-        }
-
-        .main-tab-btn .badge-count {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-        }
-
-        .main-tab-btn.active .badge-count {
-            background: rgba(0, 0, 0, 0.15);
-        }
-
-        .main-tab-content {
-            display: none;
-            animation: fadeUp 0.35s ease;
-        }
-
-        .main-tab-content.active-main {
-            display: block;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== SUB TABS ===== */
-        .sub-tabs {
+        /* Toolbar & Category Pills */
+        .toolbar-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
             display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 6px;
-            border-radius: 60px;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            flex-direction: column;
+            gap: 12px;
         }
 
-        .sub-tab-btn {
-            padding: 10px 24px;
-            border: none;
-            border-radius: 50px;
-            background: transparent;
-            color: #94a3b8;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
+        .search-card {
+            background: var(--bg-canvas);
+            border-radius: 12px;
+            padding: 4px 6px 4px 14px;
             display: flex;
             align-items: center;
             gap: 8px;
+            border: 1.5px solid var(--border-strong);
         }
 
-        .sub-tab-btn:hover {
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.05);
+        .search-card:focus-within { border-color: var(--primary-btn); background: #fff; }
+
+        .search-card input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 8px 0;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--ink-main);
+            outline: none;
+            font-weight: 500;
+            min-width: 120px;
         }
 
-        .sub-tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2);
+        .search-card input::placeholder { color: var(--ink-muted); }
+
+        .search-card button {
+            background: var(--primary-btn);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.18s;
+            white-space: nowrap;
         }
 
-        .sub-tab-btn .icon {
-            font-size: 1.1rem;
+        .search-card button:hover { background: var(--primary-btn-hover); }
+
+        .pill-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .sub-tab-content {
-            display: none;
-            animation: fadeUp 0.3s ease;
+        .pill-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-canvas);
+            color: var(--ink-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
         }
 
-        .sub-tab-content.active-sub {
-            display: block;
+        .pill-btn:hover { border-color: var(--primary-btn); color: var(--ink-main); }
+
+        .pill-btn.active {
+            background: var(--pastel-lavender);
+            border-color: #9e88dc;
+            color: var(--pastel-lavender-ink);
         }
 
-        /* ===== VOCAB CARD ===== */
+        /* Section Headings in Tab 1 */
+        .vocab-section-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--ink-main);
+            margin: 20px 0 12px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .vocab-section-title.sec-word { background: var(--pastel-sky); color: var(--pastel-sky-ink); border-color: #a9cef0; }
+        .vocab-section-title.sec-colloc { background: var(--pastel-amber); color: var(--pastel-amber-ink); border-color: #e4c17a; }
+        .vocab-section-title.sec-phrasal { background: var(--pastel-mint); color: var(--pastel-mint-ink); border-color: #96ceb7; }
+
+        /* Vocab Grid */
         .vocab-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-            gap: 20px;
-        }
-
-        @media (max-width: 600px) {
-            .vocab-grid {
-                grid-template-columns: 1fr;
-            }
-            .header {
-                border-radius: 28px;
-                padding: 12px 16px;
-            }
-            .main-tab-btn {
-                padding: 10px 18px;
-                font-size: 0.85rem;
-            }
-            .sub-tab-btn {
-                padding: 8px 14px;
-                font-size: 0.75rem;
-            }
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 18px;
         }
 
         .vocab-card {
-            background: white;
-            border-radius: 24px;
-            padding: 20px 22px 22px;
-            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
-            transition: transform 0.2s ease, box-shadow 0.25s ease;
-            border-left: 5px solid #22c55e;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px 20px;
+            border: 1.5px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .vocab-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
         }
 
-        .vocab-card .word-row {
+        .vocab-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .vocab-word { font-size: 1.25rem; font-weight: 800; color: var(--ink-main); line-height: 1.25; }
+        .vocab-ipa { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+
+        .vocab-meaning {
+            background: var(--bg-canvas);
+            border-left: 4px solid var(--primary-btn);
+            border-radius: 10px;
+            padding: 9px 13px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--ink-main);
+        }
+
+        .vocab-example {
+            background: #f5f2fc;
+            border: 1px solid #e1d8f7;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        .vocab-example strong { color: var(--pastel-lavender-ink); }
+        .vocab-example em { display: block; margin-top: 3px; color: var(--ink-muted); font-size: 0.83rem; }
+
+        .vocab-colloc {
+            background: #fdf6e7;
+            border: 1px solid #f0dfb4;
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: 0.85rem;
+            color: var(--pastel-amber-ink);
+        }
+
+        .vocab-wf {
+            background: #eef8f3;
+            border: 1px solid #c6e6d6;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .vocab-wf-title {
+            font-weight: 800;
+            color: var(--pastel-mint-ink);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .wf-item { padding-top: 5px; border-top: 1px dashed #c4e2d3; }
+        .wf-item:first-of-type { border-top: none; padding-top: 0; }
+        .wf-form { font-weight: 700; color: var(--pastel-mint-ink); }
+        .wf-ex { display: block; font-style: italic; color: var(--ink-secondary); margin-top: 1px; }
+
+        .no-result {
+            background: var(--bg-surface);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 28px 18px;
+            text-align: center;
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        /* Practice Section */
+        .practice-nav {
+            display: flex;
+            gap: 8px;
             flex-wrap: wrap;
+            margin-bottom: 18px;
+            justify-content: center;
+        }
+
+        .practice-box {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .practice-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .practice-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--ink-main); }
+
+        .q-item {
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 15px 18px;
+            margin-bottom: 14px;
+        }
+
+        .q-item.is-correct { border-color: #6bc09d; background: #f0faf5; }
+        .q-item.is-wrong { border-color: #d97a89; background: #fdf2f4; }
+
+        .q-prompt { font-size: 0.96rem; font-weight: 700; color: var(--ink-main); margin-bottom: 6px; }
+        .q-context { font-size: 0.87rem; color: var(--ink-secondary); margin-bottom: 10px; font-style: italic; }
+
+        /* 4-option MCQ */
+        .mcq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 8px;
         }
 
-        .vocab-card .word {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .vocab-card .level {
-            font-size: 0.6rem;
-            background: #f1f5f9;
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-weight: 700;
-            color: #475569;
-            letter-spacing: 0.5px;
-        }
-
-        .vocab-card .ipa {
-            color: #64748b;
-            font-size: 0.85rem;
-            font-weight: 400;
-            margin-top: 2px;
-        }
-
-        .vocab-card .meaning {
-            color: #1e293b;
-            font-size: 1rem;
-            font-weight: 500;
-            margin-top: 8px;
-            padding: 8px 14px;
-            background: #f8fafc;
-            border-radius: 12px;
-        }
-
-        .vocab-card .example {
-            color: #475569;
-            font-size: 0.9rem;
-            font-style: italic;
-            margin-top: 10px;
+        .mcq-opt {
+            text-align: left;
             padding: 10px 14px;
-            background: #f1f5f9;
-            border-radius: 12px;
-            border-left: 3px solid #94a3b8;
-            line-height: 1.5;
-        }
-
-        .vocab-card .example::before {
-            content: "📌 ";
-            font-style: normal;
-        }
-
-        .vocab-card .collocations {
-            margin-top: 10px;
-            padding: 10px 14px;
-            background: #fef3c7;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            color: #92400e;
-            line-height: 1.6;
-        }
-
-        .vocab-card .collocations::before {
-            content: "🔗 Collocations: ";
-            font-weight: 700;
-        }
-
-        .vocab-card .word-family {
-            margin-top: 8px;
-            padding: 10px 14px;
-            background: #e0f2fe;
-            border-radius: 12px;
-            font-size: 0.82rem;
-            color: #0369a1;
-            line-height: 1.7;
-        }
-
-        .vocab-card .word-family::before {
-            content: "📚 Word family: ";
-            font-weight: 700;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .vocab-card .word-family .wf-item {
-            display: block;
-            padding: 2px 0;
-        }
-
-        .vocab-card .word-family .wf-item .wf-word {
+            border-radius: 11px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #0c4a6e;
+            cursor: pointer;
+            transition: all 0.15s;
         }
 
-        .vocab-card .word-family .wf-item .wf-example {
-            color: #475569;
-            font-style: italic;
+        .mcq-opt:hover:not(:disabled) { border-color: var(--primary-btn); background: #f4f1fc; }
+        .mcq-opt.correct { background: var(--pastel-mint); border-color: var(--secondary-btn); color: var(--pastel-mint-ink); }
+        .mcq-opt.wrong { background: var(--pastel-rose); border-color: #b84255; color: var(--pastel-rose-ink); }
+
+        /* Matching rows */
+        .match-group-title {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--pastel-lavender-ink);
+            margin: 14px 0 8px;
         }
 
-        .vocab-card .pos-tag {
-            display: inline-block;
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.65rem;
+        .match-row {
+            display: grid;
+            grid-template-columns: minmax(160px, 240px) 1fr;
+            gap: 12px;
+            align-items: center;
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+
+        .match-row.is-correct { border-color: #6bc09d; background: #f0faf5; }
+        .match-row.is-wrong { border-color: #d97a89; background: #fdf2f4; }
+
+        .match-word { font-weight: 800; color: var(--ink-main); font-size: 0.94rem; }
+
+        .match-select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            outline: none;
+        }
+
+        /* Gap fill */
+        .word-bank {
+            background: var(--bg-canvas);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .bank-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.83rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--primary-btn);
         }
 
-        .pos-tag.noun { background: #dbeafe; color: #1d4ed8; }
-        .pos-tag.verb { background: #d1fae5; color: #059669; }
-        .pos-tag.adj { background: #fce7f3; color: #be185d; }
-        .pos-tag.phrase { background: #e0e7ff; color: #4338ca; }
-        .pos-tag.adv { background: #fef08a; color: #854d0e; }
-
-        .empty-msg {
-            color: #94a3b8;
-            text-align: center;
-            padding: 40px 20px;
-            font-size: 1.1rem;
-            background: rgba(255,255,255,0.03);
-            border-radius: 24px;
-            border: 1px dashed rgba(255,255,255,0.1);
+        .q-input {
+            width: 100%;
+            max-width: 420px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            outline: none;
         }
 
-        .text-center { text-align: center; }
-        .mt-20 { margin-top: 20px; }
+        .q-input:focus { border-color: var(--primary-btn); }
+
+        .q-feedback { margin-top: 8px; font-size: 0.85rem; font-weight: 600; display: none; }
+        .q-feedback.show { display: block; }
+        .q-feedback.ok { color: var(--pastel-mint-ink); }
+        .q-feedback.no { color: var(--pastel-rose-ink); }
+
+        .practice-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .score-pill {
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border: 1px solid #d9b166;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.88rem;
+        }
+
+        /* Flashcard Tab */
+        .fc-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-scene { perspective: 1100px; height: 320px; cursor: pointer; margin-bottom: 18px; }
+
+        .fc-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .fc-inner.flipped { transform: rotateY(180deg); }
+
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: linear-gradient(155deg, #ffffff 0%, #f5f0fa 100%);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-back { transform: rotateY(180deg); background: linear-gradient(155deg, #ffffff 0%, #eef8f3 100%); }
+        .fc-top { display: flex; justify-content: space-between; align-items: center; }
+        .fc-center { text-align: center; margin: auto 0; }
+        .fc-word { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 800; color: var(--ink-main); }
+        .fc-ipa { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--ink-muted); margin-top: 4px; }
+        .fc-meaning { font-size: 1.25rem; font-weight: 800; color: var(--secondary-btn); margin-bottom: 10px; }
+
+        .fc-extra {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            text-align: left;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
         footer {
             text-align: center;
-            margin-top: 50px;
-            color: #94a3b8;
-            font-size: 0.85rem;
-            border-top: 1px solid #334155;
-            padding-top: 30px;
+            margin-top: 44px;
+            color: var(--ink-muted);
+            font-size: 0.84rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 680px) {
+            .hero-card { padding: 16px 18px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+            .match-row { grid-template-columns: 1fr; gap: 6px; }
+            .tab-btn { padding: 9px 14px; font-size: 0.88rem; }
+            .practice-box { padding: 16px; }
+            .fc-scene { height: 350px; }
         }
     </style>
 </head>
 <body>
-
 <div class="container">
-
-    <!-- ===== HEADER ===== -->
-    <header class="header">
-        <div class="header-left">
-            <a href="../index.html" class="home-btn">
-                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                Trang chủ
-            </a>
-            <div class="header-title">
-                🌿 Unit 3: <span>Environment</span>
-            </div>
+    <!-- Header -->
+    <header class="hero-card">
+        <div class="hero-left">
+            <h1>Unit 3: Environment</h1>
+            <div class="hero-brand">Ms. Nhi's English Class</div>
+            <div class="subtitle">Climate Change, Biodiversity, Conservation &amp; Sustainable Living (B2–C2)</div>
         </div>
-        <div class="header-badge">
-            🌍 40 từ vựng B1–C2
+        <div class="hero-right">
+            <a href="../index.html" class="tool-btn">← Trang chủ</a>
         </div>
     </header>
 
-    <!-- ===== MAIN TABS ===== -->
-    <div class="main-tabs">
-        <button class="main-tab-btn active" data-main="main-test1">
-            📘 TEST 01 <span class="badge-count">20 từ</span>
-        </button>
-        <button class="main-tab-btn" data-main="main-test2">
-            📗 TEST 02 <span class="badge-count">20 từ</span>
-        </button>
+    <!-- Main 3 Tabs -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab-vocab">📖 Tổng hợp từ vựng</button>
+        <button class="tab-btn" data-tab="tab-practice">✍️ Luyện tập</button>
+        <button class="tab-btn" data-tab="tab-flashcard">🎴 Flashcard</button>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: TEST 01 ===== -->
-    <!-- ========================================================= -->
-    <div id="main-test1" class="main-tab-content active-main">
-
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="test1-nouns">
-                <span class="icon">🏷️</span> Danh từ <span class="badge-count">10</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test1-verbs">
-                <span class="icon">⚡</span> Động từ <span class="badge-count">4</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test1-adj">
-                <span class="icon">🎨</span> Tính từ <span class="badge-count">6</span>
-            </button>
+    <!-- TAB 1: TỔNG HỢP TỪ VỰNG (PHÂN 3 MỤC: TỪ / COLLOCATIONS / PHRASAL VERB) -->
+    <div id="tab-vocab" class="tab-content active-tab">
+        <div class="toolbar-panel">
+            <div class="search-card">
+                <input type="text" id="vocabSearchInput" placeholder="🔍 Tìm từ vựng, nghĩa tiếng Việt, collocation hoặc word form..." autocomplete="off">
+                <button id="vocabSearchBtn" type="button">Tìm kiếm</button>
+            </div>
+            <div class="pill-row" id="vocabCategoryPills">
+                <button class="pill-btn active" data-cat="all" type="button">Tất cả</button>
+                <button class="pill-btn" data-cat="word" type="button">📘 Từ vựng</button>
+                <button class="pill-btn" data-cat="collocation" type="button">🔗 Collocations</button>
+                <button class="pill-btn" data-cat="phrasal" type="button">⚡ Phrasal Verbs</button>
+            </div>
         </div>
-
-        <div id="test1-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test1NounGrid"></div></div>
-        <div id="test1-verbs" class="sub-tab-content"><div class="vocab-grid" id="test1VerbGrid"></div></div>
-        <div id="test1-adj" class="sub-tab-content"><div class="vocab-grid" id="test1AdjGrid"></div></div>
+        <div id="vocabSectionsContainer"></div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: TEST 02 ===== -->
-    <!-- ========================================================= -->
-    <div id="main-test2" class="main-tab-content">
-
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="test2-nouns">
-                <span class="icon">🏷️</span> Danh từ <span class="badge-count">9</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test2-verbs">
-                <span class="icon">⚡</span> Động từ <span class="badge-count">5</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test2-adj">
-                <span class="icon">🎨</span> Tính từ <span class="badge-count">6</span>
-            </button>
+    <!-- TAB 2: LUYỆN TẬP (NHỚ NGHĨA – COVER HẾT TOÀN BỘ TỪ VỰNG) -->
+    <div id="tab-practice" class="tab-content">
+        <div class="practice-nav">
+            <button class="pill-btn active" data-mode="mcq" type="button">1. Chọn nghĩa tiếng Việt (4 đáp án)</button>
+            <button class="pill-btn" data-mode="match" type="button">2. Nối từ với định nghĩa</button>
+            <button class="pill-btn" data-mode="gap" type="button">3. Điền từ vào ô trống</button>
         </div>
 
-        <div id="test2-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test2NounGrid"></div></div>
-        <div id="test2-verbs" class="sub-tab-content"><div class="vocab-grid" id="test2VerbGrid"></div></div>
-        <div id="test2-adj" class="sub-tab-content"><div class="vocab-grid" id="test2AdjGrid"></div></div>
+        <div class="practice-box">
+            <div class="practice-head">
+                <h2 id="practiceTitle">1. Chọn nghĩa tiếng Việt phù hợp</h2>
+                <button class="tool-btn sm" type="button" onclick="rebuildPractice()">🔄 Xáo trộn &amp; Làm lại</button>
+            </div>
+            <div id="practiceBank" class="word-bank" style="display:none;"></div>
+            <div id="practiceStage"></div>
+            <div class="practice-actions" id="practiceActions">
+                <span class="score-pill" id="practiceScore">Chưa chấm điểm</span>
+                <button class="tool-btn primary" id="practiceCheckBtn" type="button" onclick="checkPractice()">✓ Kiểm tra đáp án</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: FLASHCARD (XÁO TRỘN NGẪU NHIÊN) -->
+    <div id="tab-flashcard" class="tab-content">
+        <div class="fc-wrapper">
+            <div id="fcStage"></div>
+        </div>
     </div>
 
     <footer>
-        Hệ thống từ vựng chuyên sâu luyện thi THPTQG | Ms.Nhi's English Class<br>
+        Ms. Nhi's English Class · Unit 3: Environment
     </footer>
 </div>
 
 <script>
-    // ================================================================
-    //  DATA: UNIT 3: ENVIRONMENT - TEST 01 & TEST 02
-    // ================================================================
-    const vocabularyData = [
-        // ===================== TEST 01 =====================
-        // ---- NOUNS (10) ----
-        { word: "sustainability", ipa: "/səˌsteɪ.nəˈbɪl.ə.ti/", meaning: "sự bền vững", level: "B2", pos: "noun", test: "test1",
-          example: "The company is committed to environmental sustainability in all its operations.",
-          collocations: "environmental sustainability, economic sustainability, long-term sustainability",
-          wordFamily: "sustain (v): The soil in this region can sustain a wide variety of crops.<br>sustainable (adj): We need to find more sustainable sources of energy.<br>sustainably (adv): The wood was sustainably harvested from managed forests." },
+    // =========================================================================
+    // KHO TỪ VỰNG UNIT 3: ENVIRONMENT (LEVEL B2 - C1 - C2)
+    // Phân loại: 'word' | 'collocation' | 'phrasal'
+    // Bạn có thể thêm/xoá bất kỳ mục nào mà không cần sửa số đếm ở đâu cả.
+    // =========================================================================
+    const VOCAB_LIST = [
+        // ---------- 1. TỪ VỰNG (B2 - C1 - C2) ----------
+        {
+            category: "word",
+            word: "sustainability",
+            ipa: "/səˌsteɪnəˈbɪləti/",
+            meaning: "sự bền vững (môi trường, kinh tế)",
+            example: "The company is committed to environmental sustainability across its entire supply chain.",
+            exampleVi: "Công ty cam kết đảm bảo sự bền vững về môi trường trên toàn bộ chuỗi cung ứng.",
+            collocations: "environmental sustainability (sự bền vững môi trường), long-term sustainability (sự bền vững lâu dài)",
+            wordForms: [
+                { form: "sustain (v)", ex: "The soil in this region can sustain a wide variety of crops." },
+                { form: "sustainable (adj)", ex: "We need to transition to more sustainable sources of energy." },
+                { form: "sustainably (adv)", ex: "The timber was sustainably harvested from certified forests." }
+            ]
+        },
+        {
+            category: "word",
+            word: "degradation",
+            ipa: "/ˌdeɡrəˈdeɪʃn/",
+            meaning: "sự suy thoái, xuống cấp (đất đai, môi trường)",
+            example: "Environmental degradation poses a severe threat to both biodiversity and human health.",
+            exampleVi: "Suy thoái môi trường gây ra mối đe dọa nghiêm trọng cho cả đa dạng sinh học lẫn sức khỏe con người.",
+            collocations: "environmental degradation (suy thoái môi trường), soil degradation (thoái hóa đất)",
+            wordForms: [
+                { form: "degrade (v)", ex: "Excessive use of synthetic fertilizers has degraded the quality of the soil." },
+                { form: "degradable (adj)", ex: "Manufacturers are developing more easily degradable food packaging." }
+            ]
+        },
+        {
+            category: "word",
+            word: "biodiversity",
+            ipa: "/ˌbaɪəʊdaɪˈvɜːsəti/",
+            meaning: "đa dạng sinh học",
+            example: "Protecting old-growth rainforests is vital for preserving global biodiversity.",
+            exampleVi: "Bảo vệ rừng mưa nguyên sinh là điều thiết yếu để gìn giữ đa dạng sinh học toàn cầu.",
+            collocations: "rich biodiversity (đa dạng sinh học phong phú), loss of biodiversity (mất mát đa dạng sinh học)",
+            wordForms: [
+                { form: "biodiverse (adj)", ex: "Coral reefs are among the most biodiverse ecosystems on the planet." }
+            ]
+        },
+        {
+            category: "word",
+            word: "contamination",
+            ipa: "/kənˌtæmɪˈneɪʃn/",
+            meaning: "sự nhiễm bẩn, ô nhiễm (nước, thực phẩm, đất)",
+            example: "Industrial leaks led to widespread groundwater contamination near the delta.",
+            exampleVi: "Sự rò rỉ công nghiệp đã dẫn đến ô nhiễm nước ngầm trên diện rộng gần vùng đồng bằng.",
+            collocations: "water contamination (ô nhiễm nước), radioactive contamination (nhiễm xạ)",
+            wordForms: [
+                { form: "contaminate (v)", ex: "Drinking water has been contaminated by untreated agricultural runoff." },
+                { form: "contaminant (n)", ex: "Several hazardous contaminants were detected in the river sample." }
+            ]
+        },
+        {
+            category: "word",
+            word: "mitigate",
+            ipa: "/ˈmɪtɪɡeɪt/",
+            meaning: "giảm nhẹ, làm dịu bớt tác động tiêu cực",
+            example: "Restoring coastal mangroves can help mitigate the impacts of rising sea levels.",
+            exampleVi: "Phục hồi rừng ngập mặn ven biển giúp giảm nhẹ tác động của nước biển dâng.",
+            collocations: "mitigate climate change (giảm nhẹ biến đổi khí hậu), mitigate risks (giảm thiểu rủi ro)",
+            wordForms: [
+                { form: "mitigation (n)", ex: "Climate mitigation requires immediate reductions in fossil fuel use." }
+            ]
+        },
+        {
+            category: "word",
+            word: "deforestation",
+            ipa: "/ˌdiːfɒrɪˈsteɪʃn/",
+            meaning: "nạn phá rừng",
+            example: "Rapid deforestation for cattle ranching has devastated vast stretches of the Amazon.",
+            exampleVi: "Nạn phá rừng nhanh chóng để chăn nuôi gia súc đã tàn phá những vùng rộng lớn của rừng Amazon.",
+            collocations: "widespread deforestation (phá rừng diện rộng), illegal deforestation (phá rừng trái phép)",
+            wordForms: [
+                { form: "deforest (v)", ex: "The government pledged to stop deforesting protected national parks." },
+                { form: "reforestation (n)", ex: "Large-scale reforestation projects help absorb excess atmospheric carbon." }
+            ]
+        },
+        {
+            category: "word",
+            word: "desertification",
+            ipa: "/dɪˌzɜːtɪfɪˈkeɪʃn/",
+            meaning: "sự sa mạc hóa",
+            example: "Prolonged droughts and overgrazing are accelerating desertification in arid regions.",
+            exampleVi: "Hạn hán kéo dài và chăn thả quá mức đang đẩy nhanh quá trình sa mạc hóa ở các vùng khô hạn.",
+            collocations: "combat desertification (chống sa mạc hóa), severe desertification (sa mạc hóa nghiêm trọng)",
+            wordForms: []
+        },
+        {
+            category: "word",
+            word: "anthropogenic",
+            ipa: "/ˌænθrəpəˈdʒenɪk/",
+            meaning: "bắt nguồn từ hoạt động của con người (C2)",
+            example: "Scientists overwhelmingly agree that recent warming is largely driven by anthropogenic emissions.",
+            exampleVi: "Các nhà khoa học đa số đồng ý rằng tình trạng nóng lên gần đây phần lớn do khí thải từ hoạt động của con người.",
+            collocations: "anthropogenic climate change (biến đổi khí hậu do con người), anthropogenic factors (nhân tố nhân sinh)",
+            wordForms: []
+        },
+        {
+            category: "word",
+            word: "sequestration",
+            ipa: "/ˌsiːkweˈstreɪʃn/",
+            meaning: "sự cô lập, lưu giữ (carbon trong đất/cây) (C2)",
+            example: "Wetlands play a crucial role in natural carbon sequestration and flood control.",
+            exampleVi: "Đất ngập nước đóng vai trò then chốt trong việc lưu giữ carbon tự nhiên và kiểm soát lũ lụt.",
+            collocations: "carbon sequestration (lưu giữ carbon), natural sequestration (cô lập tự nhiên)",
+            wordForms: [
+                { form: "sequester (v)", ex: "Mature trees sequester significantly more carbon dioxide than young saplings." }
+            ]
+        },
+        {
+            category: "word",
+            word: "biodegradable",
+            ipa: "/ˌbaɪəʊdɪˈɡreɪdəbl/",
+            meaning: "có thể phân hủy sinh học",
+            example: "Switching to biodegradable packaging significantly curtails long-term landfill waste.",
+            exampleVi: "Chuyển sang bao bì phân hủy sinh học giúp giảm đáng kể rác thải bãi rác dài hạn.",
+            collocations: "biodegradable materials (vật liệu phân hủy sinh học), biodegradable waste (rác hữu cơ dễ phân hủy)",
+            wordForms: [
+                { form: "biodegrade (v)", ex: "Conventional plastics take centuries to biodegrade in marine environments." }
+            ]
+        },
+        {
+            category: "word",
+            word: "irreversible",
+            ipa: "/ˌɪrɪˈvɜːsəbl/",
+            meaning: "không thể đảo ngược, không thể vãn hồi (C1)",
+            example: "Beyond a certain warming threshold, polar ice melt could become irreversible.",
+            exampleVi: "Vượt quá một ngưỡng nóng lên nhất định, hiện tượng tan băng ở hai cực có thể không thể đảo ngược.",
+            collocations: "irreversible damage (thiệt hại không thể khắc phục), irreversible decline (sự suy giảm không thể vãn hồi)",
+            wordForms: [
+                { form: "irreversibly (adv)", ex: "Coral bleaching has irreversibly altered several Pacific reef systems." }
+            ]
+        },
+        {
+            category: "word",
+            word: "replenish",
+            ipa: "/rɪˈplenɪʃ/",
+            meaning: "làm đầy lại, bổ sung, tái tạo nguồn lực (C1)",
+            example: "Natural aquifers take decades to replenish once they have been over-extracted.",
+            exampleVi: "Các tầng chứa nước tự nhiên mất hàng thập kỷ để phục hồi một khi bị khai thác quá mức.",
+            collocations: "replenish natural resources (tái tạo tài nguyên thiên nhiên), replenish fish stocks (bổ sung trữ lượng cá)",
+            wordForms: [
+                { form: "replenishment (n)", ex: "Sustainable forestry ensures the continuous replenishment of timber supplies." }
+            ]
+        },
+        {
+            category: "word",
+            word: "squander",
+            ipa: "/ˈskwɒndə(r)/",
+            meaning: "lãng phí một cách thiếu suy nghĩ (C1)",
+            example: "Industrialized nations can no longer afford to squander finite freshwater reserves.",
+            exampleVi: "Các quốc gia công nghiệp hóa không thể tiếp tục lãng phí nguồn nước ngọt hữu hạn.",
+            collocations: "squander resources (lãng phí tài nguyên), squander energy (lãng phí năng lượng)",
+            wordForms: []
+        },
+        {
+            category: "word",
+            word: "jeopardize",
+            ipa: "/ˈdʒepədaɪz/",
+            meaning: "gây nguy hại, đe dọa đến sự tồn tại (C1)",
+            example: "Unregulated offshore drilling continues to jeopardize fragile marine ecosystems.",
+            exampleVi: "Hoạt động khoan dầu ngoài khơi thiếu kiểm soát tiếp tục đe dọa các hệ sinh thái biển mỏng manh.",
+            collocations: "jeopardize biodiversity (đe dọa đa dạng sinh học), jeopardize future generations (gây nguy hại cho thế hệ tương lai)",
+            wordForms: [
+                { form: "jeopardy (n)", ex: "Rising acidity puts the entire shellfish industry in jeopardy." }
+            ]
+        },
+        {
+            category: "word",
+            word: "ubiquitous",
+            ipa: "/juːˈbɪkwɪtəs/",
+            meaning: "có mặt ở khắp mọi nơi, phổ biến tràn lan (C2)",
+            example: "Microplastics have become so ubiquitous that they are now found in deep ocean trenches.",
+            exampleVi: "Vi nhựa đã trở nên phổ biến khắp nơi đến mức chúng được tìm thấy cả ở các rãnh đại dương sâu.",
+            collocations: "ubiquitous pollutants (chất ô nhiễm tràn lan), ubiquitous presence (sự hiện diện khắp nơi)",
+            wordForms: [
+                { form: "ubiquity (n)", ex: "The ubiquity of single-use plastics underscores the urgency of recycling reform." }
+            ]
+        },
+        {
+            category: "word",
+            word: "incentivize",
+            ipa: "/ɪnˈsentɪvaɪz/",
+            meaning: "khuyến khích, tạo động lực (bằng chính sách/tài chính) (C1)",
+            example: "Tax credits are widely used to incentivize households to install rooftop solar panels.",
+            exampleVi: "Ưu đãi thuế được sử dụng rộng rãi để khuyến khích các hộ gia đình lắp đặt điện mặt trời áp mái.",
+            collocations: "incentivize green technology (khuyến khích công nghệ xanh), incentivize recycling (khuyến khích tái chế)",
+            wordForms: [
+                { form: "incentive (n)", ex: "Governments must offer stronger financial incentives for electric vehicle adoption." }
+            ]
+        },
+        {
+            category: "word",
+            word: "curtail",
+            ipa: "/kɜːˈteɪl/",
+            meaning: "cắt giảm, hạn chế bớt (C1)",
+            example: "Strict legislation is necessary to curtail single-use plastic production worldwide.",
+            exampleVi: "Cần có luật pháp nghiêm ngặt để cắt giảm sản xuất nhựa dùng một lần trên toàn thế giới.",
+            collocations: "curtail emissions (cắt giảm khí thải), curtail consumption (hạn chế tiêu thụ)",
+            wordForms: [
+                { form: "curtailment (n)", ex: "The curtailment of coal subsidies sparked intense parliamentary debate." }
+            ]
+        },
+        {
+            category: "word",
+            word: "runoff",
+            ipa: "/ˈrʌnɒf/",
+            meaning: "nước chảy tràn bề mặt (mang theo hóa chất/đất) (C1)",
+            example: "Agricultural runoff loaded with pesticides frequently poisons nearby rivers and lakes.",
+            exampleVi: "Nước chảy tràn từ nông nghiệp chứa đầy thuốc trừ sâu thường xuyên làm ô nhiễm sông hồ lân cận.",
+            collocations: "agricultural runoff (nước thải chảy tràn nông nghiệp), stormwater runoff (nước mưa chảy tràn)",
+            wordForms: []
+        },
 
-        { word: "consumption", ipa: "/kənˈsʌmp.ʃən/", meaning: "sự tiêu thụ", level: "B2", pos: "noun", test: "test1",
-          example: "Reducing our daily energy consumption is one of the easiest ways to help the planet.",
-          collocations: "energy consumption, water consumption, fuel consumption",
-          wordFamily: "consume (v): Modern cars consume less fuel than older models.<br>consumer (n): Many consumers are now choosing eco-friendly products." },
+        // ---------- 2. COLLOCATIONS ----------
+        {
+            category: "collocation",
+            word: "carbon footprint",
+            ipa: "/ˌkɑːbən ˈfʊtprɪnt/",
+            meaning: "dấu chân carbon (tổng lượng khí nhà kính thải ra)",
+            example: "Adopting a plant-rich diet can substantially lower an individual's carbon footprint.",
+            exampleVi: "Áp dụng chế độ ăn giàu thực vật có thể giảm đáng kể dấu chân carbon của mỗi cá nhân.",
+            collocations: "reduce/offset your carbon footprint (giảm/bù đắp dấu chân carbon)",
+            wordForms: []
+        },
+        {
+            category: "collocation",
+            word: "ecological balance",
+            ipa: "/ˌiːkəˈlɒdʒɪkl ˈbæləns/",
+            meaning: "sự cân bằng sinh thái",
+            example: "Reintroducing apex predators helped restore the delicate ecological balance of the valley.",
+            exampleVi: "Việc tái thả các loài săn mồi đầu bảng đã giúp khôi phục sự cân bằng sinh thái mong manh của thung lũng.",
+            collocations: "maintain/disrupt ecological balance (duy trì/phá vỡ cân bằng sinh thái)",
+            wordForms: []
+        },
+        {
+            category: "collocation",
+            word: "net-zero target",
+            ipa: "/ˌnet ˈzɪərəʊ ˈtɑːɡɪt/",
+            meaning: "mục tiêu phát thải ròng bằng không",
+            example: "Over a hundred countries have pledged to achieve a net-zero target by mid-century.",
+            exampleVi: "Hơn một trăm quốc gia đã cam kết đạt mục tiêu phát thải ròng bằng không vào giữa thế kỷ.",
+            collocations: "meet/set a net-zero target (đạt/đặt ra mục tiêu phát thải ròng bằng không)",
+            wordForms: []
+        },
+        {
+            category: "collocation",
+            word: "environmental stewardship",
+            ipa: "/ɪnˌvaɪrənˈmentl ˈstjuːədʃɪp/",
+            meaning: "trách nhiệm quản lý và bảo vệ môi trường (C2)",
+            example: "Effective environmental stewardship requires close cooperation between governments and citizens.",
+            exampleVi: "Trách nhiệm bảo vệ môi trường hiệu quả đòi hỏi sự hợp tác chặt chẽ giữa chính phủ và người dân.",
+            collocations: "practice environmental stewardship (thực hành bảo vệ môi trường)",
+            wordForms: []
+        },
+        {
+            category: "collocation",
+            word: "single-use plastics",
+            ipa: "/ˌsɪŋɡl ˈjuːs ˈplæstɪks/",
+            meaning: "nhựa dùng một lần",
+            example: "Several coastal cities have banned single-use plastics to protect sea turtles and seabirds.",
+            exampleVi: "Một số thành phố ven biển đã cấm nhựa dùng một lần để bảo vệ rùa biển và chim biển.",
+            collocations: "ban/phase out single-use plastics (cấm/loại bỏ dần nhựa dùng một lần)",
+            wordForms: []
+        },
 
-        { word: "emission", ipa: "/iˈmɪʃ.ən/", meaning: "khí thải, sự phát thải", level: "B2", pos: "noun", test: "test1",
-          example: "The government has set new targets to cut carbon emissions.",
-          collocations: "carbon emissions, greenhouse gas emissions, reduce emissions",
-          wordFamily: "emit (v): Factories along the river emit toxic chemicals into the water.<br>emitter (n): The country is one of the world's largest carbon emitters." },
-
-        { word: "disposal", ipa: "/dɪˈspoʊ.zəl/", meaning: "sự vứt bỏ, sự thải bỏ", level: "B2", pos: "noun", test: "test1",
-          example: "The improper disposal of plastic waste has caused severe ocean pollution.",
-          collocations: "waste disposal, garbage disposal, disposal of hazardous materials",
-          wordFamily: "dispose (v): People should dispose of their trash in designated bins.<br>disposable (adj): Many restaurants are replacing disposable plastic cups with glass ones." },
-
-        { word: "degradation", ipa: "/ˌdeɡ.rəˈdeɪ.ʃən/", meaning: "sự suy thoái", level: "C1", pos: "noun", test: "test1",
-          example: "Environmental degradation is a serious threat to biodiversity and human health.",
-          collocations: "environmental degradation, land degradation, soil degradation",
-          wordFamily: "degrade (v): The excessive use of chemicals has degraded the quality of the soil." },
-
-        { word: "conservation", ipa: "/ˌkɒn.səˈveɪ.ʃən/", meaning: "sự bảo tồn", level: "B2", pos: "noun", test: "test1",
-          example: "The national park was established for the conservation of endangered species.",
-          collocations: "wildlife conservation, energy conservation, nature conservation",
-          wordFamily: "conserve (v): We must conserve water during the dry season." },
-
-        { word: "pollution", ipa: "/pəˈluː.ʃən/", meaning: "sự ô nhiễm", level: "B1", pos: "noun", test: "test1",
-          example: "Air pollution in major cities has become a serious health concern.",
-          collocations: "air pollution, water pollution, plastic pollution, noise pollution",
-          wordFamily: "pollute (v): Chemical waste has polluted the local river.<br>pollutant (n): Nitrogen oxides are dangerous pollutants.<br>polluted (adj): Swimming in polluted water can cause serious illnesses." },
-
-        { word: "ecosystem", ipa: "/ˈiː.kəʊˌsɪs.təm/", meaning: "hệ sinh thái", level: "B2", pos: "noun", test: "test1",
-          example: "The entire ecosystem was damaged by the oil spill.",
-          collocations: "marine ecosystem, fragile ecosystem, natural ecosystem",
-          wordFamily: "" },
-
-        { word: "awareness", ipa: "/əˈweə.nəs/", meaning: "sự nhận thức", level: "B2", pos: "noun", test: "test1",
-          example: "Public awareness of environmental issues has increased dramatically.",
-          collocations: "raise awareness, environmental awareness, public awareness",
-          wordFamily: "aware (adj): People are becoming more aware of the importance of recycling.<br>unaware (adj): Many people are unaware of the dangers of plastic pollution." },
-
-        { word: "footprint", ipa: "/ˈfʊt.prɪnt/", meaning: "dấu chân, tác động (môi trường)", level: "B2", pos: "noun", test: "test1",
-          example: "I'm trying to reduce my carbon footprint by using public transport.",
-          collocations: "carbon footprint, environmental footprint",
-          wordFamily: "" },
-
-        // ---- VERBS (4) ----
-        { word: "contaminate", ipa: "/kənˈtæm.ɪ.neɪt/", meaning: "làm nhiễm bẩn, làm ô nhiễm", level: "C1", pos: "verb", test: "test1",
-          example: "Drinking water has been contaminated by agricultural runoff.",
-          collocations: "contaminate water, contaminate food, contaminate soil",
-          wordFamily: "contamination (n): The contamination of the river caused a public health crisis.<br>contaminant (n): Various contaminants were found in the water sample." },
-
-        { word: "enhance", ipa: "/ɪnˈhɑːns/", meaning: "nâng cao, cải thiện", level: "B2", pos: "verb", test: "test1",
-          example: "Urban green spaces enhance the quality of life for city residents.",
-          collocations: "enhance quality, enhance performance, enhance appeal",
-          wordFamily: "enhancement (n): The enhancement of public parks has benefited the community." },
-
-        { word: "mitigate", ipa: "/ˈmɪt.ɪ.ɡeɪt/", meaning: "giảm nhẹ, làm dịu bớt", level: "C1", pos: "verb", test: "test1",
-          example: "Planting more trees can help mitigate the effects of climate change.",
-          collocations: "mitigate the impact, mitigate the effects, mitigate risks",
-          wordFamily: "mitigation (n): The mitigation of environmental damage requires immediate action." },
-
-        { word: "foster", ipa: "/ˈfɒs.tər/", meaning: "nuôi dưỡng, thúc đẩy, khuyến khích", level: "B2", pos: "verb", test: "test1",
-          example: "Community gardens help foster a sense of belonging among neighbors.",
-          collocations: "foster relationships, foster development, foster connections",
-          wordFamily: "" },
-
-        // ---- ADJECTIVES (6) ----
-        { word: "biodegradable", ipa: "/ˌbaɪ.əʊ.dɪˈɡreɪ.də.bəl/", meaning: "có thể phân hủy sinh học", level: "B2", pos: "adj", test: "test1",
-          example: "We should choose biodegradable packaging to reduce landfill waste.",
-          collocations: "biodegradable materials, biodegradable waste",
-          wordFamily: "biodegrade (v): These bags will naturally biodegrade within a few months." },
-
-        { word: "renewable", ipa: "/rɪˈnjuː.ə.bəl/", meaning: "có thể tái tạo", level: "B2", pos: "adj", test: "test1",
-          example: "Solar and wind power are examples of renewable energy sources.",
-          collocations: "renewable energy, renewable resources",
-          wordFamily: "renew (v): We need to renew our commitment to protecting the environment.<br>renewal (n): The renewal of the contract depends on the company's environmental record." },
-
-        { word: "toxic", ipa: "/ˈtɒk.sɪk/", meaning: "độc hại", level: "B2", pos: "adj", test: "test1",
-          example: "The factory was fined for releasing toxic chemicals into the river.",
-          collocations: "toxic waste, toxic chemicals, toxic fumes",
-          wordFamily: "toxicity (n): The toxicity of the substance was confirmed by laboratory tests." },
-
-        { word: "ecological", ipa: "/ˌiː.kəˈlɒdʒ.ɪ.kəl/", meaning: "thuộc về sinh thái", level: "B2", pos: "adj", test: "test1",
-          example: "The destruction of forests has serious ecological consequences.",
-          collocations: "ecological balance, ecological footprint",
-          wordFamily: "ecology (n): She is studying marine ecology at university.<br>ecologically (adv): The project was ecologically unsound." },
-
-        { word: "organic", ipa: "/ɔːˈɡæn.ɪk/", meaning: "hữu cơ, thuộc về sinh vật", level: "B2", pos: "adj", test: "test1",
-          example: "She always buys organic vegetables because they are healthier.",
-          collocations: "organic food, organic farming, organic waste",
-          wordFamily: "" },
-
-        { word: "excessive", ipa: "/ɪkˈses.ɪv/", meaning: "quá mức", level: "C1", pos: "adj", test: "test1",
-          example: "Excessive use of plastic bags is destroying our oceans.",
-          collocations: "excessive consumption, excessive waste, excessive use",
-          wordFamily: "excess (n): An excess of fertilizer can harm the soil.<br>excessively (adv): People excessively rely on single-use plastics." },
-
-        // ===================== TEST 02 =====================
-        // ---- NOUNS (9) ----
-        { word: "deforestation", ipa: "/ˌdiː.fɒr.ɪˈsteɪ.ʃən/", meaning: "sự phá rừng", level: "B2", pos: "noun", test: "test2",
-          example: "Deforestation in the Amazon has accelerated dramatically over the past decade.",
-          collocations: "widespread deforestation, illegal deforestation, deforestation rate",
-          wordFamily: "deforest (v): The government has pledged to stop deforesting the national park.<br>deforested (adj): Large areas of land have been left deforested and barren." },
-
-        { word: "biodiversity", ipa: "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/", meaning: "đa dạng sinh học", level: "B2", pos: "noun", test: "test2",
-          example: "The tropical rainforest is home to incredible biodiversity.",
-          collocations: "rich biodiversity, marine biodiversity, loss of biodiversity",
-          wordFamily: "" },
-
-        { word: "reforestation", ipa: "/ˌriː.fɒr.ɪˈsteɪ.ʃən/", meaning: "sự trồng rừng lại, tái trồng rừng", level: "B2", pos: "noun", test: "test2",
-          example: "Reforestation projects have been launched to restore damaged forest areas.",
-          collocations: "reforestation project, reforestation effort, large-scale reforestation",
-          wordFamily: "reforest (v): The organization aims to reforest thousands of hectares of land.<br>reforested (adj): The reforested area is now thriving with new trees." },
-
-        { word: "runoff", ipa: "/ˈrʌn.ɒf/", meaning: "nước chảy tràn (bề mặt)", level: "C1", pos: "noun", test: "test2",
-          example: "Urban areas often have problems with stormwater runoff and flooding.",
-          collocations: "water runoff, surface runoff, agricultural runoff",
-          wordFamily: "" },
-
-        { word: "erosion", ipa: "/ɪˈrəʊ.ʒən/", meaning: "sự xói mòn", level: "B2", pos: "noun", test: "test2",
-          example: "Planting trees along riverbanks helps prevent soil erosion.",
-          collocations: "soil erosion, coastal erosion, prevent erosion",
-          wordFamily: "erode (v): The shoreline has been slowly eroded by the waves over the years." },
-
-        { word: "logging", ipa: "/ˈlɒɡ.ɪŋ/", meaning: "hoạt động khai thác gỗ", level: "B2", pos: "noun", test: "test2",
-          example: "Illegal logging has devastated large areas of the rainforest.",
-          collocations: "illegal logging, logging industry, logging activity",
-          wordFamily: "" },
-
-        { word: "extinction", ipa: "/ɪkˈstɪŋk.ʃən/", meaning: "sự tuyệt chủng", level: "B2", pos: "noun", test: "test2",
-          example: "Many species are facing extinction due to habitat loss and climate change.",
-          collocations: "verge of extinction, mass extinction, face extinction",
-          wordFamily: "extinct (adj): Dinosaurs became extinct millions of years ago." },
-
-        { word: "habitat", ipa: "/ˈhæb.ɪ.tæt/", meaning: "môi trường sống, sinh cảnh", level: "B2", pos: "noun", test: "test2",
-          example: "Deforestation is destroying the natural habitats of countless species.",
-          collocations: "natural habitat, loss of habitat, marine habitat",
-          wordFamily: "" },
-
-        { word: "campaign", ipa: "/kæmˈpeɪn/", meaning: "chiến dịch", level: "B2", pos: "noun", test: "test2",
-          example: "The 'Fridays for Future' campaign has inspired millions of young people.",
-          collocations: "climate campaign, awareness campaign, launch a campaign",
-          wordFamily: "campaigner (n): Environmental campaigners are urging the government to take action." },
-
-        // ---- VERBS (5) ----
-        { word: "deforest", ipa: "/ˌdiːˈfɒr.ɪst/", meaning: "phá rừng", level: "B2", pos: "verb", test: "test2",
-          example: "The government has pledged to stop deforesting the national park.",
-          collocations: "",
-          wordFamily: "deforestation (n): Deforestation in the Amazon has accelerated dramatically." },
-
-        { word: "reforest", ipa: "/ˌriːˈfɒr.ɪst/", meaning: "trồng rừng lại", level: "B2", pos: "verb", test: "test2",
-          example: "The organization aims to reforest thousands of hectares of land.",
-          collocations: "",
-          wordFamily: "reforestation (n): Reforestation projects have been launched." },
-
-        { word: "moderate", ipa: "/ˈmɒd.ər.eɪt/", meaning: "điều hòa, làm dịu bớt", level: "B2", pos: "verb", test: "test2",
-          example: "Forests moderate local temperatures by providing shade and releasing moisture.",
-          collocations: "moderate climate, moderate temperature",
-          wordFamily: "moderation (n): In environmental terms, moderation in resource use is crucial." },
-
-        { word: "endanger", ipa: "/ɪnˈdeɪn.dʒər/", meaning: "gây nguy hiểm, đe dọa", level: "B2", pos: "verb", test: "test2",
-          example: "Pollution is endangering the survival of many marine animals.",
-          collocations: "",
-          wordFamily: "endangered (adj): The giant panda is listed as an endangered species.<br>danger (n): Many species are in danger of extinction." },
-
-        { word: "integrate", ipa: "/ˈɪn.tɪ.ɡreɪt/", meaning: "tích hợp, hòa nhập", level: "B2", pos: "verb", test: "test2",
-          example: "Schools are trying to integrate environmental education into their curriculum.",
-          collocations: "integrate into, integrate with",
-          wordFamily: "integration (n): The integration of green spaces into urban planning is becoming more common.<br>integrated (adj): The new project offers an integrated approach to sustainable development." },
-
-        // ---- ADJECTIVES (6) ----
-        { word: "urban", ipa: "/ˈɜː.bən/", meaning: "thuộc đô thị, thành phố", level: "B1", pos: "adj", test: "test2",
-          example: "Urban gardening is a growing trend in crowded cities around the world.",
-          collocations: "urban area, urban development, urban planning",
-          wordFamily: "urbanization (n): Rapid urbanization has led to the loss of many natural habitats.<br>urbanize (v): The region has been heavily urbanized in the last few decades." },
-
-        { word: "innovative", ipa: "/ˈɪn.ə.və.tɪv/", meaning: "có tính đổi mới, sáng tạo", level: "B2", pos: "adj", test: "test2",
-          example: "Urban gardening is an innovative solution to bring nature back into cities.",
-          collocations: "innovative approach, innovative solution, innovative technology",
-          wordFamily: "innovate (v): The company continues to innovate in the field of renewable energy.<br>innovation (n): Technological innovation plays a key role in fighting climate change." },
-
-        { word: "aesthetic", ipa: "/iːsˈθet.ɪk/", meaning: "thẩm mỹ", level: "B2", pos: "adj", test: "test2",
-          example: "Green spaces not only improve air quality but also add aesthetic value to the city.",
-          collocations: "aesthetic appeal, aesthetic value, aesthetic quality",
-          wordFamily: "aesthetically (adv): The park was aesthetically designed to blend with the surrounding landscape." },
-
-        { word: "communal", ipa: "/ˈkɒm.jə.nəl/", meaning: "thuộc về cộng đồng, dùng chung", level: "B2", pos: "adj", test: "test2",
-          example: "Communal gardens provide a space for neighbors to gather and work together.",
-          collocations: "communal area, communal space, communal garden",
-          wordFamily: "community (n): The local community came together to clean up the park." },
-
-        { word: "endangered", ipa: "/ɪnˈdeɪn.dʒəd/", meaning: "có nguy cơ tuyệt chủng", level: "B2", pos: "adj", test: "test2",
-          example: "The giant panda is listed as an endangered species.",
-          collocations: "endangered species, endangered animals, critically endangered",
-          wordFamily: "endanger (v): Pollution is endangering the survival of many marine animals.<br>danger (n): Many species are in danger of extinction." },
-
-        { word: "extinct", ipa: "/ɪkˈstɪŋkt/", meaning: "tuyệt chủng", level: "B2", pos: "adj", test: "test2",
-          example: "Dinosaurs became extinct millions of years ago.",
-          collocations: "become extinct, go extinct",
-          wordFamily: "extinction (n): Many species are facing extinction due to habitat loss." }
+        // ---------- 3. PHRASAL VERBS ----------
+        {
+            category: "phrasal",
+            word: "phase out",
+            ipa: "/feɪz aʊt/",
+            meaning: "loại bỏ dần theo từng giai đoạn",
+            example: "The ministry announced a ten-year plan to phase out coal-fired power stations.",
+            exampleVi: "Bộ đã công bố kế hoạch mười năm nhằm loại bỏ dần các nhà máy điện than.",
+            collocations: "phase out fossil fuels/plastic bags (loại bỏ dần nhiên liệu hóa thạch/túi nilon)",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "die out",
+            ipa: "/daɪ aʊt/",
+            meaning: "tuyệt chủng, biến mất hoàn toàn",
+            example: "Without immediate conservation measures, many amphibian species will die out within decades.",
+            exampleVi: "Nếu không có biện pháp bảo tồn ngay lập tức, nhiều loài lưỡng cư sẽ tuyệt chủng trong vài thập kỷ tới.",
+            collocations: "threaten to die out (có nguy cơ tuyệt chủng)",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "cut down on",
+            ipa: "/kʌt daʊn ɒn/",
+            meaning: "cắt giảm lượng tiêu thụ",
+            example: "Households are urged to cut down on unnecessary electricity usage during peak hours.",
+            exampleVi: "Các hộ gia đình được khuyến khích cắt giảm lượng điện sử dụng không cần thiết vào giờ cao điểm.",
+            collocations: "cut down on waste/emissions (cắt giảm rác thải/khí thải)",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "dry up",
+            ipa: "/draɪ ʌp/",
+            meaning: "cạn kiệt, khô hạn (sông, hồ, nguồn nước)",
+            example: "Extreme heatwaves have caused several seasonal rivers in the south to dry up completely.",
+            exampleVi: "Các đợt nắng nóng cực đoan đã khiến nhiều con sông theo mùa ở phía nam cạn khô hoàn toàn.",
+            collocations: "rivers/lakes/funding dry up (sông hồ/nguồn tài trợ cạn kiệt)",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "wipe out",
+            ipa: "/waɪp aʊt/",
+            meaning: "xóa sổ, hủy diệt hoàn toàn",
+            example: "A severe oil spill can wipe out an entire local fishery overnight.",
+            exampleVi: "Một vụ tràn dầu nghiêm trọng có thể xóa sổ toàn bộ ngành đánh bắt cá địa phương chỉ sau một đêm.",
+            collocations: "wipe out habitats/species (hủy diệt môi trường sống/loài vật)",
+            wordForms: []
+        }
     ];
 
-    // ================================================================
-    //  RENDER FUNCTIONS
-    // ================================================================
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function normalizeVi(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
-    function renderVocabCards(containerId, data) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
 
-        if (data.length === 0) {
-            container.innerHTML = `<div class="empty-msg">📭 Chưa có từ vựng nào trong mục này.</div>`;
+    function escapeRegex(str) {
+        return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // TAB 1: TỔNG HỢP TỪ VỰNG (3 MỤC RÕ RÀNG: TỪ / COLLOCATIONS / PHRASAL VERB)
+    // =========================================================================
+    let activeCat = 'all';
+
+    function renderCardHtml(item) {
+        const wfBlock = item.wordForms && item.wordForms.length
+            ? `<div class="vocab-wf">
+                    <div class="vocab-wf-title">Word Form</div>
+                    ${item.wordForms.map(wf => `
+                        <div class="wf-item">
+                            <span class="wf-form">${escapeHtml(wf.form)}:</span>
+                            <span class="wf-ex">${escapeHtml(wf.ex)}</span>
+                        </div>
+                    `).join('')}
+               </div>`
+            : '';
+
+        return `
+            <article class="vocab-card">
+                <div class="vocab-top">
+                    <div>
+                        <div class="vocab-word">${escapeHtml(item.word)}</div>
+                        <div class="vocab-ipa">${escapeHtml(item.ipa)}</div>
+                    </div>
+                    <button class="tool-btn sm" type="button" onclick="speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}" title="Nghe phát âm">🔊</button>
+                </div>
+                <div class="vocab-meaning">${escapeHtml(item.meaning)}</div>
+                <div class="vocab-example">
+                    <strong>Ex:</strong> ${escapeHtml(item.example)}
+                    <em>${escapeHtml(item.exampleVi)}</em>
+                </div>
+                ${item.collocations ? `<div class="vocab-colloc"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>` : ''}
+                ${wfBlock}
+            </article>
+        `;
+    }
+
+    function renderVocabSections() {
+        const kw = normalizeVi(document.getElementById('vocabSearchInput').value.trim());
+        const container = document.getElementById('vocabSectionsContainer');
+
+        const filtered = VOCAB_LIST.filter(item => {
+            if (activeCat !== 'all' && item.category !== activeCat) return false;
+            if (!kw) return true;
+            const wfText = (item.wordForms || []).map(w => `${w.form} ${w.ex}`).join(' ');
+            return normalizeVi(item.word).includes(kw)
+                || normalizeVi(item.meaning).includes(kw)
+                || normalizeVi(item.collocations).includes(kw)
+                || normalizeVi(wfText).includes(kw);
+        });
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="no-result">Không tìm thấy từ vựng phù hợp. Hãy thử từ khóa khác nhé!</div>`;
             return;
         }
 
-        let html = '';
-        data.forEach(item => {
-            const posClass = item.pos === 'noun' ? 'noun' : item.pos === 'verb' ? 'verb' : item.pos === 'adj' ? 'adj' : 'phrase';
-            const posLabel = item.pos === 'noun' ? 'Danh từ' : item.pos === 'verb' ? 'Động từ' : item.pos === 'adj' ? 'Tính từ' : 'Cụm từ';
+        const groups = [
+            { key: 'word', title: '📘 Từ vựng', cls: 'sec-word' },
+            { key: 'collocation', title: '🔗 Collocations', cls: 'sec-colloc' },
+            { key: 'phrasal', title: '⚡ Phrasal Verbs', cls: 'sec-phrasal' }
+        ];
 
-            let wfHtml = '';
-            if (item.wordFamily) {
-                const parts = item.wordFamily.split('<br>');
-                parts.forEach(part => {
-                    if (part.trim()) {
-                        wfHtml += `<span class="wf-item">${part}</span>`;
-                    }
+        container.innerHTML = groups.map(g => {
+            const items = filtered.filter(i => i.category === g.key);
+            if (!items.length) return '';
+            return `
+                <section>
+                    <h2 class="vocab-section-title ${g.cls}">${g.title}</h2>
+                    <div class="vocab-grid">
+                        ${items.map(renderCardHtml).join('')}
+                    </div>
+                </section>
+            `;
+        }).join('');
+    }
+
+    document.getElementById('vocabSearchBtn').addEventListener('click', renderVocabSections);
+    document.getElementById('vocabSearchInput').addEventListener('input', renderVocabSections);
+    document.getElementById('vocabSearchInput').addEventListener('keypress', e => {
+        if (e.key === 'Enter') renderVocabSections();
+    });
+
+    document.querySelectorAll('#vocabCategoryPills .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#vocabCategoryPills .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCat = btn.dataset.cat;
+            renderVocabSections();
+        });
+    });
+
+    // =========================================================================
+    // TAB 2: LUYỆN TẬP (COVER TOÀN BỘ TỪ VỰNG TRONG VOCAB_LIST)
+    // =========================================================================
+    let currentPracticeMode = 'mcq';
+    let mcqItems = [];
+    let mcqSelected = {};
+    let matchItems = [];
+    let gapItems = [];
+
+    function rebuildPractice() {
+        const titleEl = document.getElementById('practiceTitle');
+        const bankEl = document.getElementById('practiceBank');
+        const stageEl = document.getElementById('practiceStage');
+        const scoreEl = document.getElementById('practiceScore');
+        const checkBtn = document.getElementById('practiceCheckBtn');
+
+        scoreEl.textContent = 'Chưa chấm điểm';
+        bankEl.style.display = 'none';
+        bankEl.innerHTML = '';
+        checkBtn.style.display = 'inline-flex';
+
+        if (currentPracticeMode === 'mcq') {
+            titleEl.textContent = '1. Chọn nghĩa tiếng Việt phù hợp (4 đáp án)';
+            checkBtn.style.display = 'none';
+            mcqSelected = {};
+            mcqItems = shuffleArray(VOCAB_LIST).map(item => {
+                const distractors = shuffleArray(VOCAB_LIST.filter(w => w.word !== item.word)).slice(0, 3).map(w => w.meaning);
+                return {
+                    item,
+                    options: shuffleArray([item.meaning, ...distractors])
+                };
+            });
+            stageEl.innerHTML = mcqItems.map((q, idx) => `
+                <div class="q-item" id="mcqBox-${idx}">
+                    <div class="q-prompt">${idx + 1}. "${escapeHtml(q.item.word)}" <span style="font-weight:500; color:var(--ink-muted); font-size:0.84rem;">${escapeHtml(q.item.ipa)}</span> có nghĩa là gì?</div>
+                    <div class="q-context">${escapeHtml(q.item.example)}</div>
+                    <div class="mcq-grid">
+                        ${q.options.map((opt, oIdx) => `
+                            <button class="mcq-opt" type="button" onclick="pickMcq(${idx}, ${oIdx})">
+                                ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="q-feedback" id="mcqFb-${idx}"></div>
+                </div>
+            `).join('');
+            return;
+        }
+
+        if (currentPracticeMode === 'match') {
+            titleEl.textContent = '2. Nối từ với định nghĩa tiếng Việt';
+            matchItems = shuffleArray(VOCAB_LIST);
+            const chunkSize = 5;
+            let html = '';
+            for (let i = 0; i < matchItems.length; i += chunkSize) {
+                const chunk = matchItems.slice(i, i + chunkSize);
+                const meanings = shuffleArray(chunk.map(c => c.meaning));
+                html += `<div class="match-group-title">Nhóm ${Math.floor(i / chunkSize) + 1}</div>`;
+                chunk.forEach((it, subIdx) => {
+                    const globalIdx = i + subIdx;
+                    html += `
+                        <div class="match-row" id="matchRow-${globalIdx}">
+                            <div class="match-word">${globalIdx + 1}. ${escapeHtml(it.word)}</div>
+                            <select class="match-select" id="matchSel-${globalIdx}">
+                                <option value="">-- Chọn nghĩa tiếng Việt --</option>
+                                ${meanings.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
                 });
             }
+            stageEl.innerHTML = html;
+            return;
+        }
 
-            html += `
-                <div class="vocab-card">
-                    <div class="word-row">
-                        <div class="word">${item.word} <span class="level">${item.level}</span></div>
-                        <span class="pos-tag ${posClass}">${posLabel}</span>
+        if (currentPracticeMode === 'gap') {
+            titleEl.textContent = '3. Điền từ vào ô trống';
+            gapItems = shuffleArray(VOCAB_LIST);
+            bankEl.style.display = 'flex';
+            bankEl.innerHTML = `<strong style="font-size:0.82rem; color:var(--ink-secondary); margin-right:4px;">Word bank:</strong>`
+                + shuffleArray(gapItems.map(g => g.word)).map(w => `<span class="bank-chip">${escapeHtml(w)}</span>`).join('');
+
+            stageEl.innerHTML = gapItems.map((it, idx) => {
+                const rx = new RegExp(`\\b${escapeRegex(it.word)}\\b`, 'i');
+                const masked = it.example.match(rx)
+                    ? it.example.replace(rx, '________')
+                    : `${it.example} (Điền từ tương ứng với nghĩa bên dưới)`;
+                return `
+                    <div class="q-item" id="gapBox-${idx}">
+                        <div class="q-prompt">${idx + 1}. ${escapeHtml(masked)}</div>
+                        <div class="q-context">Nghĩa: ${escapeHtml(it.meaning)}</div>
+                        <input type="text" class="q-input" id="gapInput-${idx}" placeholder="Nhập từ / cụm từ..." autocomplete="off">
+                        <div class="q-feedback" id="gapFb-${idx}"></div>
                     </div>
-                    <div class="ipa">${item.ipa}</div>
-                    <div class="meaning">${item.meaning}</div>
-                    <div class="example">${item.example}</div>
-                    ${item.collocations ? `<div class="collocations">${item.collocations}</div>` : ''}
-                    ${item.wordFamily ? `<div class="word-family">${wfHtml}</div>` : ''}
+                `;
+            }).join('');
+        }
+    }
+
+    function pickMcq(qIdx, oIdx) {
+        if (mcqSelected[qIdx] !== undefined) return;
+        mcqSelected[qIdx] = oIdx;
+
+        const q = mcqItems[qIdx];
+        const chosen = q.options[oIdx];
+        const ok = chosen === q.item.meaning;
+
+        const box = document.getElementById(`mcqBox-${qIdx}`);
+        box.classList.add(ok ? 'is-correct' : 'is-wrong');
+        box.querySelectorAll('.mcq-opt').forEach((btn, i) => {
+            btn.disabled = true;
+            if (q.options[i] === q.item.meaning) btn.classList.add('correct');
+            else if (i === oIdx && !ok) btn.classList.add('wrong');
+        });
+
+        const fb = document.getElementById(`mcqFb-${qIdx}`);
+        fb.className = `q-feedback show ${ok ? 'ok' : 'no'}`;
+        fb.textContent = ok
+            ? `✓ Chính xác! (${q.item.exampleVi})`
+            : `✗ Chưa đúng — Đáp án: ${q.item.meaning}`;
+
+        const answered = Object.keys(mcqSelected).length;
+        const correct = Object.entries(mcqSelected).filter(([i, oi]) => mcqItems[i].options[oi] === mcqItems[i].item.meaning).length;
+        document.getElementById('practiceScore').textContent = `Đã làm: ${answered}/${mcqItems.length} · Đúng: ${correct}`;
+    }
+
+    function cleanAns(s) {
+        return String(s || '').trim().toLowerCase().replace(/[.?!]+$/g, '').replace(/\s+/g, ' ');
+    }
+
+    function checkPractice() {
+        let correct = 0;
+        if (currentPracticeMode === 'match') {
+            matchItems.forEach((it, idx) => {
+                const row = document.getElementById(`matchRow-${idx}`);
+                const val = document.getElementById(`matchSel-${idx}`).value;
+                row.classList.remove('is-correct', 'is-wrong');
+                if (val === it.meaning) {
+                    correct++;
+                    row.classList.add('is-correct');
+                } else {
+                    row.classList.add('is-wrong');
+                }
+            });
+            document.getElementById('practiceScore').textContent = `Kết quả: ${correct} / ${matchItems.length} câu đúng`;
+        } else if (currentPracticeMode === 'gap') {
+            gapItems.forEach((it, idx) => {
+                const box = document.getElementById(`gapBox-${idx}`);
+                const val = document.getElementById(`gapInput-${idx}`).value;
+                const fb = document.getElementById(`gapFb-${idx}`);
+                const ok = cleanAns(val) === cleanAns(it.word);
+                box.classList.remove('is-correct', 'is-wrong');
+                box.classList.add(ok ? 'is-correct' : 'is-wrong');
+                fb.className = `q-feedback show ${ok ? 'ok' : 'no'}`;
+                fb.textContent = ok ? '✓ Chính xác!' : `✗ Đáp án đúng: "${it.word}"`;
+                if (ok) correct++;
+            });
+            document.getElementById('practiceScore').textContent = `Kết quả: ${correct} / ${gapItems.length} câu đúng`;
+        }
+    }
+
+    document.querySelectorAll('.practice-nav .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.practice-nav .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentPracticeMode = btn.dataset.mode;
+            rebuildPractice();
+        });
+    });
+
+    // =========================================================================
+    // TAB 3: FLASHCARD (XÁO TRỘN NGẪU NHIÊN)
+    // =========================================================================
+    let fcDeck = [];
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    function buildFlashcardDeck() {
+        fcDeck = shuffleArray(VOCAB_LIST);
+        fcIdx = 0;
+        fcFlipped = false;
+        renderFlashcard();
+    }
+
+    function renderFlashcard() {
+        const stage = document.getElementById('fcStage');
+        if (!fcDeck.length) {
+            stage.innerHTML = `<div class="no-result">Chưa có từ vựng để tạo flashcard.</div>`;
+            return;
+        }
+        const item = fcDeck[fcIdx];
+        const wfLine = (item.wordForms && item.wordForms.length)
+            ? `<div style="margin-top:6px;"><strong>Word Form:</strong> ${item.wordForms.map(w => escapeHtml(w.form)).join(', ')}</div>`
+            : '';
+
+        stage.innerHTML = `
+            <div class="fc-scene" onclick="flipFc()">
+                <div class="fc-inner ${fcFlipped ? 'flipped' : ''}" id="fcInner">
+                    <div class="fc-face">
+                        <div class="fc-top">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--ink-muted);">Unit 3 · Environment</span>
+                            <button class="tool-btn sm" type="button" onclick="event.stopPropagation(); speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-word">${escapeHtml(item.word)}</div>
+                            <div class="fc-ipa">${escapeHtml(item.ipa)}</div>
+                        </div>
+                        <div style="text-align:center; font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn vào thẻ (hoặc phím Space) để lật xem nghĩa
+                        </div>
+                    </div>
+
+                    <div class="fc-face fc-back">
+                        <div class="fc-top">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--pastel-mint-ink);">Nghĩa &amp; cách dùng</span>
+                            <button class="tool-btn sm" type="button" onclick="event.stopPropagation(); speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-meaning">${escapeHtml(item.meaning)}</div>
+                            <div class="fc-extra">
+                                <div><strong>Ex:</strong> ${escapeHtml(item.example)} <em>(${escapeHtml(item.exampleVi)})</em></div>
+                                ${item.collocations ? `<div style="margin-top:6px;"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>` : ''}
+                                ${wfLine}
+                            </div>
+                        </div>
+                        <div style="text-align:center; font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn để quay lại mặt trước
+                        </div>
+                    </div>
                 </div>
-            `;
-        });
+            </div>
 
-        container.innerHTML = html;
+            <div class="fc-controls">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button class="tool-btn sm" type="button" onclick="stepFc(-1)">← Trước</button>
+                    <span style="font-size:0.86rem; font-weight:700;">Thẻ ${fcIdx + 1} / ${fcDeck.length}</span>
+                    <button class="tool-btn sm" type="button" onclick="stepFc(1)">Tiếp →</button>
+                </div>
+                <button class="tool-btn sm mint" type="button" onclick="buildFlashcardDeck()">🔄 Xáo trộn ngẫu nhiên</button>
+            </div>
+        `;
     }
 
-    // ================================================================
-    //  TAB SWITCHING
-    // ================================================================
+    function flipFc() {
+        fcFlipped = !fcFlipped;
+        const el = document.getElementById('fcInner');
+        if (el) el.classList.toggle('flipped', fcFlipped);
+    }
 
-    // Main tabs
-    document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const target = this.dataset.main;
+    function stepFc(delta) {
+        if (!fcDeck.length) return;
+        fcIdx = (fcIdx + delta + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+    }
 
-            document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
+    document.addEventListener('keydown', e => {
+        if (!document.getElementById('tab-flashcard').classList.contains('active-tab')) return;
+        if (e.code === 'Space') { e.preventDefault(); flipFc(); }
+        else if (e.key === 'ArrowRight') stepFc(1);
+        else if (e.key === 'ArrowLeft') stepFc(-1);
+    });
 
-            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.remove('active-main'));
-            document.getElementById(target).classList.add('active-main');
-
-            // Khi chuyển tab, active lại sub-tab đầu tiên của tab đó
-            const mainContent = document.getElementById(target);
-            const firstSubTab = mainContent.querySelector('.sub-tab-btn');
-            if (firstSubTab) {
-                firstSubTab.click();
-            }
+    // Main tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active-tab', c.id === target));
         });
     });
 
-    // Sub tabs
-    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const target = this.dataset.sub;
-
-            const parentMain = this.closest('.main-tab-content');
-            if (!parentMain) return;
-
-            parentMain.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-
-            parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
-            document.getElementById(target).classList.add('active-sub');
-        });
-    });
-
-    // ================================================================
-    //  INITIALIZE ALL GRIDS
-    // ================================================================
-
-    function initGrids() {
-        renderVocabCards('test1NounGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'noun'));
-        renderVocabCards('test1VerbGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'verb'));
-        renderVocabCards('test1AdjGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adj'));
-
-        renderVocabCards('test2NounGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'noun'));
-        renderVocabCards('test2VerbGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'verb'));
-        renderVocabCards('test2AdjGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adj'));
-    }
-
-    initGrids();
-
-    console.log('✅ Unit 3: Environment đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
+    // Init
+    renderVocabSections();
+    rebuildPractice();
+    buildFlashcardDeck();
 </script>
-
 </body>
 </html>
