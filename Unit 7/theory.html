@@ -2,1163 +2,1687 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 7: Social Media & Digital Literacy - Từ vựng THPTQG | Cô Quỳnh Nhi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Unit 7: Social Media & Digital Literacy | Ms. Nhi's English Class</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg-canvas: #f6f2ea;
+            --bg-surface: #ffffff;
+            --bg-soft: #efeae0;
+            --bg-muted: #e5ded0;
+
+            --ink-main: #1f2430;
+            --ink-secondary: #4a5162;
+            --ink-muted: #70778a;
+
+            --pastel-lavender: #dcd2f7;
+            --pastel-lavender-ink: #3c2673;
+            --pastel-amber: #f7dfad;
+            --pastel-amber-ink: #6a4208;
+            --pastel-mint: #c6eadb;
+            --pastel-mint-ink: #16523a;
+            --pastel-rose: #f6ced4;
+            --pastel-rose-ink: #7a2332;
+            --pastel-sky: #c9e2f8;
+            --pastel-sky-ink: #174978;
+            --pastel-peach: #fad6be;
+            --pastel-peach-ink: #773612;
+
+            --primary-btn: #5b4db7;
+            --primary-btn-hover: #493ca1;
+            --secondary-btn: #287a63;
+            --secondary-btn-hover: #1f6350;
+
+            --border-subtle: #e4ddd0;
+            --border-strong: #cfc5b4;
+
+            --shadow-sm: 0 3px 10px rgba(31, 36, 48, 0.05);
+            --shadow-md: 0 10px 26px rgba(31, 36, 48, 0.08);
+            --radius-lg: 22px;
+            --radius-md: 16px;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(at 8% 4%, rgba(220, 210, 247, 0.45) 0px, transparent 42%),
+                radial-gradient(at 92% 6%, rgba(198, 234, 219, 0.45) 0px, transparent 40%),
+                radial-gradient(at 50% 96%, rgba(250, 214, 190, 0.35) 0px, transparent 45%);
+            color: var(--ink-main);
             min-height: 100vh;
-            padding: 20px 16px 50px;
+            padding: 20px 18px 50px;
+            line-height: 1.5;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1280px; margin: 0 auto; }
 
-        /* ===== HEADER ===== */
-        .header {
+        /* Header */
+        .hero-card {
+            background: linear-gradient(125deg, #c6eadb 0%, #f9ebd2 52%, #ebe3fb 100%);
+            border: 1.5px solid #dfd6c7;
+            border-radius: var(--radius-lg);
+            padding: 20px 26px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 24px;
-            padding: 12px 20px;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(12px);
-            border-radius: 60px;
-            border: 1px solid rgba(251, 191, 36, 0.2);
         }
 
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
+        .hero-left h1 {
+            font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+            font-weight: 800;
+            color: var(--ink-main);
+            letter-spacing: -0.4px;
+            line-height: 1.2;
         }
 
-        .home-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            padding: 8px 18px;
-            border-radius: 40px;
-            color: #f1f5f9;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.25s ease;
-        }
-
-        .home-btn:hover {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            transform: scale(0.97);
-        }
-
-        .home-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        .header-title {
-            color: #f1f5f9;
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        .header-title span {
-            color: #fcd34d;
-        }
-
-        .header-badge {
-            background: #fbbf24;
-            color: #0f172a;
-            padding: 4px 16px;
-            border-radius: 40px;
+        .hero-brand {
+            font-size: 0.92rem;
             font-weight: 700;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
+            color: var(--pastel-mint-ink);
+            margin-top: 3px;
         }
 
-        .badge-count {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-        }
-
-        .main-tab-btn.active .badge-count {
-            background: rgba(0, 0, 0, 0.15);
-        }
-
-        /* ===== MAIN TABS ===== */
-        .main-tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .main-tab-btn {
-            padding: 14px 32px;
-            border: 2px solid rgba(251, 191, 36, 0.2);
-            border-radius: 60px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .main-tab-btn:hover {
-            color: #e2e8f0;
-            border-color: rgba(251, 191, 36, 0.4);
-        }
-
-        .main-tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.25);
-        }
-
-        .main-tab-btn .badge-count {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-        }
-
-        .main-tab-content {
-            display: none;
-            animation: fadeUp 0.35s ease;
-        }
-
-        .main-tab-content.active-main {
-            display: block;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ===== SUB TABS ===== */
-        .sub-tabs {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 6px;
-            border-radius: 60px;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .sub-tab-btn {
-            padding: 10px 24px;
-            border: none;
-            border-radius: 50px;
-            background: transparent;
-            color: #94a3b8;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .sub-tab-btn:hover {
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .sub-tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2);
-        }
-
-        .sub-tab-btn .icon {
-            font-size: 1.1rem;
-        }
-
-        .sub-tab-content {
-            display: none;
-            animation: fadeUp 0.3s ease;
-        }
-
-        .sub-tab-content.active-sub {
-            display: block;
-        }
-
-        /* ===== SEARCH BAR ===== */
-        .search-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 4px 4px 4px 20px;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-            backdrop-filter: blur(4px);
-        }
-
-        .search-wrapper:focus-within {
-            border-color: #fbbf24;
-            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
-        }
-
-        .search-wrapper .search-icon {
-            font-size: 1.2rem;
-            color: #94a3b8;
-            flex-shrink: 0;
-        }
-
-        .search-wrapper input {
-            flex: 1;
-            padding: 12px 8px;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #f1f5f9;
-            font-size: 0.95rem;
+        .subtitle {
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
             font-weight: 500;
-            min-width: 150px;
+            margin-top: 4px;
         }
 
-        .search-wrapper input::placeholder {
-            color: #64748b;
-            font-weight: 400;
-        }
-
-        .search-wrapper .search-clear {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            font-size: 1.1rem;
-            cursor: pointer;
-            padding: 8px 16px;
-            border-radius: 40px;
-            transition: all 0.2s ease;
-            display: none;
+        .tool-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 0.88rem;
             font-weight: 700;
-        }
-
-        .search-wrapper .search-clear:hover {
-            color: #f1f5f9;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .search-wrapper .search-clear.visible {
-            display: block;
-        }
-
-        .search-wrapper .search-count {
-            color: #94a3b8;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding-right: 8px;
+            color: var(--ink-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            transition: all 0.18s ease;
             white-space: nowrap;
         }
 
-        .search-no-result {
-            display: none;
-            text-align: center;
-            padding: 40px 20px;
-            color: #94a3b8;
+        .tool-btn:hover {
+            border-color: var(--primary-btn);
+            background: #f3f0fc;
+            color: var(--primary-btn);
+        }
+
+        .tool-btn.primary {
+            background: var(--primary-btn);
+            border-color: var(--primary-btn);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(91, 77, 183, 0.24);
+        }
+
+        .tool-btn.primary:hover { background: var(--primary-btn-hover); color: #fff; }
+
+        .tool-btn.mint {
+            background: var(--pastel-mint);
+            border-color: #93ccb5;
+            color: var(--pastel-mint-ink);
+        }
+
+        .tool-btn.mint:hover { background: #b5e3cf; color: var(--pastel-mint-ink); }
+
+        .tool-btn.sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; }
+
+        /* Main Tabs */
+        .tabs-container {
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            padding: 11px 24px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--ink-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover { border-color: var(--primary-btn); color: var(--ink-main); }
+
+        .tab-btn.active {
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border-color: #d9b166;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn[data-tab="tab-practice"].active {
+            background: var(--pastel-lavender);
+            color: var(--pastel-lavender-ink);
+            border-color: #a792e2;
+        }
+
+        .tab-btn[data-tab="tab-flashcard"].active {
+            background: var(--pastel-mint);
+            color: var(--pastel-mint-ink);
+            border-color: #8cc9b0;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.25s ease; }
+        .tab-content.active-tab { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toolbar & Category Pills */
+        .toolbar-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .search-card {
+            background: var(--bg-canvas);
+            border-radius: 12px;
+            padding: 4px 6px 4px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid var(--border-strong);
+        }
+
+        .search-card:focus-within { border-color: var(--primary-btn); background: #fff; }
+
+        .search-card input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 8px 0;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--ink-main);
+            outline: none;
+            font-weight: 500;
+            min-width: 120px;
+        }
+
+        .search-card input::placeholder { color: var(--ink-muted); }
+
+        .search-card button {
+            background: var(--primary-btn);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.18s;
+            white-space: nowrap;
+        }
+
+        .search-card button:hover { background: var(--primary-btn-hover); }
+
+        .pill-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-canvas);
+            color: var(--ink-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .pill-btn:hover { border-color: var(--primary-btn); color: var(--ink-main); }
+
+        .pill-btn.active {
+            background: var(--pastel-lavender);
+            border-color: #9e88dc;
+            color: var(--pastel-lavender-ink);
+        }
+
+        /* Section Headings in Tab 1 */
+        .vocab-section-title {
             font-size: 1.05rem;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 24px;
-            border: 1px dashed rgba(255, 255, 255, 0.08);
+            font-weight: 800;
+            color: var(--ink-main);
+            margin: 20px 0 12px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-subtle);
         }
 
-        .search-no-result .emoji {
-            font-size: 2rem;
-            display: block;
-            margin-bottom: 12px;
-        }
+        .vocab-section-title.sec-word { background: var(--pastel-sky); color: var(--pastel-sky-ink); border-color: #a9cef0; }
+        .vocab-section-title.sec-colloc { background: var(--pastel-amber); color: var(--pastel-amber-ink); border-color: #e4c17a; }
+        .vocab-section-title.sec-phrasal { background: var(--pastel-mint); color: var(--pastel-mint-ink); border-color: #96ceb7; }
 
-        .search-no-result.visible {
-            display: block;
-        }
-
-        /* ===== VOCAB CARD ===== */
+        /* Vocab Grid */
         .vocab-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-            gap: 20px;
-        }
-
-        .vocab-grid .vocab-card.hidden-by-search {
-            display: none;
-        }
-
-        @media (max-width: 600px) {
-            .vocab-grid {
-                grid-template-columns: 1fr;
-            }
-            .header {
-                border-radius: 28px;
-                padding: 12px 16px;
-            }
-            .main-tab-btn {
-                padding: 10px 18px;
-                font-size: 0.85rem;
-            }
-            .sub-tab-btn {
-                padding: 8px 14px;
-                font-size: 0.75rem;
-            }
-            .search-wrapper {
-                padding: 4px 4px 4px 16px;
-            }
-            .search-wrapper input {
-                font-size: 0.85rem;
-                padding: 10px 6px;
-            }
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 18px;
         }
 
         .vocab-card {
-            background: white;
-            border-radius: 24px;
-            padding: 20px 22px 22px;
-            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
-            transition: transform 0.2s ease, box-shadow 0.25s ease;
-            border-left: 5px solid #06b6d4;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px 20px;
+            border: 1.5px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .vocab-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
         }
 
-        .vocab-card .word-row {
+        .vocab-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .vocab-word { font-size: 1.25rem; font-weight: 800; color: var(--ink-main); line-height: 1.25; }
+        .vocab-ipa { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+
+        .vocab-meaning {
+            background: var(--bg-canvas);
+            border-left: 4px solid var(--primary-btn);
+            border-radius: 10px;
+            padding: 9px 13px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--ink-main);
+        }
+
+        .vocab-example {
+            background: #f5f2fc;
+            border: 1px solid #e1d8f7;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        .vocab-example strong { color: var(--pastel-lavender-ink); }
+        .vocab-example em { display: block; margin-top: 3px; color: var(--ink-muted); font-size: 0.83rem; }
+
+        .vocab-colloc {
+            background: #fdf6e7;
+            border: 1px solid #f0dfb4;
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: 0.85rem;
+            color: var(--pastel-amber-ink);
+        }
+
+        .vocab-wf {
+            background: #eef8f3;
+            border: 1px solid #c6e6d6;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .vocab-wf-title {
+            font-weight: 800;
+            color: var(--pastel-mint-ink);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .wf-item { padding-top: 5px; border-top: 1px dashed #c4e2d3; }
+        .wf-item:first-of-type { border-top: none; padding-top: 0; }
+        .wf-form { font-weight: 700; color: var(--pastel-mint-ink); }
+        .wf-ex { display: block; font-style: italic; color: var(--ink-secondary); margin-top: 1px; }
+
+        .no-result {
+            background: var(--bg-surface);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 28px 18px;
+            text-align: center;
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        /* Practice Section */
+        .practice-nav {
+            display: flex;
+            gap: 8px;
             flex-wrap: wrap;
+            margin-bottom: 18px;
+            justify-content: center;
+        }
+
+        .practice-box {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .practice-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .practice-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--ink-main); }
+
+        .q-item {
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 15px 18px;
+            margin-bottom: 14px;
+        }
+
+        .q-item.is-correct { border-color: #6bc09d; background: #f0faf5; }
+        .q-item.is-wrong { border-color: #d97a89; background: #fdf2f4; }
+
+        .q-prompt { font-size: 0.96rem; font-weight: 700; color: var(--ink-main); margin-bottom: 6px; }
+        .q-context { font-size: 0.87rem; color: var(--ink-secondary); margin-bottom: 10px; font-style: italic; }
+
+        /* 4-option MCQ */
+        .mcq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 8px;
         }
 
-        .vocab-card .word {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .vocab-card .level {
-            font-size: 0.6rem;
-            background: #f1f5f9;
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-weight: 700;
-            color: #475569;
-            letter-spacing: 0.5px;
-        }
-
-        .vocab-card .ipa {
-            color: #64748b;
-            font-size: 0.85rem;
-            font-weight: 400;
-            margin-top: 2px;
-        }
-
-        .vocab-card .meaning {
-            color: #1e293b;
-            font-size: 1rem;
-            font-weight: 500;
-            margin-top: 8px;
-            padding: 8px 14px;
-            background: #f8fafc;
-            border-radius: 12px;
-        }
-
-        .vocab-card .example {
-            color: #475569;
-            font-size: 0.9rem;
-            font-style: italic;
-            margin-top: 10px;
+        .mcq-opt {
+            text-align: left;
             padding: 10px 14px;
-            background: #f1f5f9;
-            border-radius: 12px;
-            border-left: 3px solid #94a3b8;
-            line-height: 1.5;
-        }
-
-        .vocab-card .example::before {
-            content: "📌 ";
-            font-style: normal;
-        }
-
-        .vocab-card .collocations {
-            margin-top: 10px;
-            padding: 10px 14px;
-            background: #fef3c7;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            color: #92400e;
-            line-height: 1.6;
-        }
-
-        .vocab-card .collocations::before {
-            content: "🔗 Collocations: ";
-            font-weight: 700;
-        }
-
-        .vocab-card .word-family {
-            margin-top: 8px;
-            padding: 10px 14px;
-            background: #e0f2fe;
-            border-radius: 12px;
-            font-size: 0.82rem;
-            color: #0369a1;
-            line-height: 1.7;
-        }
-
-        .vocab-card .word-family::before {
-            content: "📚 Word family: ";
-            font-weight: 700;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .vocab-card .word-family .wf-item {
-            display: block;
-            padding: 2px 0;
-        }
-
-        .vocab-card .word-family .wf-item .wf-word {
+            border-radius: 11px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #0c4a6e;
+            cursor: pointer;
+            transition: all 0.15s;
         }
 
-        .vocab-card .word-family .wf-item .wf-example {
-            color: #475569;
-            font-style: italic;
+        .mcq-opt:hover:not(:disabled) { border-color: var(--primary-btn); background: #f4f1fc; }
+        .mcq-opt.correct { background: var(--pastel-mint); border-color: var(--secondary-btn); color: var(--pastel-mint-ink); }
+        .mcq-opt.wrong { background: var(--pastel-rose); border-color: #b84255; color: var(--pastel-rose-ink); }
+
+        /* Matching rows */
+        .match-group-title {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--pastel-lavender-ink);
+            margin: 14px 0 8px;
         }
 
-        .vocab-card .pos-tag {
-            display: inline-block;
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.65rem;
+        .match-row {
+            display: grid;
+            grid-template-columns: minmax(160px, 240px) 1fr;
+            gap: 12px;
+            align-items: center;
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+
+        .match-row.is-correct { border-color: #6bc09d; background: #f0faf5; }
+        .match-row.is-wrong { border-color: #d97a89; background: #fdf2f4; }
+
+        .match-word { font-weight: 800; color: var(--ink-main); font-size: 0.94rem; }
+
+        .match-select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            outline: none;
+        }
+
+        /* Gap fill */
+        .word-bank {
+            background: var(--bg-canvas);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .bank-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.83rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--primary-btn);
         }
 
-        .pos-tag.noun { background: #dbeafe; color: #1d4ed8; }
-        .pos-tag.verb { background: #d1fae5; color: #059669; }
-        .pos-tag.adj { background: #fce7f3; color: #be185d; }
-        .pos-tag.phrase { background: #e0e7ff; color: #4338ca; }
-        .pos-tag.adv { background: #fef08a; color: #854d0e; }
-
-        .empty-msg {
-            color: #94a3b8;
-            text-align: center;
-            padding: 40px 20px;
-            font-size: 1.1rem;
-            background: rgba(255,255,255,0.03);
-            border-radius: 24px;
-            border: 1px dashed rgba(255,255,255,0.1);
+        .q-input {
+            width: 100%;
+            max-width: 420px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            outline: none;
         }
 
-        .text-center { text-align: center; }
-        .mt-20 { margin-top: 20px; }
+        .q-input:focus { border-color: var(--primary-btn); }
+
+        .q-feedback { margin-top: 8px; font-size: 0.85rem; font-weight: 600; display: none; }
+        .q-feedback.show { display: block; }
+        .q-feedback.ok { color: var(--pastel-mint-ink); }
+        .q-feedback.no { color: var(--pastel-rose-ink); }
+
+        .practice-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .score-pill {
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border: 1px solid #d9b166;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.88rem;
+        }
+
+        /* Flashcard Tab */
+        .fc-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-scene { perspective: 1100px; height: 320px; cursor: pointer; margin-bottom: 18px; }
+
+        .fc-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .fc-inner.flipped { transform: rotateY(180deg); }
+
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: linear-gradient(155deg, #ffffff 0%, #f5f0fa 100%);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-back { transform: rotateY(180deg); background: linear-gradient(155deg, #ffffff 0%, #eef8f3 100%); }
+        .fc-top { display: flex; justify-content: space-between; align-items: center; }
+        .fc-center { text-align: center; margin: auto 0; }
+        .fc-word { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 800; color: var(--ink-main); }
+        .fc-ipa { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--ink-muted); margin-top: 4px; }
+        .fc-meaning { font-size: 1.25rem; font-weight: 800; color: var(--secondary-btn); margin-bottom: 10px; }
+
+        .fc-extra {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            text-align: left;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
         footer {
             text-align: center;
-            margin-top: 50px;
-            color: #94a3b8;
-            font-size: 0.85rem;
-            border-top: 1px solid #334155;
-            padding-top: 30px;
+            margin-top: 44px;
+            color: var(--ink-muted);
+            font-size: 0.84rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 680px) {
+            .hero-card { padding: 16px 18px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+            .match-row { grid-template-columns: 1fr; gap: 6px; }
+            .tab-btn { padding: 9px 14px; font-size: 0.88rem; }
+            .practice-box { padding: 16px; }
+            .fc-scene { height: 350px; }
         }
     </style>
 </head>
 <body>
-
 <div class="container">
-
-    <!-- ===== HEADER ===== -->
-    <header class="header">
-        <div class="header-left">
-            <a href="../index.html" class="home-btn">
-                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                Trang chủ
-            </a>
-            <div class="header-title">
-                📱 Unit 7: <span>Social Media & Digital Literacy</span>
-            </div>
+    <!-- Header -->
+    <header class="hero-card">
+        <div class="hero-left">
+            <h1>Unit 7: Social Media &amp; Digital Literacy</h1>
+            <div class="hero-brand">Ms. Nhi's English Class</div>
+            <div class="subtitle">Algorithms, Misinformation, Influencers &amp; Online Habits</div>
         </div>
-        <div class="header-badge">
-            🧠 51 từ vựng B2–C2
+        <div class="hero-right">
+            <a href="../index.html" class="tool-btn">← Trang chủ</a>
         </div>
     </header>
 
-    <!-- ===== MAIN TABS ===== -->
-    <div class="main-tabs">
-        <button class="main-tab-btn active" data-main="main-test1">
-            📘 TEST 01 <span class="badge-count">16 từ</span>
-        </button>
-        <button class="main-tab-btn" data-main="main-test2">
-            📗 TEST 02 <span class="badge-count">21 từ</span>
-        </button>
-        <button class="main-tab-btn" data-main="main-phrasal">
-            🔗 PHRASAL VERBS <span class="badge-count">8 cụm</span>
-        </button>
+    <!-- Main 3 Tabs -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab-vocab">📖 Tổng hợp từ vựng</button>
+        <button class="tab-btn" data-tab="tab-practice">✍️ Luyện tập</button>
+        <button class="tab-btn" data-tab="tab-flashcard">🎴 Flashcard</button>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: TEST 01 ===== -->
-    <!-- ========================================================= -->
-    <div id="main-test1" class="main-tab-content active-main">
-
-        <!-- ===== SEARCH BAR ===== -->
-        <div class="search-wrapper" data-search-target="test1">
-            <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Tìm từ vựng theo từ khóa..." aria-label="Tìm kiếm từ vựng">
-            <button class="search-clear" aria-label="Xóa tìm kiếm">✕</button>
-            <span class="search-count"></span>
+    <!-- TAB 1: TỔNG HỢP TỪ VỰNG (PHÂN 3 MỤC: TỪ / COLLOCATIONS / PHRASAL VERB) -->
+    <div id="tab-vocab" class="tab-content active-tab">
+        <div class="toolbar-panel">
+            <div class="search-card">
+                <input type="text" id="vocabSearchInput" placeholder="🔍 Tìm từ vựng, nghĩa tiếng Việt, collocation hoặc word form..." autocomplete="off">
+                <button id="vocabSearchBtn" type="button">Tìm kiếm</button>
+            </div>
+            <div class="pill-row" id="vocabCategoryPills">
+                <button class="pill-btn active" data-cat="all" type="button">Tất cả</button>
+                <button class="pill-btn" data-cat="word" type="button">📘 Từ vựng</button>
+                <button class="pill-btn" data-cat="collocation" type="button">🔗 Collocations</button>
+                <button class="pill-btn" data-cat="phrasal" type="button">⚡ Phrasal Verbs</button>
+            </div>
         </div>
-        <div class="search-no-result" data-search-target="test1">
-            <span class="emoji">🔎</span>
-            Không tìm thấy từ vựng nào khớp với <strong></strong>
-        </div>
-
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="test1-nouns">
-                <span class="icon">🏷️</span> Danh từ <span class="badge-count">9</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test1-verbs">
-                <span class="icon">⚡</span> Động từ <span class="badge-count">3</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test1-adj">
-                <span class="icon">🎨</span> Tính từ <span class="badge-count">4</span>
-            </button>
-        </div>
-
-        <div id="test1-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test1NounGrid"></div></div>
-        <div id="test1-verbs" class="sub-tab-content"><div class="vocab-grid" id="test1VerbGrid"></div></div>
-        <div id="test1-adj" class="sub-tab-content"><div class="vocab-grid" id="test1AdjGrid"></div></div>
+        <div id="vocabSectionsContainer"></div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: TEST 02 ===== -->
-    <!-- ========================================================= -->
-    <div id="main-test2" class="main-tab-content">
-
-        <!-- ===== SEARCH BAR ===== -->
-        <div class="search-wrapper" data-search-target="test2">
-            <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Tìm từ vựng theo từ khóa..." aria-label="Tìm kiếm từ vựng">
-            <button class="search-clear" aria-label="Xóa tìm kiếm">✕</button>
-            <span class="search-count"></span>
-        </div>
-        <div class="search-no-result" data-search-target="test2">
-            <span class="emoji">🔎</span>
-            Không tìm thấy từ vựng nào khớp với <strong></strong>
+    <!-- TAB 2: LUYỆN TẬP (NHỚ NGHĨA – COVER HẾT TOÀN BỘ TỪ VỰNG) -->
+    <div id="tab-practice" class="tab-content">
+        <div class="practice-nav">
+            <button class="pill-btn active" data-mode="mcq" type="button">1. Chọn nghĩa tiếng Việt (4 đáp án)</button>
+            <button class="pill-btn" data-mode="match" type="button">2. Nối từ với định nghĩa</button>
+            <button class="pill-btn" data-mode="gap" type="button">3. Điền từ vào ô trống</button>
         </div>
 
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="test2-nouns">
-                <span class="icon">🏷️</span> Danh từ <span class="badge-count">12</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test2-verbs">
-                <span class="icon">⚡</span> Động từ <span class="badge-count">5</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test2-adj">
-                <span class="icon">🎨</span> Tính từ <span class="badge-count">4</span>
-            </button>
+        <div class="practice-box">
+            <div class="practice-head">
+                <h2 id="practiceTitle">1. Chọn nghĩa tiếng Việt phù hợp</h2>
+                <button class="tool-btn sm" type="button" onclick="rebuildPractice()">🔄 Xáo trộn &amp; Làm lại</button>
+            </div>
+            <div id="practiceBank" class="word-bank" style="display:none;"></div>
+            <div id="practiceStage"></div>
+            <div class="practice-actions" id="practiceActions">
+                <span class="score-pill" id="practiceScore">Chưa chấm điểm</span>
+                <button class="tool-btn primary" id="practiceCheckBtn" type="button" onclick="checkPractice()">✓ Kiểm tra đáp án</button>
+            </div>
         </div>
-
-        <div id="test2-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test2NounGrid"></div></div>
-        <div id="test2-verbs" class="sub-tab-content"><div class="vocab-grid" id="test2VerbGrid"></div></div>
-        <div id="test2-adj" class="sub-tab-content"><div class="vocab-grid" id="test2AdjGrid"></div></div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: PHRASAL VERBS ===== -->
-    <!-- ========================================================= -->
-    <div id="main-phrasal" class="main-tab-content">
-
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="phrasal-all">
-                <span class="icon">🔗</span> Tất cả phrasal verbs <span class="badge-count">8</span>
-            </button>
+    <!-- TAB 3: FLASHCARD (XÁO TRỘN NGẪU NHIÊN) -->
+    <div id="tab-flashcard" class="tab-content">
+        <div class="fc-wrapper">
+            <div id="fcStage"></div>
         </div>
-
-        <div id="phrasal-all" class="sub-tab-content active-sub"><div class="vocab-grid" id="phrasalGrid"></div></div>
     </div>
 
     <footer>
-        Hệ thống từ vựng chuyên sâu luyện thi THPTQG | Ms.Nhi's English Class<br>
-        Unit 7: Social Media & Digital Literacy
+        Ms. Nhi's English Class · Unit 7: Social Media &amp; Digital Literacy
     </footer>
 </div>
 
 <script>
-    // ================================================================
-    //  DATA: UNIT 7: SOCIAL MEDIA & DIGITAL LITERACY
-    //  - TEST 01: từ các ảnh đầu tiên (Screenshot 3.15.08, 3.15.22, 3.15.50, 3.16.01, 3.16.19)
-    //  - TEST 02: từ các ảnh sau (Screenshot 3.34.24, 3.35.12, 3.35.27, 3.35.36, 3.35.50, 3.35.59)
-    // ================================================================
-    const vocabularyData = [
-        // ===================== TEST 01 =====================
-        // ---- NOUNS (9) ----
-        { word: "misinformation", ipa: "/ˌmɪs.ɪn.fəˈmeɪ.ʃən/", meaning: "thông tin sai lệch, tin giả", level: "C1", pos: "noun", test: "test1",
-          example: "Social media can lead to misinformation and poor mental health.",
-          collocations: "spread misinformation, combat misinformation, viral misinformation",
-          wordFamily: "misinform (v): The article misinformed readers about the issue.<br>misinformed (adj): Many people are misinformed about the topic." },
+    // =========================================================================
+    // KHO TỪ VỰNG UNIT 7: SOCIAL MEDIA & DIGITAL LITERACY (LEVEL B2 - C1)
+    // Phân loại: 'word' | 'collocation' | 'phrasal'
+    // =========================================================================
+    const VOCAB_LIST = [
+        // ---------- 1. TỪ VỰNG (DANH TỪ, ĐỘNG TỪ, TÍNH TỪ) ----------
+        {
+            category: "word",
+            word: "misinformation",
+            ipa: "/ˌmɪs.ɪn.fəˈmeɪ.ʃən/",
+            meaning: "thông tin sai lệch, tin giả",
+            example: "Social media can lead to misinformation and poor mental health.",
+            exampleVi: "Mạng xã hội có thể dẫn đến thông tin sai lệch và sức khỏe tinh thần kém.",
+            collocations: "spread misinformation, combat misinformation, viral misinformation",
+            wordForms: [
+                { form: "misinform (v)", ex: "The article misinformed readers about the issue." },
+                { form: "misinformed (adj)", ex: "Many people are misinformed about the topic." }
+            ]
+        },
+        {
+            category: "word",
+            word: "literacy",
+            ipa: "/ˈlɪt.ər.ə.si/",
+            meaning: "sự biết đọc biết viết; năng lực sử dụng ngôn ngữ/kỹ năng",
+            example: "Media literacy is a very important skill for the 21st century.",
+            exampleVi: "Kỹ năng hiểu biết truyền thông là một kỹ năng rất quan trọng trong thế kỷ 21.",
+            collocations: "media literacy, digital literacy, computer literacy",
+            wordForms: [
+                { form: "literate (adj)", ex: "She is a highly literate person." },
+                { form: "illiterate (adj)", ex: "Many people in rural areas are illiterate." }
+            ]
+        },
+        {
+            category: "word",
+            word: "inadequacy",
+            ipa: "/ɪnˈæd.ɪ.kwə.si/",
+            meaning: "sự không đủ, sự bất lực, cảm giác thiếu tự tin",
+            example: "This can lead to feelings of inadequacy among young viewers.",
+            exampleVi: "Điều này có thể dẫn đến cảm giác thiếu tự tin trong giới trẻ.",
+            collocations: "feelings of inadequacy, sense of inadequacy, overcome inadequacy",
+            wordForms: [
+                { form: "inadequate (adj)", ex: "The resources are inadequate for the task." },
+                { form: "adequacy (n)", ex: "The adequacy of the plan is in question." }
+            ]
+        },
+        {
+            category: "word",
+            word: "sustainability",
+            ipa: "/səˌsteɪ.nəˈbɪl.ə.ti/",
+            meaning: "tính bền vững",
+            example: "Influencers promote environmental sustainability.",
+            exampleVi: "Những người có ảnh hưởng thúc đẩy tính bền vững về môi trường.",
+            collocations: "environmental sustainability, economic sustainability, sustainable development",
+            wordForms: [
+                { form: "sustainable (adj)", ex: "We need sustainable solutions." },
+                { form: "sustain (v)", ex: "The system can sustain this level of growth." }
+            ]
+        },
+        {
+            category: "word",
+            word: "aspiration",
+            ipa: "/ˌæs.pəˈreɪ.ʃən/",
+            meaning: "khát vọng, hoài bão",
+            example: "Social media platforms shape career aspirations among the youth.",
+            exampleVi: "Các nền tảng mạng xã hội định hình khát vọng nghề nghiệp của giới trẻ.",
+            collocations: "career aspirations, aspirations for, life aspirations",
+            wordForms: [
+                { form: "aspire (v)", ex: "He aspires to become a doctor." },
+                { form: "aspiring (adj)", ex: "Aspiring artists came to the workshop." }
+            ]
+        },
+        {
+            category: "word",
+            word: "influencer",
+            ipa: "/ˈɪn.flu.ən.sər/",
+            meaning: "người có tầm ảnh hưởng (trên mạng xã hội)",
+            example: "Many young people dream of becoming social media influencers.",
+            exampleVi: "Nhiều người trẻ mơ ước trở thành người có tầm ảnh hưởng trên mạng xã hội.",
+            collocations: "social media influencer, beauty influencer, fitness influencer",
+            wordForms: [
+                { form: "influence (v/n)", ex: "He has a lot of influence on his followers." },
+                { form: "influential (adj)", ex: "She is an influential figure in fashion." }
+            ]
+        },
+        {
+            category: "word",
+            word: "addiction",
+            ipa: "/əˈdɪk.ʃən/",
+            meaning: "sự nghiện",
+            example: "Try offline hobbies like reading or walking to reduce your screen addiction.",
+            exampleVi: "Hãy thử các sở thích ngoại tuyến như đọc sách hoặc đi bộ để giảm chứng nghiện màn hình.",
+            collocations: "screen addiction, social media addiction, drug addiction",
+            wordForms: [
+                { form: "addict (n)", ex: "He is a social media addict." },
+                { form: "addictive (adj)", ex: "The game is highly addictive." }
+            ]
+        },
+        {
+            category: "word",
+            word: "resolution",
+            ipa: "/ˌrez.əˈluː.ʃən/",
+            meaning: "độ phân giải; sự giải quyết",
+            example: "The screen resolution of the new phone is impressive.",
+            exampleVi: "Độ phân giải màn hình của chiếc điện thoại mới thật ấn tượng.",
+            collocations: "high resolution, screen resolution, conflict resolution",
+            wordForms: [
+                { form: "resolve (v)", ex: "We need to resolve this issue quickly." }
+            ]
+        },
+        {
+            category: "word",
+            word: "phase",
+            ipa: "/feɪz/",
+            meaning: "giai đoạn, pha",
+            example: "Teenagers often go through phases of heavy social media use.",
+            exampleVi: "Thanh thiếu niên thường trải qua những giai đoạn sử dụng mạng xã hội rất nhiều.",
+            collocations: "phase of life, transition phase, initial phase",
+            wordForms: []
+        },
+        {
+            category: "word",
+            word: "advocate",
+            ipa: "/ˈæd.və.keɪt/",
+            meaning: "ủng hộ, tán thành",
+            example: "Some influencers promote positive behaviors and advocate for social causes.",
+            exampleVi: "Một số người có ảnh hưởng thúc đẩy hành vi tích cực và ủng hộ các mục tiêu xã hội.",
+            collocations: "advocate for change, strongly advocate, advocate for rights",
+            wordForms: [
+                { form: "advocate (n)", ex: "She is a strong advocate for education." },
+                { form: "advocacy (n)", ex: "Advocacy for human rights is essential." }
+            ]
+        },
+        {
+            category: "word",
+            word: "curate",
+            ipa: "/kjʊəˈreɪt/",
+            meaning: "tuyển chọn, quản lý và sắp xếp (nội dung)",
+            example: "Some influencers showcase meticulously curated lives.",
+            exampleVi: "Một số người có ảnh hưởng trưng bày cuộc sống được chọn lọc một cách tỉ mỉ.",
+            collocations: "curated content, curated collection, curated exhibition",
+            wordForms: [
+                { form: "curator (n)", ex: "The museum curator organized the exhibit." },
+                { form: "curation (n)", ex: "Content curation is a valuable skill." }
+            ]
+        },
+        {
+            category: "word",
+            word: "fact-check",
+            ipa: "/ˈfækt ˌtʃek/",
+            meaning: "kiểm tra tính xác thực của thông tin",
+            example: "Students should set boundaries and fact-check what they see online.",
+            exampleVi: "Học sinh nên đặt ra giới hạn và kiểm chứng những gì các em thấy trên mạng.",
+            collocations: "fact-check information, fact-check sources",
+            wordForms: [
+                { form: "fact-checker (n)", ex: "He works as a fact-checker for the magazine." },
+                { form: "fact-checking (n)", ex: "Fact-checking is a crucial journalistic practice." }
+            ]
+        },
+        {
+            category: "word",
+            word: "unattainable",
+            ipa: "/ˌʌn.əˈteɪ.nə.bəl/",
+            meaning: "không thể đạt tới, không thể thực hiện được",
+            example: "They set unattainable standards for their followers.",
+            exampleVi: "Họ đặt ra những tiêu chuẩn không thể đạt tới cho người theo dõi mình.",
+            collocations: "unattainable goal, unattainable ideal, unattainable dream",
+            wordForms: [
+                { form: "attain (v)", ex: "He attained his goal after years of hard work." },
+                { form: "attainable (adj)", ex: "Success is attainable with effort." }
+            ]
+        },
+        {
+            category: "word",
+            word: "viral",
+            ipa: "/ˈvaɪ.rəl/",
+            meaning: "lan truyền như virus (thường nói về nội dung trực tuyến)",
+            example: "It's crazy how a short video can go viral and get so many views.",
+            exampleVi: "Thật điên rồ khi một video ngắn có thể lan truyền nhanh chóng và thu hút nhiều lượt xem đến vậy.",
+            collocations: "go viral, viral video, viral content",
+            wordForms: [
+                { form: "virus (n)", ex: "The virus spread quickly online." },
+                { form: "virally (adv)", ex: "The post spread virally." }
+            ]
+        },
+        {
+            category: "word",
+            word: "addictive",
+            ipa: "/əˈdɪk.tɪv/",
+            meaning: "gây nghiện",
+            example: "Social media can be addictive, leading to time loss and poor mental health.",
+            exampleVi: "Mạng xã hội có thể gây nghiện, dẫn đến mất thời gian và sức khỏe tinh thần kém.",
+            collocations: "highly addictive, addictive behavior, addictive substance",
+            wordForms: [
+                { form: "addict (n)", ex: "He is a social media addict." },
+                { form: "addiction (n)", ex: "Addiction to social media is a growing problem." }
+            ]
+        },
+        {
+            category: "word",
+            word: "distracting",
+            ipa: "/dɪˈstræk.tɪŋ/",
+            meaning: "gây mất tập trung",
+            example: "Social media can be useful but also distracting at times.",
+            exampleVi: "Mạng xã hội có thể hữu ích nhưng đôi khi cũng gây mất tập trung.",
+            collocations: "distracting environment, distracting noise, highly distracting",
+            wordForms: [
+                { form: "distract (v)", ex: "The noise distracted me from my work." },
+                { form: "distraction (n)", ex: "Social media is a major distraction." }
+            ]
+        },
+        {
+            category: "word",
+            word: "conference",
+            ipa: "/ˈkɒn.fər.əns/",
+            meaning: "hội nghị, hội thảo",
+            example: "At the Digital Citizenship Conference 2025, educators explored the risks of fake news.",
+            exampleVi: "Tại Hội nghị Công dân Số 2025, các nhà giáo dục đã tìm hiểu về rủi ro của tin giả.",
+            collocations: "international conference, press conference, academic conference",
+            wordForms: [
+                { form: "confer (v)", ex: "They conferred with each other before making a decision." }
+            ]
+        },
+        {
+            category: "word",
+            word: "exposure",
+            ipa: "/ɪkˈspəʊ.ʒər/",
+            meaning: "sự tiếp xúc, sự phơi bày",
+            example: "Many young people are exposed to a harmful digital environment.",
+            exampleVi: "Nhiều người trẻ phải tiếp xúc với môi trường kỹ thuật số độc hại.",
+            collocations: "exposure to, media exposure, prolonged exposure",
+            wordForms: [
+                { form: "expose (v)", ex: "He was exposed to the sun for too long." },
+                { form: "exposed (adj)", ex: "The area is exposed to high winds." }
+            ]
+        },
+        {
+            category: "word",
+            word: "empathy",
+            ipa: "/ˈem.pə.θi/",
+            meaning: "sự đồng cảm",
+            example: "Images can help us learn and foster empathy towards others.",
+            exampleVi: "Hình ảnh có thể giúp chúng ta học hỏi và nuôi dưỡng sự đồng cảm với người khác.",
+            collocations: "feel empathy, show empathy, lack empathy",
+            wordForms: [
+                { form: "empathetic (adj)", ex: "She is an empathetic listener." },
+                { form: "empathize (v)", ex: "He can empathize with his students' struggles." }
+            ]
+        },
+        {
+            category: "word",
+            word: "sensation",
+            ipa: "/senˈseɪ.ʃən/",
+            meaning: "hiện tượng (gây xôn xao dư luận), cảm giác",
+            example: "Certain videos, memes, or news stories can become viral sensations within hours.",
+            exampleVi: "Một số video, meme hoặc tin tức có thể trở thành hiện tượng lan truyền chỉ trong vài giờ.",
+            collocations: "viral sensation, media sensation, instant sensation",
+            wordForms: [
+                { form: "sensational (adj)", ex: "The news was sensational." },
+                { form: "sensationalize (v)", ex: "The media sensationalized the story." }
+            ]
+        },
+        {
+            category: "word",
+            word: "engagement",
+            ipa: "/ɪnˈɡeɪdʒ.mənt/",
+            meaning: "sự tương tác, sự thu hút sự chú ý",
+            example: "Algorithms aim to maximize engagement.",
+            exampleVi: "Các thuật toán nhằm mục đích tối đa hóa sự tương tác.",
+            collocations: "user engagement, high engagement, audience engagement",
+            wordForms: [
+                { form: "engage (v)", ex: "The content engages users effectively." },
+                { form: "engaging (adj)", ex: "The video was very engaging." }
+            ]
+        },
+        {
+            category: "word",
+            word: "algorithm",
+            ipa: "/ˈæl.ɡə.rɪ.ðəm/",
+            meaning: "thuật toán",
+            example: "Over 90% of the content we see online is influenced by algorithms.",
+            exampleVi: "Hơn 90% nội dung chúng ta thấy trực tuyến bị ảnh hưởng bởi các thuật toán.",
+            collocations: "social media algorithm, search algorithm, recommendation algorithm",
+            wordForms: [
+                { form: "algorithmic (adj)", ex: "The platform uses algorithmic curation." }
+            ]
+        },
+        {
+            category: "word",
+            word: "diversity",
+            ipa: "/daɪˈvɜː.sə.ti/",
+            meaning: "sự đa dạng",
+            example: "Algorithms raise concerns about the diversity of information we receive.",
+            exampleVi: "Các thuật toán làm dấy lên lo ngại về sự đa dạng của thông tin chúng ta nhận được.",
+            collocations: "cultural diversity, diversity of opinions, diversity of thought",
+            wordForms: [
+                { form: "diverse (adj)", ex: "We have a diverse group of students." },
+                { form: "diversify (v)", ex: "The company needs to diversify its products." }
+            ]
+        },
+        {
+            category: "word",
+            word: "dissemination",
+            ipa: "/dɪˌsem.ɪˈneɪ.ʃən/",
+            meaning: "sự phổ biến, sự truyền bá",
+            example: "Understanding the mechanisms behind content dissemination is essential.",
+            exampleVi: "Hiểu rõ các cơ chế đằng sau việc truyền bá nội dung là điều thiết yếu.",
+            collocations: "information dissemination, dissemination of knowledge",
+            wordForms: [
+                { form: "disseminate (v)", ex: "The organization disseminates information to the public." }
+            ]
+        },
+        {
+            category: "word",
+            word: "perspective",
+            ipa: "/pəˈspek.tɪv/",
+            meaning: "quan điểm, góc nhìn",
+            example: "Algorithms can limit exposure to differing perspectives.",
+            exampleVi: "Thuật toán có thể hạn chế việc tiếp xúc với các góc nhìn khác biệt.",
+            collocations: "different perspective, global perspective, personal perspective",
+            wordForms: [
+                { form: "perspectival (adj)", ex: "A perspectival view of the issue." }
+            ]
+        },
+        {
+            category: "word",
+            word: "manipulation",
+            ipa: "/məˌnɪp.jəˈleɪ.ʃən/",
+            meaning: "sự thao túng, sự điều khiển",
+            example: "Media can use images to manipulate emotions and attention.",
+            exampleVi: "Truyền thông có thể sử dụng hình ảnh để thao túng cảm xúc và sự chú ý.",
+            collocations: "emotional manipulation, political manipulation, media manipulation",
+            wordForms: [
+                { form: "manipulate (v)", ex: "He manipulated the data." },
+                { form: "manipulative (adj)", ex: "He is a manipulative person." }
+            ]
+        },
+        {
+            category: "word",
+            word: "mechanism",
+            ipa: "/ˈmek.ə.nɪ.zəm/",
+            meaning: "cơ chế",
+            example: "Understanding the mechanisms behind content dissemination is essential.",
+            exampleVi: "Hiểu được các cơ chế đằng sau sự truyền bá nội dung là rất cần thiết.",
+            collocations: "mechanism behind, coping mechanism, defense mechanism",
+            wordForms: [
+                { form: "mechanize (v)", ex: "The process was mechanized." }
+            ]
+        },
+        {
+            category: "word",
+            word: "manipulate",
+            ipa: "/məˈnɪp.jə.leɪt/",
+            meaning: "thao túng, điều khiển một cách khéo léo",
+            example: "Media can use images to manipulate emotions and attention.",
+            exampleVi: "Truyền thông có thể sử dụng hình ảnh để thao túng cảm xúc và sự chú ý.",
+            collocations: "manipulate emotions, manipulate data, manipulate public opinion",
+            wordForms: [
+                { form: "manipulation (n)", ex: "Media manipulation is common." },
+                { form: "manipulative (adj)", ex: "His manipulative behavior was obvious." }
+            ]
+        },
+        {
+            category: "word",
+            word: "foster",
+            ipa: "/ˈfɒs.tər/",
+            meaning: "nuôi dưỡng, thúc đẩy (sự phát triển)",
+            example: "Images can foster empathy towards others.",
+            exampleVi: "Hình ảnh có thể nuôi dưỡng sự đồng cảm đối với người khác.",
+            collocations: "foster development, foster creativity, foster growth",
+            wordForms: [
+                { form: "foster (adj)", ex: "Foster care provides temporary homes for children." }
+            ]
+        },
+        {
+            category: "word",
+            word: "personalize",
+            ipa: "/ˈpɜː.sən.əl.aɪz/",
+            meaning: "cá nhân hóa",
+            example: "Algorithms personalize content to enhance user experience.",
+            exampleVi: "Các thuật toán cá nhân hóa nội dung để nâng cao trải nghiệm người dùng.",
+            collocations: "personalized content, personalized experience, personalized recommendation",
+            wordForms: [
+                { form: "personal (adj)", ex: "This is a personal matter." },
+                { form: "personalization (n)", ex: "Website personalization improves user experience." }
+            ]
+        },
+        {
+            category: "word",
+            word: "breed",
+            ipa: "/briːd/",
+            meaning: "sinh sản, tạo ra, nuôi dưỡng",
+            example: "Social media platforms have become breeding grounds for such trends.",
+            exampleVi: "Các nền tảng mạng xã hội đã trở thành môi trường sản sinh cho những xu hướng như vậy.",
+            collocations: "breeding ground, breed resentment, breed success",
+            wordForms: [
+                { form: "breeder (n)", ex: "He is a dog breeder." },
+                { form: "breeding (n)", ex: "Proper breeding is important for animals." }
+            ]
+        },
+        {
+            category: "word",
+            word: "misleading",
+            ipa: "/ˌmɪsˈliː.dɪŋ/",
+            meaning: "gây hiểu lầm, đánh lừa",
+            example: "Some of this content can be misleading to a serious degree.",
+            exampleVi: "Một số nội dung này có thể gây hiểu lầm ở mức độ nghiêm trọng.",
+            collocations: "misleading information, misleading statement, misleading advertisement",
+            wordForms: [
+                { form: "mislead (v)", ex: "The advertisement misled consumers." },
+                { form: "misled (adj)", ex: "I was misled by the information." }
+            ]
+        },
+        {
+            category: "word",
+            word: "unverified",
+            ipa: "/ʌnˈver.ɪ.faɪd/",
+            meaning: "chưa được xác minh, chưa được kiểm chứng",
+            example: "Stories with unverified claims or misleading sources can harm public trust.",
+            exampleVi: "Những câu chuyện với tuyên bố chưa được kiểm chứng hoặc nguồn gây hiểu lầm có thể làm tổn hại niềm tin công chúng.",
+            collocations: "unverified information, unverified claims, unverified report",
+            wordForms: [
+                { form: "verify (v)", ex: "The journalist verified the facts." },
+                { form: "verification (n)", ex: "The document requires verification." }
+            ]
+        },
+        {
+            category: "word",
+            word: "unreliable",
+            ipa: "/ˌʌn.rɪˈlaɪ.ə.bəl/",
+            meaning: "không đáng tin cậy",
+            example: "Be aware that sharing unreliable information can harm public trust.",
+            exampleVi: "Hãy lưu ý rằng việc chia sẻ thông tin không đáng tin cậy có thể làm tổn hại lòng tin của công chúng.",
+            collocations: "unreliable source, unreliable information, unreliable witness",
+            wordForms: [
+                { form: "rely (v)", ex: "You can rely on me." },
+                { form: "reliable (adj)", ex: "She is a reliable employee." },
+                { form: "reliability (n)", ex: "The product's reliability is excellent." }
+            ]
+        },
+        {
+            category: "word",
+            word: "confidential",
+            ipa: "/ˌkɒn.fɪˈden.ʃəl/",
+            meaning: "bí mật, có tính bảo mật",
+            example: "The document contains confidential information.",
+            exampleVi: "Tài liệu chứa thông tin bảo mật.",
+            collocations: "confidential information, confidential document, confidential agreement",
+            wordForms: [
+                { form: "confidence (n)", ex: "She has confidence in her team." },
+                { form: "confidentially (adv)", ex: "The matter was discussed confidentially." }
+            ]
+        },
 
-        { word: "literacy", ipa: "/ˈlɪt.ər.ə.si/", meaning: "sự biết đọc biết viết; năng lực sử dụng ngôn ngữ/kỹ năng", level: "C1", pos: "noun", test: "test1",
-          example: "Media literacy is a very important skill for the 21st century.",
-          collocations: "media literacy, digital literacy, computer literacy",
-          wordFamily: "literate (adj): She is a highly literate person.<br>illiterate (adj): Many people in rural areas are illiterate." },
+        // ---------- 2. COLLOCATIONS ----------
+        {
+            category: "collocation",
+            word: "echo chamber",
+            ipa: "/ˈek.əʊ ˌtʃeɪm.bər/",
+            meaning: "buồng vọng (môi trường chỉ tiếp nhận thông tin đồng nhất)",
+            example: "Algorithms can create echo chambers, limiting exposure to differing perspectives.",
+            exampleVi: "Các thuật toán có thể tạo ra buồng vọng, hạn chế việc tiếp xúc với những góc nhìn khác biệt.",
+            collocations: "create an echo chamber, escape the echo chamber",
+            wordForms: [
+                { form: "echo (n/v)", ex: "The cave echoed with sound." },
+                { form: "chamber (n)", ex: "The council met in the chamber." }
+            ]
+        },
 
-        { word: "inadequacy", ipa: "/ɪnˈæd.ɪ.kwə.si/", meaning: "sự không đủ, sự bất lực, cảm giác thiếu tự tin", level: "C1", pos: "noun", test: "test1",
-          example: "This can lead to feelings of inadequacy among young viewers.",
-          collocations: "feelings of inadequacy, sense of inadequacy, overcome inadequacy",
-          wordFamily: "inadequate (adj): The resources are inadequate for the task.<br>adequacy (n): The adequacy of the plan is in question." },
-
-        { word: "sustainability", ipa: "/səˌsteɪ.nəˈbɪl.ə.ti/", meaning: "tính bền vững", level: "C1", pos: "noun", test: "test1",
-          example: "Influencers promote environmental sustainability.",
-          collocations: "environmental sustainability, economic sustainability, sustainable development",
-          wordFamily: "sustainable (adj): We need sustainable solutions.<br>sustain (v): The system can sustain this level of growth." },
-
-        { word: "aspiration", ipa: "/ˌæs.pəˈreɪ.ʃən/", meaning: "khát vọng, hoài bão", level: "C1", pos: "noun", test: "test1",
-          example: "Social media platforms shape career aspirations among the youth.",
-          collocations: "career aspirations, aspirations for, life aspirations",
-          wordFamily: "aspire (v): He aspires to become a doctor.<br>aspiring (adj): Aspiring artists came to the workshop." },
-
-        { word: "influencer", ipa: "/ˈɪn.flu.ən.sər/", meaning: "người có tầm ảnh hưởng (trên mạng xã hội)", level: "B2", pos: "noun", test: "test1",
-          example: "Many young people dream of becoming social media influencers.",
-          collocations: "social media influencer, beauty influencer, fitness influencer",
-          wordFamily: "influence (v/n): He has a lot of influence on his followers.<br>influential (adj): She is an influential figure in fashion." },
-
-        { word: "addiction", ipa: "/əˈdɪk.ʃən/", meaning: "sự nghiện", level: "B2", pos: "noun", test: "test1",
-          example: "Try offline hobbies like reading or walking to reduce your screen addiction.",
-          collocations: "screen addiction, social media addiction, drug addiction",
-          wordFamily: "addict (n): He is a social media addict.<br>addictive (adj): The game is highly addictive." },
-
-        { word: "resolution", ipa: "/ˌrez.əˈluː.ʃən/", meaning: "độ phân giải; sự giải quyết", level: "B2", pos: "noun", test: "test1",
-          example: "The screen resolution of the new phone is impressive.",
-          collocations: "high resolution, screen resolution, conflict resolution",
-          wordFamily: "resolve (v): We need to resolve this issue quickly." },
-
-        { word: "phase", ipa: "/feɪz/", meaning: "giai đoạn, pha", level: "B2", pos: "noun", test: "test1",
-          example: "Teenagers often go through phases of heavy social media use.",
-          collocations: "phase of life, transition phase, initial phase",
-          wordFamily: "" },
-
-        // ---- VERBS (3) ----
-        { word: "advocate", ipa: "/ˈæd.və.keɪt/", meaning: "ủng hộ, tán thành", level: "B2", pos: "verb", test: "test1",
-          example: "Some influencers promote positive behaviors and advocate for social causes.",
-          collocations: "advocate for change, strongly advocate, advocate for rights",
-          wordFamily: "advocate (n): She is a strong advocate for education.<br>advocacy (n): Advocacy for human rights is essential." },
-
-        { word: "curate", ipa: "/kjʊəˈreɪt/", meaning: "tuyển chọn, quản lý và sắp xếp (nội dung)", level: "C1", pos: "verb", test: "test1",
-          example: "Some influencers showcase meticulously curated lives.",
-          collocations: "curated content, curated collection, curated exhibition",
-          wordFamily: "curator (n): The museum curator organized the exhibit.<br>curation (n): Content curation is a valuable skill." },
-
-        { word: "fact-check", ipa: "/ˈfækt ˌtʃek/", meaning: "kiểm tra tính xác thực của thông tin", level: "B2", pos: "verb", test: "test1",
-          example: "Students should set boundaries and fact-check what they see online.",
-          collocations: "fact-check information, fact-check sources",
-          wordFamily: "fact-checker (n): He works as a fact-checker for the magazine.<br>fact-checking (n): Fact-checking is a crucial journalistic practice." },
-
-        // ---- ADJECTIVES (4) ----
-        { word: "unattainable", ipa: "/ˌʌn.əˈteɪ.nə.bəl/", meaning: "không thể đạt tới, không thể thực hiện được", level: "C1", pos: "adj", test: "test1",
-          example: "They set unattainable standards for their followers.",
-          collocations: "unattainable goal, unattainable ideal, unattainable dream",
-          wordFamily: "attain (v): He attained his goal after years of hard work.<br>attainable (adj): Success is attainable with effort." },
-
-        { word: "viral", ipa: "/ˈvaɪ.rəl/", meaning: "lan truyền như virus (thường nói về nội dung trực tuyến)", level: "B2", pos: "adj", test: "test1",
-          example: "It's crazy how a short video can go viral and get so many views.",
-          collocations: "go viral, viral video, viral content",
-          wordFamily: "virus (n): The virus spread quickly online.<br>virally (adv): The post spread virally." },
-
-        { word: "addictive", ipa: "/əˈdɪk.tɪv/", meaning: "gây nghiện", level: "B2", pos: "adj", test: "test1",
-          example: "Social media can be addictive, leading to time loss and poor mental health.",
-          collocations: "highly addictive, addictive behavior, addictive substance",
-          wordFamily: "addict (n): He is a social media addict.<br>addiction (n): Addiction to social media is a growing problem." },
-
-        { word: "distracting", ipa: "/dɪˈstræk.tɪŋ/", meaning: "gây mất tập trung", level: "B2", pos: "adj", test: "test1",
-          example: "Social media can be useful but also distracting at times.",
-          collocations: "distracting environment, distracting noise, highly distracting",
-          wordFamily: "distract (v): The noise distracted me from my work.<br>distraction (n): Social media is a major distraction." },
-
-
-        // ===================== TEST 02 =====================
-        // ---- NOUNS (12) ----
-        { word: "conference", ipa: "/ˈkɒn.fər.əns/", meaning: "hội nghị, hội thảo", level: "B2", pos: "noun", test: "test2",
-          example: "At the Digital Citizenship Conference 2025, educators explored the risks of fake news.",
-          collocations: "international conference, press conference, academic conference",
-          wordFamily: "confer (v): They conferred with each other before making a decision." },
-
-        { word: "exposure", ipa: "/ɪkˈspəʊ.ʒər/", meaning: "sự tiếp xúc, sự phơi bày", level: "B2", pos: "noun", test: "test2",
-          example: "Many young people are exposed to a harmful digital environment.",
-          collocations: "exposure to, media exposure, prolonged exposure",
-          wordFamily: "expose (v): He was exposed to the sun for too long.<br>exposed (adj): The area is exposed to high winds." },
-
-        { word: "empathy", ipa: "/ˈem.pə.θi/", meaning: "sự đồng cảm", level: "C1", pos: "noun", test: "test2",
-          example: "Images can help us learn and foster empathy towards others.",
-          collocations: "feel empathy, show empathy, lack empathy",
-          wordFamily: "empathetic (adj): She is an empathetic listener.<br>empathize (v): He can empathize with his students' struggles." },
-
-        { word: "sensation", ipa: "/senˈseɪ.ʃən/", meaning: "hiện tượng (gây xôn xao dư luận), cảm giác", level: "C1", pos: "noun", test: "test2",
-          example: "Certain videos, memes, or news stories can become viral sensations within hours.",
-          collocations: "viral sensation, media sensation, instant sensation",
-          wordFamily: "sensational (adj): The news was sensational.<br>sensationalize (v): The media sensationalized the story." },
-
-        { word: "engagement", ipa: "/ɪnˈɡeɪdʒ.mənt/", meaning: "sự tương tác, sự thu hút sự chú ý", level: "B2", pos: "noun", test: "test2",
-          example: "Algorithms aim to maximize engagement.",
-          collocations: "user engagement, high engagement, audience engagement",
-          wordFamily: "engage (v): The content engages users effectively.<br>engaging (adj): The video was very engaging." },
-
-        { word: "algorithm", ipa: "/ˈæl.ɡə.rɪ.ðəm/", meaning: "thuật toán", level: "C1", pos: "noun", test: "test2",
-          example: "Over 90% of the content we see online is influenced by algorithms.",
-          collocations: "social media algorithm, search algorithm, recommendation algorithm",
-          wordFamily: "algorithmic (adj): The platform uses algorithmic curation." },
-
-        { word: "diversity", ipa: "/daɪˈvɜː.sə.ti/", meaning: "sự đa dạng", level: "B2", pos: "noun", test: "test2",
-          example: "Algorithms raise concerns about the diversity of information we receive.",
-          collocations: "cultural diversity, diversity of opinions, diversity of thought",
-          wordFamily: "diverse (adj): We have a diverse group of students.<br>diversify (v): The company needs to diversify its products." },
-
-        { word: "echo chamber", ipa: "/ˈek.əʊ ˌtʃeɪm.bər/", meaning: "buồng vọng (môi trường chỉ tiếp nhận thông tin đồng nhất)", level: "C1", pos: "noun", test: "test2",
-          example: "Algorithms can create echo chambers, limiting exposure to differing perspectives.",
-          collocations: "create an echo chamber, escape the echo chamber",
-          wordFamily: "echo (n/v): The cave echoed with sound.<br>chamber (n): The council met in the chamber." },
-
-        { word: "dissemination", ipa: "/dɪˌsem.ɪˈneɪ.ʃən/", meaning: "sự phổ biến, sự truyền bá", level: "C1", pos: "noun", test: "test2",
-          example: "Understanding the mechanisms behind content dissemination is essential.",
-          collocations: "information dissemination, dissemination of knowledge",
-          wordFamily: "disseminate (v): The organization disseminates information to the public." },
-
-        { word: "perspective", ipa: "/pəˈspek.tɪv/", meaning: "quan điểm, góc nhìn", level: "B2", pos: "noun", test: "test2",
-          example: "Algorithms can limit exposure to differing perspectives.",
-          collocations: "different perspective, global perspective, personal perspective",
-          wordFamily: "perspectival (adj): A perspectival view of the issue." },
-
-        { word: "manipulation", ipa: "/məˌnɪp.jəˈleɪ.ʃən/", meaning: "sự thao túng, sự điều khiển", level: "C1", pos: "noun", test: "test2",
-          example: "Media can use images to manipulate emotions and attention.",
-          collocations: "emotional manipulation, political manipulation, media manipulation",
-          wordFamily: "manipulate (v): He manipulated the data.<br>manipulative (adj): He is a manipulative person." },
-
-        { word: "mechanism", ipa: "/ˈmek.ə.nɪ.zəm/", meaning: "cơ chế", level: "C1", pos: "noun", test: "test2",
-          example: "Understanding the mechanisms behind content dissemination is essential.",
-          collocations: "mechanism behind, coping mechanism, defense mechanism",
-          wordFamily: "mechanize (v): The process was mechanized." },
-
-        // ---- VERBS (5) ----
-        { word: "manipulate", ipa: "/məˈnɪp.jə.leɪt/", meaning: "thao túng, điều khiển một cách khéo léo", level: "C1", pos: "verb", test: "test2",
-          example: "Media can use images to manipulate emotions and attention.",
-          collocations: "manipulate emotions, manipulate data, manipulate public opinion",
-          wordFamily: "manipulation (n): Media manipulation is common.<br>manipulative (adj): His manipulative behavior was obvious." },
-
-        { word: "foster", ipa: "/ˈfɒs.tər/", meaning: "nuôi dưỡng, thúc đẩy (sự phát triển)", level: "C1", pos: "verb", test: "test2",
-          example: "Images can foster empathy towards others.",
-          collocations: "foster development, foster creativity, foster growth",
-          wordFamily: "foster (adj): Foster care provides temporary homes for children." },
-
-        { word: "capitalize on", ipa: "/ˈkæp.ɪ.təl.aɪz ɒn/", meaning: "tận dụng (cơ hội, xu hướng)", level: "C1", pos: "verb", test: "test2",
-          example: "Brands capitalize on trends to stay relevant.",
-          collocations: "capitalize on opportunities, capitalize on a trend, capitalize on a situation",
-          wordFamily: "capital (n): The company has sufficient capital." },
-
-        { word: "personalize", ipa: "/ˈpɜː.sən.əl.aɪz/", meaning: "cá nhân hóa", level: "B2", pos: "verb", test: "test2",
-          example: "Algorithms personalize content to enhance user experience.",
-          collocations: "personalized content, personalized experience, personalized recommendation",
-          wordFamily: "personal (adj): This is a personal matter.<br>personalization (n): Website personalization improves user experience." },
-
-        { word: "breed", ipa: "/briːd/", meaning: "sinh sản, tạo ra, nuôi dưỡng", level: "C1", pos: "verb", test: "test2",
-          example: "Social media platforms have become breeding grounds for such trends.",
-          collocations: "breed ground, breed resentment, breed success",
-          wordFamily: "breeder (n): He is a dog breeder.<br>breeding (n): Proper breeding is important for animals." },
-
-        // ---- ADJECTIVES (4) ----
-        { word: "misleading", ipa: "/ˌmɪsˈliː.dɪŋ/", meaning: "gây hiểu lầm, đánh lừa", level: "B2", pos: "adj", test: "test2",
-          example: "Some of this content can be misleading to a serious degree.",
-          collocations: "misleading information, misleading statement, misleading advertisement",
-          wordFamily: "mislead (v): The advertisement misled consumers.<br>misled (adj): I was misled by the information." },
-
-        { word: "unverified", ipa: "/ʌnˈver.ɪ.faɪd/", meaning: "chưa được xác minh, chưa được kiểm chứng", level: "C1", pos: "adj", test: "test2",
-          example: "Stories with unverified claims or misleading sources can harm public trust.",
-          collocations: "unverified information, unverified claims, unverified report",
-          wordFamily: "verify (v): The journalist verified the facts.<br>verification (n): The document requires verification." },
-
-        { word: "unreliable", ipa: "/ˌʌn.rɪˈlaɪ.ə.bəl/", meaning: "không đáng tin cậy", level: "B2", pos: "adj", test: "test2",
-          example: "Be aware that sharing unreliable information can harm public trust.",
-          collocations: "unreliable source, unreliable information, unreliable witness",
-          wordFamily: "rely (v): You can rely on me.<br>reliable (adj): She is a reliable employee.<br>reliability (n): The product's reliability is excellent." },
-
-        { word: "confidential", ipa: "/ˌkɒn.fɪˈden.ʃəl/", meaning: "bí mật, có tính bảo mật", level: "C1", pos: "adj", test: "test2",
-          example: "The document contains confidential information.",
-          collocations: "confidential information, confidential document, confidential agreement",
-          wordFamily: "confidence (n): She has confidence in her team.<br>confidentially (adv): The matter was discussed confidentially." },
-
-
-        // ===================== PHRASAL VERBS =====================
-        { word: "make up", ipa: "/meɪk ʌp/", meaning: "chiếm (một phần), tạo thành; bịa đặt", level: "B2", pos: "phrase", test: "phrasal",
-          example: "Citizen journalists make up a big part of online content.",
-          collocations: "make up for, make up a story, make up the majority",
-          wordFamily: "" },
-
-        { word: "look into", ipa: "/lʊk ˈɪn.tuː/", meaning: "xem xét, tìm hiểu, điều tra", level: "B2", pos: "phrase", test: "phrasal",
-          example: "Start to look into your daily phone habits and set limits for yourself.",
-          collocations: "look into a matter, look into a complaint, look into the details",
-          wordFamily: "" },
-
-        { word: "take on", ipa: "/teɪk ɒn/", meaning: "đảm nhận, nhận lấy (công việc, trách nhiệm)", level: "B2", pos: "phrase", test: "phrasal",
-          example: "Citizen journalists take on the role of traditional reporters.",
-          collocations: "take on a role, take on a challenge, take on responsibility",
-          wordFamily: "" },
-
-        { word: "set out", ipa: "/set aʊt/", meaning: "bắt đầu, bắt tay vào (làm việc gì); trình bày", level: "B2", pos: "phrase", test: "phrasal",
-          example: "The committee set out to investigate the issue.",
-          collocations: "set out to do something, set out the plan, set out on a journey",
-          wordFamily: "" },
-
-        { word: "rather than", ipa: "/ˈrɑː.ðə ðæn/", meaning: "thay vì, hơn là", level: "B2", pos: "phrase", test: "phrasal",
-          example: "Rather than traditional reporters, anyone with a smartphone can share news.",
-          collocations: "rather than doing, rather than go, rather than stay",
-          wordFamily: "" },
-
-        { word: "aside from", ipa: "/əˈsaɪd frɒm/", meaning: "ngoài ra, bên cạnh (dùng để thêm thông tin)", level: "B2", pos: "phrase", test: "phrasal",
-          example: "Aside from traditional reporters, now anyone can share news stories.",
-          collocations: "aside from that, aside from the fact, aside from the problem",
-          wordFamily: "" },
-
-        { word: "except for", ipa: "/ɪkˈsept fɔːr/", meaning: "ngoại trừ, trừ ra", level: "B2", pos: "phrase", test: "phrasal",
-          example: "Everyone can share news stories, except for those without internet access.",
-          collocations: "except for when, except for the fact, except for a few",
-          wordFamily: "" },
-
-        { word: "drop out of", ipa: "/drɒp aʊt ɒv/", meaning: "bỏ học, rút lui khỏi", level: "B2", pos: "phrase", test: "phrasal",
-          example: "A significant number of teenagers are opting to skip college to pursue careers as TikTok influencers.",
-          collocations: "drop out of school, drop out of college, drop out of the race",
-          wordFamily: "" }
+        // ---------- 3. PHRASAL VERBS & CỤM TỪ ----------
+        {
+            category: "phrasal",
+            word: "capitalize on",
+            ipa: "/ˈkæp.ɪ.təl.aɪz ɒn/",
+            meaning: "tận dụng (cơ hội, xu hướng)",
+            example: "Brands capitalize on trends to stay relevant.",
+            exampleVi: "Các thương hiệu tận dụng xu hướng để luôn giữ được sự phù hợp.",
+            collocations: "capitalize on opportunities, capitalize on a trend, capitalize on a situation",
+            wordForms: [
+                { form: "capital (n)", ex: "The company has sufficient capital." }
+            ]
+        },
+        {
+            category: "phrasal",
+            word: "make up",
+            ipa: "/meɪk ʌp/",
+            meaning: "chiếm (một phần), tạo thành; bịa đặt",
+            example: "Citizen journalists make up a big part of online content.",
+            exampleVi: "Các nhà báo công dân chiếm một phần lớn trong nội dung trực tuyến.",
+            collocations: "make up for, make up a story, make up the majority",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "look into",
+            ipa: "/lʊk ˈɪn.tuː/",
+            meaning: "xem xét, tìm hiểu, điều tra",
+            example: "Start to look into your daily phone habits and set limits for yourself.",
+            exampleVi: "Hãy bắt đầu xem xét thói quen dùng điện thoại hằng ngày và đặt giới hạn cho bản thân.",
+            collocations: "look into a matter, look into a complaint, look into the details",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "take on",
+            ipa: "/teɪk ɒn/",
+            meaning: "đảm nhận, nhận lấy (công việc, trách nhiệm)",
+            example: "Citizen journalists take on the role of traditional reporters.",
+            exampleVi: "Các nhà báo công dân đảm nhận vai trò của những phóng viên truyền thống.",
+            collocations: "take on a role, take on a challenge, take on responsibility",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "set out",
+            ipa: "/set aʊt/",
+            meaning: "bắt đầu, bắt tay vào (làm việc gì); trình bày",
+            example: "The committee set out to investigate the issue.",
+            exampleVi: "Ủy ban bắt tay vào điều tra vấn đề.",
+            collocations: "set out to do something, set out the plan, set out on a journey",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "rather than",
+            ipa: "/ˈrɑː.ðə ðæn/",
+            meaning: "thay vì, hơn là",
+            example: "Rather than traditional reporters, anyone with a smartphone can share news.",
+            exampleVi: "Thay vì các phóng viên truyền thống, bất kỳ ai có điện thoại thông minh đều có thể chia sẻ tin tức.",
+            collocations: "rather than doing, rather than go, rather than stay",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "aside from",
+            ipa: "/əˈsaɪd frɒm/",
+            meaning: "ngoài ra, bên cạnh (dùng để thêm thông tin)",
+            example: "Aside from traditional reporters, now anyone can share news stories.",
+            exampleVi: "Bên cạnh các phóng viên truyền thống, giờ đây bất kỳ ai cũng có thể chia sẻ tin tức.",
+            collocations: "aside from that, aside from the fact, aside from the problem",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "except for",
+            ipa: "/ɪkˈsept fɔːr/",
+            meaning: "ngoại trừ, trừ ra",
+            example: "Everyone can share news stories, except for those without internet access.",
+            exampleVi: "Mọi người đều có thể chia sẻ tin tức, ngoại trừ những người không có kết nối internet.",
+            collocations: "except for when, except for the fact, except for a few",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "drop out of",
+            ipa: "/drɒp aʊt ɒv/",
+            meaning: "bỏ học, rút lui khỏi",
+            example: "A significant number of teenagers are opting to skip college to pursue careers as TikTok influencers.",
+            exampleVi: "Một số lượng đáng kể thanh thiếu niên đang chọn bỏ qua đại học để theo đuổi sự nghiệp làm người ảnh hưởng trên TikTok.",
+            collocations: "drop out of school, drop out of college, drop out of the race",
+            wordForms: []
+        }
     ];
 
-    // ================================================================
-    //  RENDER FUNCTIONS
-    // ================================================================
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function normalizeVi(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
-    function renderVocabCards(containerId, data) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
 
-        if (data.length === 0) {
-            container.innerHTML = `<div class="empty-msg">📭 Chưa có từ vựng nào trong mục này.</div>`;
+    function escapeRegex(str) {
+        return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // TAB 1: TỔNG HỢP TỪ VỰNG
+    // =========================================================================
+    let activeCat = 'all';
+
+    function renderCardHtml(item) {
+        const wfBlock = item.wordForms && item.wordForms.length
+            ? `<div class="vocab-wf">
+                    <div class="vocab-wf-title">Word Form</div>
+                    ${item.wordForms.map(wf => `
+                        <div class="wf-item">
+                            <span class="wf-form">${escapeHtml(wf.form)}:</span>
+                            <span class="wf-ex">${escapeHtml(wf.ex)}</span>
+                        </div>
+                    `).join('')}
+               </div>`
+            : '';
+
+        return `
+            <article class="vocab-card">
+                <div class="vocab-top">
+                    <div>
+                        <div class="vocab-word">${escapeHtml(item.word)}</div>
+                        <div class="vocab-ipa">${escapeHtml(item.ipa)}</div>
+                    </div>
+                    <button class="tool-btn sm" type="button" onclick="speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}" title="Nghe phát âm">🔊</button>
+                </div>
+                <div class="vocab-meaning">${escapeHtml(item.meaning)}</div>
+                <div class="vocab-example">
+                    <strong>Ex:</strong> ${escapeHtml(item.example)}
+                    <em>${escapeHtml(item.exampleVi)}</em>
+                </div>
+                ${item.collocations ? `<div class="vocab-colloc"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>` : ''}
+                ${wfBlock}
+            </article>
+        `;
+    }
+
+    function renderVocabSections() {
+        const kw = normalizeVi(document.getElementById('vocabSearchInput').value.trim());
+        const container = document.getElementById('vocabSectionsContainer');
+
+        const filtered = VOCAB_LIST.filter(item => {
+            if (activeCat !== 'all' && item.category !== activeCat) return false;
+            if (!kw) return true;
+            const wfText = (item.wordForms || []).map(w => `${w.form} ${w.ex}`).join(' ');
+            return normalizeVi(item.word).includes(kw)
+                || normalizeVi(item.meaning).includes(kw)
+                || normalizeVi(item.collocations).includes(kw)
+                || normalizeVi(wfText).includes(kw);
+        });
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="no-result">Không tìm thấy từ vựng phù hợp. Hãy thử từ khóa khác nhé!</div>`;
             return;
         }
 
-        let html = '';
-        data.forEach(item => {
-            const posClass = item.pos === 'noun' ? 'noun' : item.pos === 'verb' ? 'verb' : item.pos === 'adj' ? 'adj' : 'phrase';
-            const posLabel = item.pos === 'noun' ? 'Danh từ' : item.pos === 'verb' ? 'Động từ' : item.pos === 'adj' ? 'Tính từ' : 'Cụm từ';
+        const groups = [
+            { key: 'word', title: '📘 Từ vựng', cls: 'sec-word' },
+            { key: 'collocation', title: '🔗 Collocations', cls: 'sec-colloc' },
+            { key: 'phrasal', title: '⚡ Phrasal Verbs & Cụm từ', cls: 'sec-phrasal' }
+        ];
 
-            let wfHtml = '';
-            if (item.wordFamily) {
-                const parts = item.wordFamily.split('<br>');
-                parts.forEach(part => {
-                    if (part.trim()) {
-                        wfHtml += `<span class="wf-item">${part}</span>`;
-                    }
-                });
-            }
-
-            html += `
-                <div class="vocab-card" data-word="${item.word.toLowerCase()}" data-meaning="${item.meaning.toLowerCase()}" data-example="${item.example.toLowerCase()}" data-collocations="${(item.collocations || '').toLowerCase()}" data-wordfamily="${(item.wordFamily || '').toLowerCase()}">
-                    <div class="word-row">
-                        <div class="word">${item.word} <span class="level">${item.level}</span></div>
-                        <span class="pos-tag ${posClass}">${posLabel}</span>
+        container.innerHTML = groups.map(g => {
+            const items = filtered.filter(i => i.category === g.key);
+            if (!items.length) return '';
+            return `
+                <section>
+                    <h2 class="vocab-section-title ${g.cls}">${g.title}</h2>
+                    <div class="vocab-grid">
+                        ${items.map(renderCardHtml).join('')}
                     </div>
-                    <div class="ipa">${item.ipa}</div>
-                    <div class="meaning">${item.meaning}</div>
-                    <div class="example">${item.example}</div>
-                    ${item.collocations ? `<div class="collocations">${item.collocations}</div>` : ''}
-                    ${item.wordFamily ? `<div class="word-family">${wfHtml}</div>` : ''}
-                </div>
+                </section>
             `;
-        });
-
-        container.innerHTML = html;
+        }).join('');
     }
 
-    // ================================================================
-    //  SEARCH FUNCTIONALITY
-    // ================================================================
+    document.getElementById('vocabSearchBtn').addEventListener('click', renderVocabSections);
+    document.getElementById('vocabSearchInput').addEventListener('input', renderVocabSections);
+    document.getElementById('vocabSearchInput').addEventListener('keypress', e => {
+        if (e.key === 'Enter') renderVocabSections();
+    });
 
-    function setupSearch(mainTabId) {
-        const mainContent = document.getElementById(mainTabId);
-        if (!mainContent) return;
-
-        const searchWrapper = mainContent.querySelector('.search-wrapper');
-        const searchInput = searchWrapper.querySelector('input');
-        const clearBtn = searchWrapper.querySelector('.search-clear');
-        const countDisplay = searchWrapper.querySelector('.search-count');
-        const noResult = mainContent.querySelector('.search-no-result');
-
-        // Lấy tất cả sub-tab content trong main tab này
-        const subContents = mainContent.querySelectorAll('.sub-tab-content');
-        let allCards = [];
-
-        // Thu thập tất cả các card từ các sub-tab
-        subContents.forEach(sub => {
-            const cards = sub.querySelectorAll('.vocab-card');
-            cards.forEach(card => allCards.push(card));
+    document.querySelectorAll('#vocabCategoryPills .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#vocabCategoryPills .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCat = btn.dataset.cat;
+            renderVocabSections();
         });
+    });
 
-        function performSearch() {
-            const query = searchInput.value.trim().toLowerCase();
-            let matchCount = 0;
+    // =========================================================================
+    // TAB 2: LUYỆN TẬP
+    // =========================================================================
+    let currentPracticeMode = 'mcq';
+    let mcqItems = [];
+    let mcqSelected = {};
+    let matchItems = [];
+    let gapItems = [];
 
-            if (query === '') {
-                // Hiển thị tất cả
-                allCards.forEach(card => {
-                    card.classList.remove('hidden-by-search');
-                });
-                noResult.classList.remove('visible');
-                clearBtn.classList.remove('visible');
-                countDisplay.textContent = '';
-                return;
-            }
+    function rebuildPractice() {
+        const titleEl = document.getElementById('practiceTitle');
+        const bankEl = document.getElementById('practiceBank');
+        const stageEl = document.getElementById('practiceStage');
+        const scoreEl = document.getElementById('practiceScore');
+        const checkBtn = document.getElementById('practiceCheckBtn');
 
-            clearBtn.classList.add('visible');
+        scoreEl.textContent = 'Chưa chấm điểm';
+        bankEl.style.display = 'none';
+        bankEl.innerHTML = '';
+        checkBtn.style.display = 'inline-flex';
 
-            let matched = 0;
-            allCards.forEach(card => {
-                // Lấy tất cả dữ liệu có thể tìm kiếm từ card
-                const word = (card.dataset.word || '').toLowerCase();
-                const meaning = (card.dataset.meaning || '').toLowerCase();
-                const example = (card.dataset.example || '').toLowerCase();
-                const collocations = (card.dataset.collocations || '').toLowerCase();
-                const wordFamily = (card.dataset.wordfamily || '').toLowerCase();
-
-                // Kiểm tra từ khóa có xuất hiện trong bất kỳ trường nào không
-                const isMatch = word.includes(query) || 
-                               meaning.includes(query) || 
-                               example.includes(query) || 
-                               collocations.includes(query) || 
-                               wordFamily.includes(query);
-
-                if (isMatch) {
-                    card.classList.remove('hidden-by-search');
-                    matched++;
-                } else {
-                    card.classList.add('hidden-by-search');
-                }
+        if (currentPracticeMode === 'mcq') {
+            titleEl.textContent = '1. Chọn nghĩa tiếng Việt phù hợp (4 đáp án)';
+            checkBtn.style.display = 'none';
+            mcqSelected = {};
+            mcqItems = shuffleArray(VOCAB_LIST).map(item => {
+                const distractors = shuffleArray(VOCAB_LIST.filter(w => w.word !== item.word)).slice(0, 3).map(w => w.meaning);
+                return {
+                    item,
+                    options: shuffleArray([item.meaning, ...distractors])
+                };
             });
-
-            matchCount = matched;
-
-            // Cập nhật số lượng kết quả
-            if (matchCount > 0) {
-                countDisplay.textContent = `${matchCount} kết quả`;
-                noResult.classList.remove('visible');
-            } else {
-                countDisplay.textContent = '0 kết quả';
-                noResult.querySelector('strong').textContent = `"${searchInput.value}"`;
-                noResult.classList.add('visible');
-            }
-
-            // Kiểm tra từng sub-tab: nếu tất cả card trong sub-tab đều bị ẩn, ẩn luôn cả sub-tab đó
-            // (nhưng vẫn giữ nguyên sub-tab đang active)
-            subContents.forEach(sub => {
-                const cardsInSub = sub.querySelectorAll('.vocab-card');
-                let hasVisible = false;
-                cardsInSub.forEach(card => {
-                    if (!card.classList.contains('hidden-by-search')) {
-                        hasVisible = true;
-                    }
-                });
-                // Nếu sub-tab này không có card nào hiển thị, thêm class để ẩn đi
-                if (cardsInSub.length > 0 && !hasVisible) {
-                    sub.style.display = 'none';
-                } else {
-                    sub.style.display = '';
-                }
-            });
-
-            // Nếu sub-tab hiện tại bị ẩn, tự động chuyển sang sub-tab đầu tiên có kết quả
-            const activeSubContent = mainContent.querySelector('.sub-tab-content.active-sub');
-            if (activeSubContent && activeSubContent.style.display === 'none') {
-                const allSubTabs = mainContent.querySelectorAll('.sub-tab-btn');
-                for (let btn of allSubTabs) {
-                    const targetId = btn.dataset.sub;
-                    const targetContent = document.getElementById(targetId);
-                    if (targetContent && targetContent.style.display !== 'none') {
-                        btn.click();
-                        break;
-                    }
-                }
-            }
+            stageEl.innerHTML = mcqItems.map((q, idx) => `
+                <div class="q-item" id="mcqBox-${idx}">
+                    <div class="q-prompt">${idx + 1}. "${escapeHtml(q.item.word)}" <span style="font-weight:500; color:var(--ink-muted); font-size:0.84rem;">${escapeHtml(q.item.ipa)}</span> có nghĩa là gì?</div>
+                    <div class="q-context">${escapeHtml(q.item.example)}</div>
+                    <div class="mcq-grid">
+                        ${q.options.map((opt, oIdx) => `
+                            <button class="mcq-opt" type="button" onclick="pickMcq(${idx}, ${oIdx})">
+                                ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="q-feedback" id="mcqFb-${idx}"></div>
+                </div>
+            `).join('');
+            return;
         }
 
-        // Sự kiện input
-        searchInput.addEventListener('input', performSearch);
-
-        // Sự kiện clear
-        clearBtn.addEventListener('click', function() {
-            searchInput.value = '';
-            performSearch();
-            searchInput.focus();
-        });
-
-        // Phím Escape để xóa tìm kiếm
-        searchInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                searchInput.value = '';
-                performSearch();
-                searchInput.blur();
+        if (currentPracticeMode === 'match') {
+            titleEl.textContent = '2. Nối từ với định nghĩa tiếng Việt';
+            matchItems = shuffleArray(VOCAB_LIST);
+            const chunkSize = 5;
+            let html = '';
+            for (let i = 0; i < matchItems.length; i += chunkSize) {
+                const chunk = matchItems.slice(i, i + chunkSize);
+                const meanings = shuffleArray(chunk.map(c => c.meaning));
+                html += `<div class="match-group-title">Nhóm ${Math.floor(i / chunkSize) + 1}</div>`;
+                chunk.forEach((it, subIdx) => {
+                    const globalIdx = i + subIdx;
+                    html += `
+                        <div class="match-row" id="matchRow-${globalIdx}">
+                            <div class="match-word">${globalIdx + 1}. ${escapeHtml(it.word)}</div>
+                            <select class="match-select" id="matchSel-${globalIdx}">
+                                <option value="">-- Chọn nghĩa tiếng Việt --</option>
+                                ${meanings.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
+                });
             }
+            stageEl.innerHTML = html;
+            return;
+        }
+
+        if (currentPracticeMode === 'gap') {
+            titleEl.textContent = '3. Điền từ vào ô trống';
+            gapItems = shuffleArray(VOCAB_LIST);
+            bankEl.style.display = 'flex';
+            bankEl.innerHTML = `<strong style="font-size:0.82rem; color:var(--ink-secondary); margin-right:4px;">Word bank:</strong>`
+                + shuffleArray(gapItems.map(g => g.word)).map(w => `<span class="bank-chip">${escapeHtml(w)}</span>`).join('');
+
+            stageEl.innerHTML = gapItems.map((it, idx) => {
+                const rx = new RegExp(`\\b${escapeRegex(it.word)}\\b`, 'i');
+                const masked = it.example.match(rx)
+                    ? it.example.replace(rx, '________')
+                    : `${it.example} (Điền từ tương ứng với nghĩa bên dưới)`;
+                return `
+                    <div class="q-item" id="gapBox-${idx}">
+                        <div class="q-prompt">${idx + 1}. ${escapeHtml(masked)}</div>
+                        <div class="q-context">Nghĩa: ${escapeHtml(it.meaning)}</div>
+                        <input type="text" class="q-input" id="gapInput-${idx}" placeholder="Nhập từ / cụm từ..." autocomplete="off">
+                        <div class="q-feedback" id="gapFb-${idx}"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+    }
+
+    function pickMcq(qIdx, oIdx) {
+        if (mcqSelected[qIdx] !== undefined) return;
+        mcqSelected[qIdx] = oIdx;
+
+        const q = mcqItems[qIdx];
+        const chosen = q.options[oIdx];
+        const ok = chosen === q.item.meaning;
+
+        const box = document.getElementById(`mcqBox-${qIdx}`);
+        box.classList.add(ok ? 'is-correct' : 'is-wrong');
+        box.querySelectorAll('.mcq-opt').forEach((btn, i) => {
+            btn.disabled = true;
+            if (q.options[i] === q.item.meaning) btn.classList.add('correct');
+            else if (i === oIdx && !ok) btn.classList.add('wrong');
         });
 
-        // Lắng nghe sự kiện khi chuyển sub-tab để cập nhật lại kết quả tìm kiếm
-        mainContent.querySelectorAll('.sub-tab-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                // Sau khi chuyển tab, nếu có từ khóa đang tìm thì cập nhật lại
-                if (searchInput.value.trim() !== '') {
-                    // Đợi DOM cập nhật xong rồi mới tìm
-                    setTimeout(performSearch, 50);
+        const fb = document.getElementById(`mcqFb-${qIdx}`);
+        fb.className = `q-feedback show ${ok ? 'ok' : 'no'}`;
+        fb.textContent = ok
+            ? `✓ Chính xác! (${q.item.exampleVi})`
+            : `✗ Chưa đúng — Đáp án: ${q.item.meaning}`;
+
+        const answered = Object.keys(mcqSelected).length;
+        const correct = Object.entries(mcqSelected).filter(([i, oi]) => mcqItems[i].options[oi] === mcqItems[i].item.meaning).length;
+        document.getElementById('practiceScore').textContent = `Đã làm: ${answered}/${mcqItems.length} · Đúng: ${correct}`;
+    }
+
+    function cleanAns(s) {
+        return String(s || '').trim().toLowerCase().replace(/[.?!]+$/g, '').replace(/\s+/g, ' ');
+    }
+
+    function checkPractice() {
+        let correct = 0;
+        if (currentPracticeMode === 'match') {
+            matchItems.forEach((it, idx) => {
+                const row = document.getElementById(`matchRow-${idx}`);
+                const val = document.getElementById(`matchSel-${idx}`).value;
+                row.classList.remove('is-correct', 'is-wrong');
+                if (val === it.meaning) {
+                    correct++;
+                    row.classList.add('is-correct');
                 } else {
-                    // Đảm bảo tất cả sub-tab đều hiển thị
-                    subContents.forEach(sub => { sub.style.display = ''; });
+                    row.classList.add('is-wrong');
                 }
             });
-        });
-
-        // Khi click vào sub-tab, cũng cần đảm bảo clear search nếu không có query
-        // (đã xử lý ở trên)
+            document.getElementById('practiceScore').textContent = `Kết quả: ${correct} / ${matchItems.length} câu đúng`;
+        } else if (currentPracticeMode === 'gap') {
+            gapItems.forEach((it, idx) => {
+                const box = document.getElementById(`gapBox-${idx}`);
+                const val = document.getElementById(`gapInput-${idx}`).value;
+                const fb = document.getElementById(`gapFb-${idx}`);
+                const ok = cleanAns(val) === cleanAns(it.word);
+                box.classList.remove('is-correct', 'is-wrong');
+                box.classList.add(ok ? 'is-correct' : 'is-wrong');
+                fb.className = `q-feedback show ${ok ? 'ok' : 'no'}`;
+                fb.textContent = ok ? '✓ Chính xác!' : `✗ Đáp án đúng: "${it.word}"`;
+                if (ok) correct++;
+            });
+            document.getElementById('practiceScore').textContent = `Kết quả: ${correct} / ${gapItems.length} câu đúng`;
+        }
     }
 
-    // ================================================================
-    //  TAB SWITCHING
-    // ================================================================
-
-    // Main tabs
-    document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const target = this.dataset.main;
-
-            document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-
-            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.remove('active-main'));
-            document.getElementById(target).classList.add('active-main');
-
-            // Khi chuyển tab, active lại sub-tab đầu tiên của tab đó
-            const mainContent = document.getElementById(target);
-            const firstSubTab = mainContent.querySelector('.sub-tab-btn');
-            if (firstSubTab) {
-                firstSubTab.click();
-            }
-
-            // Reset search khi chuyển tab
-            const searchWrapper = mainContent.querySelector('.search-wrapper');
-            if (searchWrapper) {
-                const input = searchWrapper.querySelector('input');
-                if (input) {
-                    input.value = '';
-                    // Trigger search để reset
-                    const event = new Event('input', { bubbles: true });
-                    input.dispatchEvent(event);
-                }
-            }
+    document.querySelectorAll('.practice-nav .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.practice-nav .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentPracticeMode = btn.dataset.mode;
+            rebuildPractice();
         });
     });
 
-    // Sub tabs
-    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const target = this.dataset.sub;
+    // =========================================================================
+    // TAB 3: FLASHCARD
+    // =========================================================================
+    let fcDeck = [];
+    let fcIdx = 0;
+    let fcFlipped = false;
 
-            const parentMain = this.closest('.main-tab-content');
-            if (!parentMain) return;
+    function buildFlashcardDeck() {
+        fcDeck = shuffleArray(VOCAB_LIST);
+        fcIdx = 0;
+        fcFlipped = false;
+        renderFlashcard();
+    }
 
-            parentMain.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
+    function renderFlashcard() {
+        const stage = document.getElementById('fcStage');
+        if (!fcDeck.length) {
+            stage.innerHTML = `<div class="no-result">Chưa có từ vựng để tạo flashcard.</div>`;
+            return;
+        }
+        const item = fcDeck[fcIdx];
+        const wfLine = (item.wordForms && item.wordForms.length)
+            ? `<div style="margin-top:6px;"><strong>Word Form:</strong> ${item.wordForms.map(w => escapeHtml(w.form)).join(', ')}</div>`
+            : '';
 
-            parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
-            document.getElementById(target).classList.add('active-sub');
+        stage.innerHTML = `
+            <div class="fc-scene" onclick="flipFc()">
+                <div class="fc-inner ${fcFlipped ? 'flipped' : ''}" id="fcInner">
+                    <div class="fc-face">
+                        <div class="fc-top">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--ink-muted);">Unit 7 · Social Media</span>
+                            <button class="tool-btn sm" type="button" onclick="event.stopPropagation(); speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-word">${escapeHtml(item.word)}</div>
+                            <div class="fc-ipa">${escapeHtml(item.ipa)}</div>
+                        </div>
+                        <div style="text-align:center; font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn vào thẻ (hoặc phím Space) để lật xem nghĩa
+                        </div>
+                    </div>
 
-            // Khi chuyển sub-tab, nếu có search đang active, cập nhật lại
-            const searchWrapper = parentMain.querySelector('.search-wrapper');
-            if (searchWrapper) {
-                const input = searchWrapper.querySelector('input');
-                if (input && input.value.trim() !== '') {
-                    // Đợi DOM cập nhật rồi mới tìm
-                    setTimeout(() => {
-                        const event = new Event('input', { bubbles: true });
-                        input.dispatchEvent(event);
-                    }, 50);
-                } else {
-                    // Reset hiển thị tất cả sub-tab
-                    parentMain.querySelectorAll('.sub-tab-content').forEach(sub => {
-                        sub.style.display = '';
-                    });
-                }
-            }
+                    <div class="fc-face fc-back">
+                        <div class="fc-top">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--pastel-mint-ink);">Nghĩa &amp; cách dùng</span>
+                            <button class="tool-btn sm" type="button" onclick="event.stopPropagation(); speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-meaning">${escapeHtml(item.meaning)}</div>
+                            <div class="fc-extra">
+                                <div><strong>Ex:</strong> ${escapeHtml(item.example)} <em>(${escapeHtml(item.exampleVi)})</em></div>
+                                ${item.collocations ? `<div style="margin-top:6px;"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>` : ''}
+                                ${wfLine}
+                            </div>
+                        </div>
+                        <div style="text-align:center; font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn để quay lại mặt trước
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fc-controls">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button class="tool-btn sm" type="button" onclick="stepFc(-1)">← Trước</button>
+                    <span style="font-size:0.86rem; font-weight:700;">Thẻ ${fcIdx + 1} / ${fcDeck.length}</span>
+                    <button class="tool-btn sm" type="button" onclick="stepFc(1)">Tiếp →</button>
+                </div>
+                <button class="tool-btn sm mint" type="button" onclick="buildFlashcardDeck()">🔄 Xáo trộn ngẫu nhiên</button>
+            </div>
+        `;
+    }
+
+    function flipFc() {
+        fcFlipped = !fcFlipped;
+        const el = document.getElementById('fcInner');
+        if (el) el.classList.toggle('flipped', fcFlipped);
+    }
+
+    function stepFc(delta) {
+        if (!fcDeck.length) return;
+        fcIdx = (fcIdx + delta + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+    }
+
+    document.addEventListener('keydown', e => {
+        if (!document.getElementById('tab-flashcard').classList.contains('active-tab')) return;
+        if (e.code === 'Space') { e.preventDefault(); flipFc(); }
+        else if (e.key === 'ArrowRight') stepFc(1);
+        else if (e.key === 'ArrowLeft') stepFc(-1);
+    });
+
+    // Main tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active-tab', c.id === target));
         });
     });
 
-    // ================================================================
-    //  INITIALIZE ALL GRIDS
-    // ================================================================
-
-    function initGrids() {
-        renderVocabCards('test1NounGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'noun'));
-        renderVocabCards('test1VerbGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'verb'));
-        renderVocabCards('test1AdjGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adj'));
-
-        renderVocabCards('test2NounGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'noun'));
-        renderVocabCards('test2VerbGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'verb'));
-        renderVocabCards('test2AdjGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adj'));
-
-        renderVocabCards('phrasalGrid', vocabularyData.filter(w => w.test === 'phrasal'));
-    }
-
-    initGrids();
-
-    // ================================================================
-    //  SETUP SEARCH
-    // ================================================================
-
-    setupSearch('main-test1');
-    setupSearch('main-test2');
-
-    console.log('✅ Unit 7: Social Media & Digital Literacy đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
-    console.log('📘 Test 01: ' + vocabularyData.filter(w => w.test === 'test1').length + ' từ');
-    console.log('📗 Test 02: ' + vocabularyData.filter(w => w.test === 'test2').length + ' từ');
-    console.log('🔗 Phrasal Verbs: ' + vocabularyData.filter(w => w.test === 'phrasal').length + ' cụm');
+    // Init
+    renderVocabSections();
+    rebuildPractice();
+    buildFlashcardDeck();
 </script>
-
 </body>
 </html>
