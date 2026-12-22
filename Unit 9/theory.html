@@ -2,1056 +2,1206 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 9: Health - Từ vựng THPTQG | Cô Quỳnh Nhi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Unit 9: Health | Ms. Nhi's English Class</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg-canvas: #f6f2ea;
+            --bg-surface: #ffffff;
+            --bg-soft: #efeae0;
+            --bg-muted: #e5ded0;
+
+            --ink-main: #1f2430;
+            --ink-secondary: #4a5162;
+            --ink-muted: #70778a;
+
+            --pastel-lavender: #dcd2f7;
+            --pastel-lavender-ink: #3c2673;
+            --pastel-amber: #f7dfad;
+            --pastel-amber-ink: #6a4208;
+            --pastel-mint: #c6eadb;
+            --pastel-mint-ink: #16523a;
+            --pastel-rose: #f6ced4;
+            --pastel-rose-ink: #7a2332;
+            --pastel-sky: #c9e2f8;
+            --pastel-sky-ink: #174978;
+            --pastel-peach: #fad6be;
+            --pastel-peach-ink: #773612;
+
+            --primary-btn: #5b4db7;
+            --primary-btn-hover: #493ca1;
+            --secondary-btn: #287a63;
+            --secondary-btn-hover: #1f6350;
+
+            --border-subtle: #e4ddd0;
+            --border-strong: #cfc5b4;
+
+            --shadow-sm: 0 3px 10px rgba(31, 36, 48, 0.05);
+            --shadow-md: 0 10px 26px rgba(31, 36, 48, 0.08);
+            --radius-lg: 22px;
+            --radius-md: 16px;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(at 8% 4%, rgba(220, 210, 247, 0.45) 0px, transparent 42%),
+                radial-gradient(at 92% 6%, rgba(198, 234, 219, 0.45) 0px, transparent 40%),
+                radial-gradient(at 50% 96%, rgba(250, 214, 190, 0.35) 0px, transparent 45%);
+            color: var(--ink-main);
             min-height: 100vh;
-            padding: 20px 16px 50px;
+            padding: 20px 18px 50px;
+            line-height: 1.5;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1280px; margin: 0 auto; }
 
-        /* ===== HEADER ===== */
-        .header {
+        /* Header */
+        .hero-card {
+            background: linear-gradient(125deg, #c6eadb 0%, #f9ebd2 52%, #ebe3fb 100%);
+            border: 1.5px solid #dfd6c7;
+            border-radius: var(--radius-lg);
+            padding: 20px 26px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 24px;
-            padding: 12px 20px;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(12px);
-            border-radius: 60px;
-            border: 1px solid rgba(251, 191, 36, 0.2);
         }
 
-        .header-left {
-            display: flex;
+        .hero-left h1 {
+            font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+            font-weight: 800;
+            color: var(--ink-main);
+            letter-spacing: -0.4px;
+            line-height: 1.2;
+        }
+
+        .hero-brand {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--pastel-mint-ink);
+            margin-top: 3px;
+        }
+
+        .subtitle {
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .tool-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink-main);
+            cursor: pointer;
+            display: inline-flex;
             align-items: center;
-            gap: 14px;
+            gap: 7px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            white-space: nowrap;
         }
 
-        .home-btn {
+        .tool-btn:hover {
+            border-color: var(--primary-btn);
+            background: #f3f0fc;
+            color: var(--primary-btn);
+        }
+
+        .tool-btn.primary {
+            background: var(--primary-btn);
+            border-color: var(--primary-btn);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(91, 77, 183, 0.24);
+        }
+
+        .tool-btn.primary:hover { background: var(--primary-btn-hover); color: #fff; }
+
+        .tool-btn.mint {
+            background: var(--pastel-mint);
+            border-color: #93ccb5;
+            color: var(--pastel-mint-ink);
+        }
+
+        .tool-btn.mint:hover { background: #b5e3cf; color: var(--pastel-mint-ink); }
+
+        .tool-btn.sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; }
+
+        /* Main Tabs */
+        .tabs-container {
+            margin: 0 auto 20px;
             display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            padding: 11px 24px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--ink-secondary);
+            display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            padding: 8px 18px;
-            border-radius: 40px;
-            color: #f1f5f9;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.25s ease;
         }
 
-        .home-btn:hover {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            transform: scale(0.97);
+        .tab-btn:hover { border-color: var(--primary-btn); color: var(--ink-main); }
+
+        .tab-btn.active {
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border-color: #d9b166;
+            box-shadow: var(--shadow-sm);
         }
 
-        .home-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
+        .tab-btn[data-tab="tab-practice"].active {
+            background: var(--pastel-lavender);
+            color: var(--pastel-lavender-ink);
+            border-color: #a792e2;
         }
 
-        .header-title {
-            color: #f1f5f9;
-            font-size: 1.1rem;
-            font-weight: 600;
+        .tab-btn[data-tab="tab-flashcard"].active {
+            background: var(--pastel-mint);
+            color: var(--pastel-mint-ink);
+            border-color: #8cc9b0;
         }
 
-        .header-title span {
-            color: #fcd34d;
-        }
+        .tab-content { display: none; animation: fadeIn 0.25s ease; }
+        .tab-content.active-tab { display: block; }
 
-        .header-badge {
-            background: #fbbf24;
-            color: #0f172a;
-            padding: 4px 16px;
-            border-radius: 40px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
-        }
-
-        /* ===== SEARCH BAR ===== */
-        .search-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 8px 16px;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: border-color 0.3s ease;
-        }
-
-        .search-wrapper:focus-within {
-            border-color: #fbbf24;
-            box-shadow: 0 0 20px rgba(251, 191, 36, 0.1);
-        }
-
-        .search-wrapper .search-icon {
-            font-size: 1.2rem;
-            color: #94a3b8;
-            flex-shrink: 0;
-        }
-
-        .search-wrapper input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #f1f5f9;
-            font-size: 0.95rem;
-            padding: 8px 0;
-            min-width: 100px;
-        }
-
-        .search-wrapper input::placeholder {
-            color: #64748b;
-            font-size: 0.9rem;
-        }
-
-        .search-wrapper .clear-btn {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            font-size: 1.1rem;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 50%;
-            transition: all 0.2s ease;
-            display: none;
-        }
-
-        .search-wrapper .clear-btn:hover {
-            color: #f1f5f9;
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .search-wrapper .clear-btn.visible {
-            display: block;
-        }
-
-        .search-result-count {
-            color: #94a3b8;
-            font-size: 0.8rem;
-            padding: 4px 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 40px;
-            flex-shrink: 0;
-        }
-
-        /* ===== MAIN TABS ===== */
-        .main-tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .main-tab-btn {
-            padding: 14px 32px;
-            border: 2px solid rgba(251, 191, 36, 0.2);
-            border-radius: 60px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .main-tab-btn:hover {
-            color: #e2e8f0;
-            border-color: rgba(251, 191, 36, 0.4);
-        }
-
-        .main-tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.25);
-        }
-
-        .main-tab-content {
-            display: none;
-            animation: fadeUp 0.35s ease;
-        }
-
-        .main-tab-content.active-main {
-            display: block;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== SUB TABS ===== */
-        .sub-tabs {
+        /* Toolbar & Category Pills */
+        .toolbar-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
             display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 6px;
-            border-radius: 60px;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            flex-direction: column;
+            gap: 12px;
         }
 
-        .sub-tab-btn {
-            padding: 10px 24px;
-            border: none;
-            border-radius: 50px;
-            background: transparent;
-            color: #94a3b8;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
+        .search-card {
+            background: var(--bg-canvas);
+            border-radius: 12px;
+            padding: 4px 6px 4px 14px;
             display: flex;
             align-items: center;
             gap: 8px;
+            border: 1.5px solid var(--border-strong);
         }
 
-        .sub-tab-btn:hover {
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.05);
+        .search-card:focus-within { border-color: var(--primary-btn); background: #fff; }
+
+        .search-card input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 8px 0;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--ink-main);
+            outline: none;
+            font-weight: 500;
+            min-width: 120px;
         }
 
-        .sub-tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2);
+        .search-card input::placeholder { color: var(--ink-muted); }
+
+        .search-card button {
+            background: var(--primary-btn);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.18s;
+            white-space: nowrap;
         }
 
-        .sub-tab-btn .icon {
-            font-size: 1.1rem;
+        .search-card button:hover { background: var(--primary-btn-hover); }
+
+        .pill-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .sub-tab-content {
-            display: none;
-            animation: fadeUp 0.3s ease;
+        .pill-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-canvas);
+            color: var(--ink-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
         }
 
-        .sub-tab-content.active-sub {
-            display: block;
+        .pill-btn:hover { border-color: var(--primary-btn); color: var(--ink-main); }
+
+        .pill-btn.active {
+            background: var(--pastel-lavender);
+            border-color: #9e88dc;
+            color: var(--pastel-lavender-ink);
         }
 
-        /* ===== VOCAB CARD ===== */
+        /* Section Headings in Tab 1 */
+        .vocab-section-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--ink-main);
+            margin: 20px 0 12px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .vocab-section-title.sec-word { background: var(--pastel-sky); color: var(--pastel-sky-ink); border-color: #a9cef0; }
+        .vocab-section-title.sec-colloc { background: var(--pastel-amber); color: var(--pastel-amber-ink); border-color: #e4c17a; }
+        .vocab-section-title.sec-phrasal { background: var(--pastel-mint); color: var(--pastel-mint-ink); border-color: #96ceb7; }
+
+        /* Vocab Grid */
         .vocab-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-            gap: 20px;
-        }
-
-        @media (max-width: 600px) {
-            .vocab-grid {
-                grid-template-columns: 1fr;
-            }
-            .header {
-                border-radius: 28px;
-                padding: 12px 16px;
-            }
-            .main-tab-btn {
-                padding: 10px 18px;
-                font-size: 0.85rem;
-            }
-            .sub-tab-btn {
-                padding: 8px 14px;
-                font-size: 0.75rem;
-            }
-            .search-wrapper {
-                padding: 6px 12px;
-            }
-            .search-wrapper input {
-                font-size: 0.85rem;
-            }
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 18px;
         }
 
         .vocab-card {
-            background: white;
-            border-radius: 24px;
-            padding: 20px 22px 22px;
-            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
-            transition: transform 0.2s ease, box-shadow 0.25s ease;
-            border-left: 5px solid #fbbf24;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px 20px;
+            border: 1.5px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .vocab-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
         }
 
-        .vocab-card.hidden {
-            display: none;
+        .vocab-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .vocab-word { font-size: 1.25rem; font-weight: 800; color: var(--ink-main); line-height: 1.25; }
+        .vocab-ipa { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+
+        .vocab-meaning {
+            background: var(--bg-canvas);
+            border-left: 4px solid var(--primary-btn);
+            border-radius: 10px;
+            padding: 9px 13px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--ink-main);
         }
 
-        .vocab-card .word-row {
+        .vocab-example {
+            background: #f5f2fc;
+            border: 1px solid #e1d8f7;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        .vocab-example strong { color: var(--pastel-lavender-ink); }
+        .vocab-example em { display: block; margin-top: 3px; color: var(--ink-muted); font-size: 0.83rem; }
+
+        .vocab-colloc {
+            background: #fdf6e7;
+            border: 1px solid #f0dfb4;
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: 0.85rem;
+            color: var(--pastel-amber-ink);
+        }
+
+        .vocab-wf {
+            background: #eef8f3;
+            border: 1px solid #c6e6d6;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .vocab-wf-title {
+            font-weight: 800;
+            color: var(--pastel-mint-ink);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .wf-item { padding-top: 5px; border-top: 1px dashed #c4e2d3; }
+        .wf-item:first-of-type { border-top: none; padding-top: 0; }
+        .wf-form { font-weight: 700; color: var(--pastel-mint-ink); }
+        .wf-ex { display: block; font-style: italic; color: var(--ink-secondary); margin-top: 1px; }
+
+        .no-result {
+            background: var(--bg-surface);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 28px 18px;
+            text-align: center;
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        /* Practice Section */
+        .practice-nav {
+            display: flex;
+            gap: 8px;
             flex-wrap: wrap;
+            margin-bottom: 18px;
+            justify-content: center;
+        }
+
+        .practice-box {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .practice-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .practice-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--ink-main); }
+
+        .q-item {
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 15px 18px;
+            margin-bottom: 14px;
+        }
+
+        .q-item.is-correct { border-color: #6bc09d; background: #f0faf5; }
+        .q-item.is-wrong { border-color: #d97a89; background: #fdf2f4; }
+
+        .q-prompt { font-size: 0.96rem; font-weight: 700; color: var(--ink-main); margin-bottom: 6px; }
+        .q-context { font-size: 0.87rem; color: var(--ink-secondary); margin-bottom: 10px; font-style: italic; }
+
+        /* 4-option MCQ */
+        .mcq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 8px;
         }
 
-        .vocab-card .word {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .vocab-card .level {
-            font-size: 0.6rem;
-            background: #f1f5f9;
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-weight: 700;
-            color: #475569;
-            letter-spacing: 0.5px;
-        }
-
-        .vocab-card .ipa {
-            color: #64748b;
-            font-size: 0.85rem;
-            font-weight: 400;
-            margin-top: 2px;
-        }
-
-        .vocab-card .meaning {
-            color: #1e293b;
-            font-size: 1rem;
-            font-weight: 500;
-            margin-top: 8px;
-            padding: 8px 14px;
-            background: #f8fafc;
-            border-radius: 12px;
-        }
-
-        .vocab-card .example {
-            color: #475569;
-            font-size: 0.9rem;
-            font-style: italic;
-            margin-top: 10px;
+        .mcq-opt {
+            text-align: left;
             padding: 10px 14px;
-            background: #f1f5f9;
-            border-radius: 12px;
-            border-left: 3px solid #94a3b8;
-            line-height: 1.5;
-        }
-
-        .vocab-card .example::before {
-            content: "📌 ";
-            font-style: normal;
-        }
-
-        .vocab-card .collocations {
-            margin-top: 10px;
-            padding: 10px 14px;
-            background: #fef3c7;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            color: #92400e;
-            line-height: 1.6;
-        }
-
-        .vocab-card .collocations::before {
-            content: "🔗 Collocations: ";
-            font-weight: 700;
-        }
-
-        .vocab-card .word-family {
-            margin-top: 8px;
-            padding: 10px 14px;
-            background: #e0f2fe;
-            border-radius: 12px;
-            font-size: 0.82rem;
-            color: #0369a1;
-            line-height: 1.7;
-        }
-
-        .vocab-card .word-family::before {
-            content: "📚 Word family: ";
-            font-weight: 700;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .vocab-card .word-family .wf-item {
-            display: block;
-            padding: 2px 0;
-        }
-
-        .vocab-card .word-family .wf-item .wf-word {
+            border-radius: 11px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #0c4a6e;
+            cursor: pointer;
+            transition: all 0.15s;
         }
 
-        .vocab-card .word-family .wf-item .wf-example {
-            color: #475569;
-            font-style: italic;
+        .mcq-opt:hover:not(:disabled) { border-color: var(--primary-btn); background: #f4f1fc; }
+        .mcq-opt.correct { background: var(--pastel-mint); border-color: var(--secondary-btn); color: var(--pastel-mint-ink); }
+        .mcq-opt.wrong { background: var(--pastel-rose); border-color: #b84255; color: var(--pastel-rose-ink); }
+
+        /* Matching rows */
+        .match-group-title {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--pastel-lavender-ink);
+            margin: 14px 0 8px;
         }
 
-        .vocab-card .pos-tag {
-            display: inline-block;
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.65rem;
+        .match-row {
+            display: grid;
+            grid-template-columns: minmax(160px, 240px) 1fr;
+            gap: 12px;
+            align-items: center;
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+
+        .match-row.is-correct { border-color: #6bc09d; background: #f0faf5; }
+        .match-row.is-wrong { border-color: #d97a89; background: #fdf2f4; }
+
+        .match-word { font-weight: 800; color: var(--ink-main); font-size: 0.94rem; }
+
+        .match-select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            outline: none;
+        }
+
+        /* Gap fill */
+        .word-bank {
+            background: var(--bg-canvas);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .bank-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.83rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--primary-btn);
         }
 
-        .pos-tag.noun { background: #dbeafe; color: #1d4ed8; }
-        .pos-tag.verb { background: #d1fae5; color: #059669; }
-        .pos-tag.adj { background: #fce7f3; color: #be185d; }
-        .pos-tag.adv { background: #fef08a; color: #854d0e; }
-        .pos-tag.phrase { background: #e0e7ff; color: #4338ca; }
-
-        .empty-msg {
-            color: #94a3b8;
-            text-align: center;
-            padding: 40px 20px;
-            font-size: 1.1rem;
-            background: rgba(255,255,255,0.03);
-            border-radius: 24px;
-            border: 1px dashed rgba(255,255,255,0.1);
+        .q-input {
+            width: 100%;
+            max-width: 420px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            outline: none;
         }
 
-        .text-center { text-align: center; }
-        .mt-20 { margin-top: 20px; }
+        .q-input:focus { border-color: var(--primary-btn); }
+
+        .q-feedback { margin-top: 8px; font-size: 0.85rem; font-weight: 600; display: none; }
+        .q-feedback.show { display: block; }
+        .q-feedback.ok { color: var(--pastel-mint-ink); }
+        .q-feedback.no { color: var(--pastel-rose-ink); }
+
+        .practice-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .score-pill {
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border: 1px solid #d9b166;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.88rem;
+        }
+
+        /* Flashcard Tab */
+        .fc-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-scene { perspective: 1100px; height: 320px; cursor: pointer; margin-bottom: 18px; }
+
+        .fc-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .fc-inner.flipped { transform: rotateY(180deg); }
+
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: linear-gradient(155deg, #ffffff 0%, #f5f0fa 100%);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-back { transform: rotateY(180deg); background: linear-gradient(155deg, #ffffff 0%, #eef8f3 100%); }
+        .fc-top { display: flex; justify-content: space-between; align-items: center; }
+        .fc-center { text-align: center; margin: auto 0; }
+        .fc-word { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 800; color: var(--ink-main); }
+        .fc-ipa { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--ink-muted); margin-top: 4px; }
+        .fc-meaning { font-size: 1.25rem; font-weight: 800; color: var(--secondary-btn); margin-bottom: 10px; }
+
+        .fc-extra {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            text-align: left;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
         footer {
             text-align: center;
-            margin-top: 50px;
-            color: #94a3b8;
-            font-size: 0.85rem;
-            border-top: 1px solid #334155;
-            padding-top: 30px;
+            margin-top: 44px;
+            color: var(--ink-muted);
+            font-size: 0.84rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 680px) {
+            .hero-card { padding: 16px 18px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+            .match-row { grid-template-columns: 1fr; gap: 6px; }
+            .tab-btn { padding: 9px 14px; font-size: 0.88rem; }
+            .practice-box { padding: 16px; }
+            .fc-scene { height: 350px; }
         }
     </style>
 </head>
 <body>
-
 <div class="container">
-
-    <!-- ===== HEADER ===== -->
-    <header class="header">
-        <div class="header-left">
-            <a href="../index.html" class="home-btn">
-                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                Trang chủ
-            </a>
-            <div class="header-title">
-                🏥 Unit 9: <span>Health</span>
-            </div>
+    <!-- Header -->
+    <header class="hero-card">
+        <div class="hero-left">
+            <h1>Unit 9: Health</h1>
+            <div class="hero-brand">Ms. Nhi's English Class</div>
+            <div class="subtitle">Mental Health, Nutrition, Preventive Care &amp; Digital Detox</div>
         </div>
-        <div class="header-badge">
-            🧠 Từ vựng B1–C2
+        <div class="hero-right">
+            <a href="../index.html" class="tool-btn">← Trang chủ</a>
         </div>
     </header>
 
-    <!-- ===== MAIN TABS ===== -->
-    <div class="main-tabs">
-        <button class="main-tab-btn active" data-main="main-test1">
-            📘 TEST 01
-        </button>
-        <button class="main-tab-btn" data-main="main-test2">
-            📗 TEST 02
-        </button>
+    <!-- Main 3 Tabs -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab-vocab">📖 Tổng hợp từ vựng</button>
+        <button class="tab-btn" data-tab="tab-practice">✍️ Luyện tập</button>
+        <button class="tab-btn" data-tab="tab-flashcard">🎴 Flashcard</button>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: TEST 01 ===== -->
-    <!-- ========================================================= -->
-    <div id="main-test1" class="main-tab-content active-main">
-
-        <!-- Search Bar -->
-        <div class="search-wrapper" data-search-container="test1">
-            <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test1">
-            <button class="clear-btn" data-clear-btn="test1">✕</button>
-            <span class="search-result-count" data-result-count="test1">0/0</span>
+    <!-- TAB 1: TỔNG HỢP TỪ VỰNG (PHÂN 3 MỤC: TỪ / COLLOCATIONS / PHRASAL VERB) -->
+    <div id="tab-vocab" class="tab-content active-tab">
+        <div class="toolbar-panel">
+            <div class="search-card">
+                <input type="text" id="vocabSearchInput" placeholder="🔍 Tìm từ vựng, nghĩa tiếng Việt, collocation hoặc word form..." autocomplete="off">
+                <button id="vocabSearchBtn" type="button">Tìm kiếm</button>
+            </div>
+            <div class="pill-row" id="vocabCategoryPills">
+                <button class="pill-btn active" data-cat="all" type="button">Tất cả</button>
+                <button class="pill-btn" data-cat="word" type="button">📘 Từ vựng</button>
+                <button class="pill-btn" data-cat="collocation" type="button">🔗 Collocations</button>
+                <button class="pill-btn" data-cat="phrasal" type="button">⚡ Phrasal Verbs</button>
+            </div>
         </div>
-
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="test1-nouns">
-                <span class="icon">🏷️</span> Danh từ
-            </button>
-            <button class="sub-tab-btn" data-sub="test1-verbs">
-                <span class="icon">⚡</span> Động từ
-            </button>
-            <button class="sub-tab-btn" data-sub="test1-adj">
-                <span class="icon">🎨</span> Tính từ
-            </button>
-        </div>
-
-        <div id="test1-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test1NounGrid"></div></div>
-        <div id="test1-verbs" class="sub-tab-content"><div class="vocab-grid" id="test1VerbGrid"></div></div>
-        <div id="test1-adj" class="sub-tab-content"><div class="vocab-grid" id="test1AdjGrid"></div></div>
+        <div id="vocabSectionsContainer"></div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: TEST 02 ===== -->
-    <!-- ========================================================= -->
-    <div id="main-test2" class="main-tab-content">
-
-        <!-- Search Bar -->
-        <div class="search-wrapper" data-search-container="test2">
-            <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Tìm kiếm từ vựng..." data-search-input="test2">
-            <button class="clear-btn" data-clear-btn="test2">✕</button>
-            <span class="search-result-count" data-result-count="test2">0/0</span>
+    <!-- TAB 2: LUYỆN TẬP -->
+    <div id="tab-practice" class="tab-content">
+        <div class="practice-nav">
+            <button class="pill-btn active" data-mode="mcq" type="button">1. Chọn nghĩa tiếng Việt (4 đáp án)</button>
+            <button class="pill-btn" data-mode="match" type="button">2. Nối từ với định nghĩa</button>
+            <button class="pill-btn" data-mode="gap" type="button">3. Điền từ vào ô trống</button>
         </div>
 
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="test2-nouns">
-                <span class="icon">🏷️</span> Danh từ
-            </button>
-            <button class="sub-tab-btn" data-sub="test2-verbs">
-                <span class="icon">⚡</span> Động từ
-            </button>
-            <button class="sub-tab-btn" data-sub="test2-adj">
-                <span class="icon">🎨</span> Tính từ
-            </button>
+        <div class="practice-box">
+            <div class="practice-head">
+                <h2 id="practiceTitle">1. Chọn nghĩa tiếng Việt phù hợp</h2>
+                <button class="tool-btn sm" type="button" onclick="rebuildPractice()">🔄 Xáo trộn &amp; Làm lại</button>
+            </div>
+            <div id="practiceBank" class="word-bank" style="display:none;"></div>
+            <div id="practiceStage"></div>
+            <div class="practice-actions" id="practiceActions">
+                <span class="score-pill" id="practiceScore">Chưa chấm điểm</span>
+                <button class="tool-btn primary" id="practiceCheckBtn" type="button" onclick="checkPractice()">✓ Kiểm tra đáp án</button>
+            </div>
         </div>
+    </div>
 
-        <div id="test2-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test2NounGrid"></div></div>
-        <div id="test2-verbs" class="sub-tab-content"><div class="vocab-grid" id="test2VerbGrid"></div></div>
-        <div id="test2-adj" class="sub-tab-content"><div class="vocab-grid" id="test2AdjGrid"></div></div>
+    <!-- TAB 3: FLASHCARD -->
+    <div id="tab-flashcard" class="tab-content">
+        <div class="fc-wrapper">
+            <div id="fcStage"></div>
+        </div>
     </div>
 
     <footer>
-        Hệ thống từ vựng chuyên sâu luyện thi THPTQG | Ms.Nhi's English Class<br>
-        Unit 9: Health
+        Ms. Nhi's English Class · Unit 9: Health
     </footer>
 </div>
 
 <script>
-    // ================================================================
-    //  DATA: UNIT 9 - HEALTH (TEST 1 & TEST 2)
-    // ================================================================
-    const vocabularyData = [
-        // ===================== TEST 01 =====================
-        // ---- NOUNS (23) ----
-        { word: "mental", ipa: "/ˈmentl/", meaning: "tinh thần, trí óc", level: "B2", pos: "adj", test: "test1",
-          example: "Mental health is just as important as physical health.",
-          collocations: "mental health, mental illness, mental well-being",
-          wordFamily: "mentally (adv): He is mentally strong.<br>mentality (n): The competitive mentality" },
-        { word: "struggle", ipa: "/ˈstrʌɡl/", meaning: "cuộc đấu tranh; vật lộn", level: "B2", pos: "noun", test: "test1",
-          example: "Many young people are quietly battling stress and fear inside.",
-          collocations: "struggle with stress, struggle against difficulties, daily struggles",
-          wordFamily: "struggling (adj): struggling students" },
-        { word: "depression", ipa: "/dɪˈpreʃn/", meaning: "bệnh trầm cảm, sự suy sụp", level: "B2", pos: "noun", test: "test1",
-          example: "Emotional issues like depression and anxiety are becoming prevalent in classrooms.",
-          collocations: "suffer from depression, clinical depression, deep depression",
-          wordFamily: "depress (v): The news depressed him.<br>depressed (adj): She felt depressed.<br>depressing (adj): a depressing situation" },
-        { word: "anxiety", ipa: "/æŋˈzaɪəti/", meaning: "sự lo âu, lo lắng", level: "B2", pos: "noun", test: "test1",
-          example: "Anxiety is becoming more common among students.",
-          collocations: "suffer from anxiety, anxiety disorder, cause anxiety",
-          wordFamily: "anxious (adj): I feel anxious about the exam.<br>anxiously (adv): He waited anxiously." },
-        { word: "prevalence", ipa: "/ˈprevələns/", meaning: "sự phổ biến", level: "B2", pos: "noun", test: "test1",
-          example: "The prevalence of anxiety among teenagers is alarming.",
-          collocations: "high prevalence, prevalence rate, prevalence among",
-          wordFamily: "prevalent (adj): prevalent in schools<br>prevail (v): This custom still prevails." },
-        { word: "academic", ipa: "/ˌækəˈdemɪk/", meaning: "học thuật, học tập", level: "B2", pos: "adj", test: "test1",
-          example: "Academic and social expectations often put pressure on them.",
-          collocations: "academic performance, academic pressure, academic year",
-          wordFamily: "academy (n): military academy<br>academically (adv): academically successful" },
-        { word: "expectation", ipa: "/ˌekspekˈteɪʃn/", meaning: "sự kỳ vọng, mong đợi", level: "B2", pos: "noun", test: "test1",
-          example: "Academic and social expectations often put pressure on them.",
-          collocations: "meet expectations, high expectations, beyond expectations",
-          wordFamily: "expect (v): I expect good results.<br>expected (adj): the expected outcome" },
-        { word: "pressure", ipa: "/ˈpreʃər/", meaning: "áp lực", level: "B2", pos: "noun", test: "test1",
-          example: "Academic and social expectations often put pressure on them.",
-          collocations: "put pressure on, under pressure, peer pressure",
-          wordFamily: "press (v): Don't press him too hard.<br>pressurized (adj): a pressurized environment" },
-        { word: "support", ipa: "/səˈpɔːrt/", meaning: "sự hỗ trợ, ủng hộ", level: "B2", pos: "noun", test: "test1",
-          example: "What they truly need is a trusting support system.",
-          collocations: "support system, offer support, emotional support",
-          wordFamily: "supportive (adj): a supportive family<br>supporter (n): a strong supporter" },
-        { word: "guidance", ipa: "/ˈɡaɪdns/", meaning: "sự hướng dẫn, chỉ dẫn", level: "B2", pos: "noun", test: "test1",
-          example: "We need to take action - listen more, offer guidance.",
-          collocations: "offer guidance, seek guidance, parental guidance",
-          wordFamily: "guide (v/n): He guided me through the process.<br>guided (adj): a guided tour" },
-        { word: "stress", ipa: "/stres/", meaning: "căng thẳng, áp lực", level: "B2", pos: "noun", test: "test1",
-          example: "People who are under constant stress are more susceptible to physical illnesses.",
-          collocations: "under stress, constant stress, stress management",
-          wordFamily: "stressful (adj): a stressful job<br>stressed (adj): I feel stressed out." },
-        { word: "consequence", ipa: "/ˈkɑːnsəkwens/", meaning: "hậu quả", level: "B2", pos: "noun", test: "test1",
-          example: "The consequences of long-term stress can harm both mental and physical health.",
-          collocations: "serious consequences, as a consequence, long-term consequences",
-          wordFamily: "consequent (adj): the consequent problems<br>consequently (adv): Consequently, he failed." },
-        { word: "relaxation", ipa: "/ˌriːlækˈseɪʃn/", meaning: "sự thư giãn", level: "B2", pos: "noun", test: "test1",
-          example: "Guided relaxation helps the brain and body relax.",
-          collocations: "relaxation techniques, deep relaxation, relaxation exercise",
-          wordFamily: "relax (v): I relax by listening to music.<br>relaxed (adj): She felt relaxed.<br>relaxing (adj): a relaxing activity" },
-        { word: "deprivation", ipa: "/ˌdeprɪˈveɪʃn/", meaning: "sự tước đoạt, thiếu thốn", level: "B2", pos: "noun", test: "test1",
-          example: "Sleep deprivation has become an increasingly common issue among teenagers.",
-          collocations: "sleep deprivation, chronic deprivation, effects of deprivation",
-          wordFamily: "deprive (v): He was deprived of sleep.<br>deprived (adj): a deprived childhood" },
-        { word: "concentration", ipa: "/ˌkɑːnsnˈtreɪʃn/", meaning: "sự tập trung", level: "B2", pos: "noun", test: "test1",
-          example: "Lack of sleep affects memory and concentration.",
-          collocations: "lose concentration, require concentration, concentration span",
-          wordFamily: "concentrate (v): I can't concentrate.<br>concentrated (adj): concentrated effort" },
-        { word: "well-being", ipa: "/ˌwelˈbiːɪŋ/", meaning: "sự khỏe mạnh, sự an lành", level: "B2", pos: "noun", test: "test1",
-          example: "Sleep deprivation has a profound impact on emotional well-being.",
-          collocations: "mental well-being, physical well-being, overall well-being",
-          wordFamily: "well (adj/adv): I feel well." },
-        { word: "nutrition", ipa: "/nuːˈtrɪʃn/", meaning: "dinh dưỡng", level: "B2", pos: "noun", test: "test1",
-          example: "Chia seeds are praised for their fiber, omega-3 fatty acids, and protein.",
-          collocations: "good nutrition, proper nutrition, nutritional value",
-          wordFamily: "nutritious (adj): a nutritious meal<br>nutritional (adj): nutritional information" },
-        { word: "antioxidant", ipa: "/ˌæntiˈɑːksɪdənt/", meaning: "chất chống oxy hóa", level: "C1", pos: "noun", test: "test1",
-          example: "Matcha is known for its high antioxidant content.",
-          collocations: "high antioxidant content, antioxidant-rich",
-          wordFamily: "oxidation (n): sự oxy hóa<br>oxidize (v): oxy hóa" },
-        { word: "exaggeration", ipa: "/ɪɡˌzædʒəˈreɪʃn/", meaning: "sự phóng đại", level: "B2", pos: "noun", test: "test1",
-          example: "Some claims about superfoods may be an exaggeration.",
-          collocations: "great exaggeration, obvious exaggeration",
-          wordFamily: "exaggerate (v): Don't exaggerate the truth.<br>exaggerated (adj): exaggerated claims" },
-        { word: "evidence", ipa: "/ˈevɪdəns/", meaning: "bằng chứng", level: "B2", pos: "noun", test: "test1",
-          example: "Scientific evidence supporting these claims is sometimes limited.",
-          collocations: "scientific evidence, strong evidence, lack of evidence",
-          wordFamily: "evident (adj): It is evident that...<br>evidently (adv): Evidently, he was wrong." },
-        { word: "variety", ipa: "/vəˈraɪəti/", meaning: "sự đa dạng", level: "B2", pos: "noun", test: "test1",
-          example: "Eating a variety of fruits, vegetables, whole grains, and lean proteins is essential.",
-          collocations: "a variety of, wide variety, variety show",
-          wordFamily: "vary (v): Opinions vary.<br>various (adj): various reasons" },
-        { word: "individual", ipa: "/ˌɪndɪˈvɪdʒuəl/", meaning: "cá nhân, riêng lẻ", level: "B2", pos: "noun", test: "test1",
-          example: "Individual dietary needs vary.",
-          collocations: "individual needs, individual differences, each individual",
-          wordFamily: "individually (adv): một cách riêng lẻ<br>individualism (n): chủ nghĩa cá nhân" },
-        { word: "allergy", ipa: "/ˈælərdʒi/", meaning: "dị ứng", level: "B2", pos: "noun", test: "test1",
-          example: "Someone with a specific health condition or allergy might need to avoid certain superfoods.",
-          collocations: "food allergy, allergic reaction, suffer from allergies",
-          wordFamily: "allergic (adj): I'm allergic to nuts.<br>allergen (n): chất gây dị ứng" },
+    // =========================================================================
+    // KHO TỪ VỰNG UNIT 9: HEALTH (LEVEL B2 - C1)
+    // Phân loại: 'word' | 'collocation' | 'phrasal'
+    // =========================================================================
+    const VOCAB_LIST = [
+        // ---------- 1. TỪ VỰNG ----------
+        { category: "word", word: "mental", ipa: "/ˈmentl/", meaning: "tinh thần, trí óc", example: "Mental health is just as important as physical health.", exampleVi: "Sức khỏe tinh thần cũng quan trọng như sức khỏe thể chất.", collocations: "mental health, mental illness, mental well-being", wordForms: [{ form: "mentally (adv)", ex: "He is mentally strong." }, { form: "mentality (n)", ex: "The competitive mentality" }] },
+        { category: "word", word: "struggle", ipa: "/ˈstrʌɡl/", meaning: "cuộc đấu tranh; vật lộn", example: "Many young people are quietly battling stress and fear inside.", exampleVi: "Nhiều người trẻ đang âm thầm vật lộn với căng thẳng và nỗi sợ hãi bên trong.", collocations: "struggle with stress, struggle against difficulties, daily struggles", wordForms: [{ form: "struggling (adj)", ex: "struggling students" }] },
+        { category: "word", word: "depression", ipa: "/dɪˈpreʃn/", meaning: "bệnh trầm cảm, sự suy sụp", example: "Emotional issues like depression and anxiety are becoming prevalent in classrooms.", exampleVi: "Các vấn đề cảm xúc như trầm cảm và lo âu đang trở nên phổ biến trong lớp học.", collocations: "suffer from depression, clinical depression, deep depression", wordForms: [{ form: "depress (v)", ex: "The news depressed him." }, { form: "depressed (adj)", ex: "She felt depressed." }, { form: "depressing (adj)", ex: "a depressing situation" }] },
+        { category: "word", word: "anxiety", ipa: "/æŋˈzaɪəti/", meaning: "sự lo âu, lo lắng", example: "Anxiety is becoming more common among students.", exampleVi: "Sự lo âu đang trở nên phổ biến hơn trong học sinh.", collocations: "suffer from anxiety, anxiety disorder, cause anxiety", wordForms: [{ form: "anxious (adj)", ex: "I feel anxious about the exam." }, { form: "anxiously (adv)", ex: "He waited anxiously." }] },
+        { category: "word", word: "prevalence", ipa: "/ˈprevələns/", meaning: "sự phổ biến", example: "The prevalence of anxiety among teenagers is alarming.", exampleVi: "Sự phổ biến của chứng lo âu ở thanh thiếu niên thật đáng báo động.", collocations: "high prevalence, prevalence rate, prevalence among", wordForms: [{ form: "prevalent (adj)", ex: "prevalent in schools" }, { form: "prevail (v)", ex: "This custom still prevails." }] },
+        { category: "word", word: "academic", ipa: "/ˌækəˈdemɪk/", meaning: "học thuật, học tập", example: "Academic and social expectations often put pressure on them.", exampleVi: "Những kỳ vọng về học tập và xã hội thường tạo áp lực lên họ.", collocations: "academic performance, academic pressure, academic year", wordForms: [{ form: "academy (n)", ex: "military academy" }, { form: "academically (adv)", ex: "academically successful" }] },
+        { category: "word", word: "expectation", ipa: "/ˌekspekˈteɪʃn/", meaning: "sự kỳ vọng, mong đợi", example: "Academic and social expectations often put pressure on them.", exampleVi: "Những kỳ vọng về học tập và xã hội thường tạo áp lực lên họ.", collocations: "meet expectations, high expectations, beyond expectations", wordForms: [{ form: "expect (v)", ex: "I expect good results." }, { form: "expected (adj)", ex: "the expected outcome" }] },
+        { category: "word", word: "pressure", ipa: "/ˈpreʃər/", meaning: "áp lực", example: "Academic and social expectations often put pressure on them.", exampleVi: "Những kỳ vọng về học tập và xã hội thường tạo áp lực lên họ.", collocations: "put pressure on, under pressure, peer pressure", wordForms: [{ form: "press (v)", ex: "Don't press him too hard." }, { form: "pressurized (adj)", ex: "a pressurized environment" }] },
+        { category: "word", word: "support", ipa: "/səˈpɔːrt/", meaning: "sự hỗ trợ, ủng hộ", example: "What they truly need is a trusting support system.", exampleVi: "Điều họ thực sự cần là một hệ thống hỗ trợ đáng tin cậy.", collocations: "support system, offer support, emotional support", wordForms: [{ form: "supportive (adj)", ex: "a supportive family" }, { form: "supporter (n)", ex: "a strong supporter" }] },
+        { category: "word", word: "guidance", ipa: "/ˈɡaɪdns/", meaning: "sự hướng dẫn, chỉ dẫn", example: "We need to take action - listen more, offer guidance.", exampleVi: "Chúng ta cần hành động - lắng nghe nhiều hơn và đưa ra sự hướng dẫn.", collocations: "offer guidance, seek guidance, parental guidance", wordForms: [{ form: "guide (v/n)", ex: "He guided me through the process." }, { form: "guided (adj)", ex: "a guided tour" }] },
+        { category: "word", word: "stress", ipa: "/stres/", meaning: "căng thẳng, áp lực", example: "People who are under constant stress are more susceptible to physical illnesses.", exampleVi: "Những người thường xuyên căng thẳng dễ mắc các bệnh thể chất hơn.", collocations: "under stress, constant stress, stress management", wordForms: [{ form: "stressful (adj)", ex: "a stressful job" }, { form: "stressed (adj)", ex: "I feel stressed out." }] },
+        { category: "word", word: "consequence", ipa: "/ˈkɑːnsəkwens/", meaning: "hậu quả", example: "The consequences of long-term stress can harm both mental and physical health.", exampleVi: "Hậu quả của căng thẳng kéo dài có thể gây hại cho cả sức khỏe tinh thần và thể chất.", collocations: "serious consequences, as a consequence, long-term consequences", wordForms: [{ form: "consequent (adj)", ex: "the consequent problems" }, { form: "consequently (adv)", ex: "Consequently, he failed." }] },
+        { category: "word", word: "relaxation", ipa: "/ˌriːlækˈseɪʃn/", meaning: "sự thư giãn", example: "Guided relaxation helps the brain and body relax.", exampleVi: "Thư giãn có hướng dẫn giúp não bộ và cơ thể được nghỉ ngơi.", collocations: "relaxation techniques, deep relaxation, relaxation exercise", wordForms: [{ form: "relax (v)", ex: "I relax by listening to music." }, { form: "relaxed (adj)", ex: "She felt relaxed." }, { form: "relaxing (adj)", ex: "a relaxing activity" }] },
+        { category: "word", word: "deprivation", ipa: "/ˌdeprɪˈveɪʃn/", meaning: "sự tước đoạt, thiếu thốn", example: "Sleep deprivation has become an increasingly common issue among teenagers.", exampleVi: "Thiếu ngủ đang trở thành vấn đề ngày càng phổ biến ở thanh thiếu niên.", collocations: "sleep deprivation, chronic deprivation, effects of deprivation", wordForms: [{ form: "deprive (v)", ex: "He was deprived of sleep." }, { form: "deprived (adj)", ex: "a deprived childhood" }] },
+        { category: "word", word: "concentration", ipa: "/ˌkɑːnsnˈtreɪʃn/", meaning: "sự tập trung", example: "Lack of sleep affects memory and concentration.", exampleVi: "Thiếu ngủ ảnh hưởng đến trí nhớ và sự tập trung.", collocations: "lose concentration, require concentration, concentration span", wordForms: [{ form: "concentrate (v)", ex: "I can't concentrate." }, { form: "concentrated (adj)", ex: "concentrated effort" }] },
+        { category: "word", word: "well-being", ipa: "/ˌwelˈbiːɪŋ/", meaning: "sự khỏe mạnh, sự an lành", example: "Sleep deprivation has a profound impact on emotional well-being.", exampleVi: "Thiếu ngủ có tác động sâu sắc đến sức khỏe cảm xúc.", collocations: "mental well-being, physical well-being, overall well-being", wordForms: [{ form: "well (adj/adv)", ex: "I feel well." }] },
+        { category: "word", word: "nutrition", ipa: "/nuːˈtrɪʃn/", meaning: "dinh dưỡng", example: "Chia seeds are praised for their fiber, omega-3 fatty acids, and protein.", exampleVi: "Hạt chia được ca ngợi nhờ hàm lượng chất xơ, axit béo omega-3 và protein.", collocations: "good nutrition, proper nutrition, nutritional value", wordForms: [{ form: "nutritious (adj)", ex: "a nutritious meal" }, { form: "nutritional (adj)", ex: "nutritional information" }] },
+        { category: "word", word: "antioxidant", ipa: "/ˌæntiˈɑːksɪdənt/", meaning: "chất chống oxy hóa", example: "Matcha is known for its high antioxidant content.", exampleVi: "Matcha nổi tiếng với hàm lượng chất chống oxy hóa cao.", collocations: "high antioxidant content, antioxidant-rich", wordForms: [{ form: "oxidation (n)", ex: "sự oxy hóa" }, { form: "oxidize (v)", ex: "oxy hóa" }] },
+        { category: "word", word: "exaggeration", ipa: "/ɪɡˌzædʒəˈreɪʃn/", meaning: "sự phóng đại", example: "Some claims about superfoods may be an exaggeration.", exampleVi: "Một số tuyên bố về siêu thực phẩm có thể bị phóng đại.", collocations: "great exaggeration, obvious exaggeration", wordForms: [{ form: "exaggerate (v)", ex: "Don't exaggerate the truth." }, { form: "exaggerated (adj)", ex: "exaggerated claims" }] },
+        { category: "word", word: "evidence", ipa: "/ˈevɪdəns/", meaning: "bằng chứng", example: "Scientific evidence supporting these claims is sometimes limited.", exampleVi: "Bằng chứng khoa học ủng hộ những tuyên bố này đôi khi còn hạn chế.", collocations: "scientific evidence, strong evidence, lack of evidence", wordForms: [{ form: "evident (adj)", ex: "It is evident that..." }, { form: "evidently (adv)", ex: "Evidently, he was wrong." }] },
+        { category: "word", word: "variety", ipa: "/vəˈraɪəti/", meaning: "sự đa dạng", example: "Eating a variety of fruits, vegetables, whole grains, and lean proteins is essential.", exampleVi: "Ăn đa dạng trái cây, rau củ, ngũ cốc nguyên hạt và đạm nạc là rất thiết yếu.", collocations: "a variety of, wide variety, variety show", wordForms: [{ form: "vary (v)", ex: "Opinions vary." }, { form: "various (adj)", ex: "various reasons" }] },
+        { category: "word", word: "individual", ipa: "/ˌɪndɪˈvɪdʒuəl/", meaning: "cá nhân, riêng lẻ", example: "Individual dietary needs vary.", exampleVi: "Nhu cầu dinh dưỡng của từng cá nhân là khác nhau.", collocations: "individual needs, individual differences, each individual", wordForms: [{ form: "individually (adv)", ex: "một cách riêng lẻ" }, { form: "individualism (n)", ex: "chủ nghĩa cá nhân" }] },
+        { category: "word", word: "allergy", ipa: "/ˈælərdʒi/", meaning: "dị ứng", example: "Someone with a specific health condition or allergy might need to avoid certain superfoods.", exampleVi: "Người có tình trạng sức khỏe đặc biệt hoặc dị ứng có thể cần tránh một số siêu thực phẩm.", collocations: "food allergy, allergic reaction, suffer from allergies", wordForms: [{ form: "allergic (adj)", ex: "I'm allergic to nuts." }, { form: "allergen (n)", ex: "chất gây dị ứng" }] },
+        { category: "word", word: "manage", ipa: "/ˈmænɪdʒ/", meaning: "quản lý, xoay xở", example: "Schools should teach students ways to manage stress.", exampleVi: "Nhà trường nên dạy học sinh cách quản lý căng thẳng.", collocations: "manage stress, manage time, manage to do", wordForms: [{ form: "management (n)", ex: "stress management" }, { form: "manager (n)", ex: "người quản lý" }, { form: "manageable (adj)", ex: "a manageable task" }] },
+        { category: "word", word: "impair", ipa: "/ɪmˈper/", meaning: "làm suy yếu, làm hỏng", example: "Sleep deprivation can impair judgment and reaction times.", exampleVi: "Thiếu ngủ có thể làm suy giảm khả năng phán đoán và tốc độ phản xạ.", collocations: "impair judgment, impair memory, impaired vision", wordForms: [{ form: "impairment (n)", ex: "visual impairment" }, { form: "impaired (adj)", ex: "hearing impaired" }] },
+        { category: "word", word: "exaggerate", ipa: "/ɪɡˈzædʒəreɪt/", meaning: "phóng đại, thổi phồng", example: "Some claims about superfoods may be exaggerated.", exampleVi: "Một số tuyên bố về siêu thực phẩm có thể bị thổi phồng.", collocations: "greatly exaggerated, exaggerate the truth", wordForms: [{ form: "exaggeration (n)", ex: "It's not an exaggeration." }, { form: "exaggerated (adj)", ex: "exaggerated claims" }] },
+        { category: "word", word: "prevalent", ipa: "/ˈprevələnt/", meaning: "phổ biến, thịnh hành", example: "Emotional issues like depression and anxiety are becoming prevalent in classrooms everywhere.", exampleVi: "Các vấn đề cảm xúc như trầm cảm và lo âu đang trở nên phổ biến trong lớp học khắp nơi.", collocations: "become prevalent, highly prevalent, prevalent among", wordForms: [{ form: "prevalence (n)", ex: "the prevalence of anxiety" }, { form: "prevail (v)", ex: "This custom still prevails." }] },
+        { category: "word", word: "susceptible", ipa: "/səˈseptəbl/", meaning: "dễ bị (ảnh hưởng, mắc bệnh)", example: "People who are under constant stress are more susceptible to physical illnesses.", exampleVi: "Những người chịu căng thẳng liên tục dễ mắc bệnh thể chất hơn.", collocations: "susceptible to illness, highly susceptible, susceptible to influence", wordForms: [{ form: "susceptibility (n)", ex: "susceptibility to disease" }] },
+        { category: "word", word: "immune", ipa: "/ɪˈmjuːn/", meaning: "miễn dịch", example: "Weaker immune systems are a consequence of long-term stress.", exampleVi: "Hệ miễn dịch suy yếu là hậu quả của căng thẳng kéo dài.", collocations: "immune system, immune response, immune to", wordForms: [{ form: "immunity (n)", ex: "natural immunity" }, { form: "immunize (v)", ex: "Children are immunized." }] },
+        { category: "word", word: "cognitive", ipa: "/ˈkɑːɡnətɪv/", meaning: "nhận thức", example: "Sleep deprivation has a profound impact on cognitive abilities.", exampleVi: "Thiếu ngủ tác động sâu sắc đến năng lực nhận thức.", collocations: "cognitive abilities, cognitive development, cognitive function", wordForms: [{ form: "cognition (n)", ex: "nhận thức" }, { form: "cognitively (adv)", ex: "về mặt nhận thức" }] },
+        { category: "word", word: "inadequate", ipa: "/ɪnˈædɪkwət/", meaning: "không đủ, thiếu", example: "The consequences of inadequate sleep can lead to higher levels of stress.", exampleVi: "Hậu quả của việc ngủ không đủ giấc có thể làm tăng mức độ căng thẳng.", collocations: "inadequate sleep, inadequate nutrition, inadequate support", wordForms: [{ form: "inadequacy (n)", ex: "feelings of inadequacy" }, { form: "inadequately (adv)", ex: "một cách không đủ" }] },
+        { category: "word", word: "essential", ipa: "/ɪˈsenʃl/", meaning: "thiết yếu, cần thiết", example: "Eating a variety of fruits and vegetables is essential for overall health.", exampleVi: "Ăn đa dạng trái cây và rau củ là thiết yếu cho sức khỏe tổng thể.", collocations: "essential for, essential nutrients, absolutely essential", wordForms: [{ form: "essence (n)", ex: "the essence of" }, { form: "essentially (adv)", ex: "về bản chất" }] },
+        { category: "word", word: "affordable", ipa: "/əˈfɔːrdəbl/", meaning: "có thể chi trả được, giá phải chăng", example: "Superfoods can be expensive, and there are often more affordable options.", exampleVi: "Siêu thực phẩm có thể đắt đỏ và thường có những lựa chọn hợp túi tiền hơn.", collocations: "affordable price, affordable housing", wordForms: [{ form: "afford (v)", ex: "I can't afford it." }, { form: "affordability (n)", ex: "tính phải chăng" }] },
+        { category: "word", word: "suitable", ipa: "/ˈsuːtəbl/", meaning: "phù hợp", example: "What works well for one person may not be suitable for another.", exampleVi: "Điều hiệu quả với người này có thể không phù hợp với người khác.", collocations: "suitable for, highly suitable, suitable choice", wordForms: [{ form: "suit (v)", ex: "This color suits you." }, { form: "suitability (n)", ex: "tính phù hợp" }] },
+        { category: "word", word: "detox", ipa: "/ˈdiːtɑːks/", meaning: "sự cai nghiện, giải độc", example: "A digital detox gives the brain time to rest and reset.", exampleVi: "Cai nghiện kỹ thuật số giúp não có thời gian nghỉ ngơi và làm mới.", collocations: "digital detox, detox program, detox diet", wordForms: [{ form: "detoxify (v)", ex: "giải độc" }] },
+        { category: "word", word: "strain", ipa: "/streɪn/", meaning: "sự căng thẳng, sự mỏi (mắt)", example: "Students staying online for hours often experience sleep problems, eye strain, and low energy.", exampleVi: "Học sinh dùng mạng hàng giờ thường gặp vấn đề giấc ngủ, mỏi mắt và thiếu năng lượng.", collocations: "eye strain, muscle strain, mental strain", wordForms: [{ form: "strain (v)", ex: "Reading in dim light strains your eyes." }, { form: "strained (adj)", ex: "a strained relationship" }] },
+        { category: "word", word: "addiction", ipa: "/əˈdɪkʃn/", meaning: "sự nghiện", example: "Many young people today are addicted to social media without realizing its impact.", exampleVi: "Nhiều người trẻ hiện nay nghiện mạng xã hội mà không nhận ra tác động của nó.", collocations: "addiction to, social media addiction, drug addiction", wordForms: [{ form: "addict (v/n)", ex: "He is a social media addict." }, { form: "addicted (adj)", ex: "addicted to social media" }, { form: "addictive (adj)", ex: "Social media is addictive." }] },
+        { category: "word", word: "impact", ipa: "/ˈɪmpækt/", meaning: "tác động, ảnh hưởng", example: "Many young people are addicted to social media without realizing its impact.", exampleVi: "Nhiều người trẻ nghiện mạng xã hội mà không nhận ra tác động của nó.", collocations: "impact on, have an impact, significant impact", wordForms: [{ form: "impact (v)", ex: "The decision will impact many people." }] },
+        { category: "word", word: "obesity", ipa: "/oʊˈbiːsəti/", meaning: "bệnh béo phì", example: "The obesity rate among teenagers has gone up because fast food is cheap and easy to buy.", exampleVi: "Tỷ lệ béo phì ở thanh thiếu niên tăng lên vì đồ ăn nhanh rẻ và dễ mua.", collocations: "obesity rate, childhood obesity, obesity epidemic", wordForms: [{ form: "obese (adj)", ex: "obese patients" }] },
+        { category: "word", word: "diabetes", ipa: "/ˌdaɪəˈbiːtiːz/", meaning: "bệnh tiểu đường", example: "Fast meals can lead to diabetes, tiredness, and poor school performance.", exampleVi: "Bữa ăn nhanh có thể dẫn đến tiểu đường, mệt mỏi và học tập kém.", collocations: "type 2 diabetes, develop diabetes, diabetes risk", wordForms: [{ form: "diabetic (adj)", ex: "diabetic patients" }] },
+        { category: "word", word: "assessment", ipa: "/əˈsesmənt/", meaning: "sự đánh giá", example: "Families can do a weekly food assessment to check what they are eating.", exampleVi: "Các gia đình có thể đánh giá thực phẩm hàng tuần để kiểm tra chế độ ăn.", collocations: "health assessment, risk assessment, ongoing assessment", wordForms: [{ form: "assess (v)", ex: "assess the situation" }, { form: "assessor (n)", ex: "người đánh giá" }] },
+        { category: "word", word: "screening", ipa: "/ˈskriːnɪŋ/", meaning: "sự sàng lọc, kiểm tra", example: "Regular check-ups, health screenings, and vaccinations are essential.", exampleVi: "Khám định kỳ, tầm soát sức khỏe và tiêm chủng là rất thiết yếu.", collocations: "health screening, cancer screening, screening test", wordForms: [{ form: "screen (v)", ex: "screen for diseases" }] },
+        { category: "word", word: "vaccination", ipa: "/ˌvæksɪˈneɪʃn/", meaning: "sự tiêm chủng, vắc-xin", example: "Regular check-ups, health screenings, and vaccinations are essential.", exampleVi: "Khám định kỳ, tầm soát sức khỏe và tiêm chủng là rất thiết yếu.", collocations: "get a vaccination, vaccination program, childhood vaccination", wordForms: [{ form: "vaccine (n)", ex: "flu vaccine" }, { form: "vaccinate (v)", ex: "vaccinate children" }] },
+        { category: "word", word: "detection", ipa: "/dɪˈtekʃn/", meaning: "sự phát hiện", example: "Early detection is key to effective treatment.", exampleVi: "Phát hiện sớm là chìa khóa giúp điều trị hiệu quả.", collocations: "early detection, disease detection, detection rate", wordForms: [{ form: "detect (v)", ex: "detect the disease" }, { form: "detective (n)", ex: "thám tử" }] },
+        { category: "word", word: "treatment", ipa: "/ˈtriːtmənt/", meaning: "sự điều trị", example: "Early detection is key to effective treatment.", exampleVi: "Phát hiện sớm là chìa khóa giúp điều trị hiệu quả.", collocations: "effective treatment, medical treatment, treatment options", wordForms: [{ form: "treat (v)", ex: "treat the patient" }, { form: "treatable (adj)", ex: "có thể chữa trị được" }] },
+        { category: "word", word: "burden", ipa: "/ˈbɜːrdn/", meaning: "gánh nặng", example: "Preventive measures reduce the burden of expensive treatments.", exampleVi: "Các biện pháp phòng ngừa giúp giảm gánh nặng chi phí điều trị đắt đỏ.", collocations: "burden of disease, financial burden, reduce the burden", wordForms: [{ form: "burden (v)", ex: "Don't burden yourself." }, { form: "burdensome (adj)", ex: "nặng nề" }] },
+        { category: "word", word: "misinformation", ipa: "/ˌmɪsɪnfərˈmeɪʃn/", meaning: "thông tin sai lệch", example: "One major issue is the spread of misinformation.", exampleVi: "Một vấn đề lớn là sự lan truyền của thông tin sai lệch.", collocations: "spread misinformation, health misinformation", wordForms: [{ form: "misinform (v)", ex: "They misinformed the public." }, { form: "informed (adj)", ex: "có hiểu biết" }] },
+        { category: "word", word: "supplement", ipa: "/ˈsʌplɪmənt/", meaning: "thực phẩm bổ sung, chất bổ sung", example: "Many users post miracle weight-loss supplements.", exampleVi: "Nhiều người dùng đăng tải các loại thực phẩm giảm cân thần kỳ.", collocations: "dietary supplement, vitamin supplement, weight-loss supplement", wordForms: [{ form: "supplement (v)", ex: "supplement your diet" }] },
+        { category: "word", word: "exposure", ipa: "/ɪkˈspoʊʒər/", meaning: "sự tiếp xúc", example: "Constant exposure to idealized images can lower self-esteem.", exampleVi: "Tiếp xúc liên tục với hình ảnh lý tưởng hóa có thể làm giảm lòng tự trọng.", collocations: "exposure to, prolonged exposure, media exposure", wordForms: [{ form: "expose (v)", ex: "expose to the sun" }, { form: "exposed (adj)", ex: "bị phơi nhiễm" }] },
+        { category: "word", word: "self-esteem", ipa: "/ˌself ɪˈstiːm/", meaning: "lòng tự trọng, sự tự tôn", example: "Constant exposure to idealized images can lower self-esteem.", exampleVi: "Tiếp xúc liên tục với hình ảnh lý tưởng hóa có thể làm giảm lòng tự trọng.", collocations: "low self-esteem, boost self-esteem, self-esteem issues", wordForms: [{ form: "esteem (v/n)", ex: "quý trọng, sự tôn trọng" }] },
+        { category: "word", word: "lifestyle", ipa: "/ˈlaɪfstaɪl/", meaning: "lối sống", example: "Simple lifestyle changes can prevent most long-term diseases.", exampleVi: "Những thay đổi nhỏ trong lối sống có thể ngăn ngừa hầu hết các bệnh mãn tính.", collocations: "healthy lifestyle, lifestyle changes, sedentary lifestyle", wordForms: [] },
+        { category: "word", word: "investment", ipa: "/ɪnˈvestmənt/", meaning: "sự đầu tư", example: "Investing in our daily habits is as important as regular medical visits.", exampleVi: "Đầu tư vào thói quen hàng ngày cũng quan trọng như khám bệnh định kỳ.", collocations: "health investment, long-term investment, return on investment", wordForms: [{ form: "invest (v)", ex: "invest in health" }, { form: "investor (n)", ex: "nhà đầu tư" }] },
+        { category: "word", word: "unplug", ipa: "/ˌʌnˈplʌɡ/", meaning: "ngắt kết nối, rút phích cắm", example: "Time to unplug for a healthier life.", exampleVi: "Đã đến lúc ngắt kết nối để có cuộc sống lành mạnh hơn.", collocations: "unplug from technology, unplug the device", wordForms: [{ form: "plugged (adj)", ex: "được kết nối" }] },
+        { category: "word", word: "reset", ipa: "/ˌriːˈset/", meaning: "thiết lập lại, làm mới", example: "A digital detox gives the brain time to rest and reset.", exampleVi: "Cai nghiện kỹ thuật số giúp não bộ nghỉ ngơi và làm mới.", collocations: "reset the system, reset your mind", wordForms: [{ form: "reset (n)", ex: "sự thiết lập lại" }] },
+        { category: "word", word: "commit", ipa: "/kəˈmɪt/", meaning: "cam kết", example: "We should commit to taking digital breaks.", exampleVi: "Chúng ta nên cam kết dành thời gian tạm nghỉ dùng thiết bị số.", collocations: "commit to, commit yourself to", wordForms: [{ form: "commitment (n)", ex: "make a commitment" }, { form: "committed (adj)", ex: "a committed teacher" }] },
+        { category: "word", word: "prevent", ipa: "/prɪˈvent/", meaning: "ngăn ngừa, phòng ngừa", example: "Preventive measures can save millions of lives each year.", exampleVi: "Các biện pháp phòng ngừa có thể cứu sống hàng triệu người mỗi năm.", collocations: "prevent diseases, prevent the spread", wordForms: [{ form: "prevention (n)", ex: "disease prevention" }, { form: "preventive (adj)", ex: "preventive healthcare" }, { form: "preventable (adj)", ex: "preventable diseases" }] },
+        { category: "word", word: "detect", ipa: "/dɪˈtekt/", meaning: "phát hiện", example: "Early detection allows doctors to identify health problems early.", exampleVi: "Phát hiện sớm cho phép bác sĩ xác định vấn đề sức khỏe sớm.", collocations: "detect the disease, detect early signs", wordForms: [{ form: "detection (n)", ex: "early detection" }, { form: "detectable (adj)", ex: "có thể phát hiện" }] },
+        { category: "word", word: "invest", ipa: "/ɪnˈvest/", meaning: "đầu tư", example: "Investing in our daily habits is as important as regular medical visits.", exampleVi: "Đầu tư vào thói quen hàng ngày cũng quan trọng như khám bệnh định kỳ.", collocations: "invest in, invest time/effort", wordForms: [{ form: "investment (n)", ex: "health investment" }, { form: "investor (n)", ex: "nhà đầu tư" }] },
+        { category: "word", word: "adopt", ipa: "/əˈdɑːpt/", meaning: "áp dụng, tiếp nhận", example: "Students are likely to adopt healthy habits throughout their lives.", exampleVi: "Học sinh có khả năng duy trì thói quen lành mạnh suốt đời.", collocations: "adopt a habit, adopt a lifestyle, adopt a strategy", wordForms: [{ form: "adoption (n)", ex: "sự áp dụng" }, { form: "adopted (adj)", ex: "được áp dụng" }] },
+        { category: "word", word: "verify", ipa: "/ˈverɪfaɪ/", meaning: "xác minh, kiểm chứng", example: "Follow credible sources and avoid relying on advice from unverified accounts.", exampleVi: "Hãy theo dõi các nguồn đáng tin cậy và tránh dựa vào lời khuyên từ tài khoản chưa xác minh.", collocations: "verify information, verify identity", wordForms: [{ form: "verification (n)", ex: "sự xác minh" }, { form: "verifiable (adj)", ex: "có thể xác minh" }, { form: "unverified (adj)", ex: "chưa được xác minh" }] },
+        { category: "word", word: "digital", ipa: "/ˈdɪdʒɪtl/", meaning: "kỹ thuật số", example: "A digital detox gives the brain time to rest and reset.", exampleVi: "Cai nghiện kỹ thuật số giúp não có thời gian nghỉ ngơi và làm mới.", collocations: "digital detox, digital device, digital media", wordForms: [{ form: "digitally (adv)", ex: "một cách kỹ thuật số" }] },
+        { category: "word", word: "preventive", ipa: "/prɪˈventɪv/", meaning: "phòng ngừa", example: "Preventive measures can save millions of lives each year.", exampleVi: "Các biện pháp phòng ngừa có thể cứu sống hàng triệu người mỗi năm.", collocations: "preventive healthcare, preventive measure, preventive medicine", wordForms: [{ form: "prevent (v)", ex: "prevent diseases" }, { form: "prevention (n)", ex: "disease prevention" }, { form: "preventable (adj)", ex: "có thể ngăn ngừa được" }] },
+        { category: "word", word: "vital", ipa: "/ˈvaɪtl/", meaning: "thiết yếu, sống còn", example: "A balanced diet, proper sleep, regular physical activity, and stress management are all vital for staying healthy.", exampleVi: "Chế độ ăn cân bằng, ngủ đủ giấc, vận động thường xuyên và quản lý căng thẳng đều thiết yếu cho sức khỏe.", collocations: "vital for, vital role, vital importance", wordForms: [{ form: "vitality (n)", ex: "sức sống" }, { form: "vitally (adv)", ex: "một cách thiết yếu" }] },
+        { category: "word", word: "idealized", ipa: "/aɪˈdiːəlaɪzd/", meaning: "được lý tưởng hóa", example: "Constant exposure to idealized images can create unrealistic beauty standards.", exampleVi: "Tiếp xúc liên tục với hình ảnh lý tưởng hóa có thể tạo ra tiêu chuẩn sắc đẹp phi thực tế.", collocations: "idealized image, idealized version", wordForms: [{ form: "ideal (adj/n)", ex: "lý tưởng" }, { form: "idealize (v)", ex: "lý tưởng hóa" }] },
+        { category: "word", word: "unrealistic", ipa: "/ˌʌnriːəˈlɪstɪk/", meaning: "không thực tế", example: "Idealized images can create unrealistic beauty standards.", exampleVi: "Hình ảnh lý tưởng hóa có thể tạo ra tiêu chuẩn sắc đẹp không thực tế.", collocations: "unrealistic expectations, unrealistic goals", wordForms: [{ form: "realistic (adj)", ex: "thực tế" }, { form: "reality (n)", ex: "thực tế" }] },
+        { category: "word", word: "attainable", ipa: "/əˈteɪnəbl/", meaning: "có thể đạt được", example: "This body type is not healthy or attainable for everyone.", exampleVi: "Vóc dáng này không lành mạnh hay có thể đạt được đối với tất cả mọi người.", collocations: "easily attainable, realistically attainable", wordForms: [{ form: "attain (v)", ex: "attain success" }, { form: "attainment (n)", ex: "sự đạt được" }] },
+        { category: "word", word: "discerning", ipa: "/dɪˈsɜːrnɪŋ/", meaning: "sáng suốt, có khả năng phán đoán", example: "It is important for users to be discerning and critical about the information they encounter.", exampleVi: "Người dùng cần sáng suốt và có tư duy phản biện trước thông tin họ tiếp nhận.", collocations: "discerning eye, discerning consumer", wordForms: [{ form: "discern (v)", ex: "discern the difference" }, { form: "discernment (n)", ex: "sự sáng suốt" }] },
+        { category: "word", word: "critical", ipa: "/ˈkrɪtɪkl/", meaning: "phê phán, có tính chất phân tích", example: "Users need to be discerning and critical about the information they encounter.", exampleVi: "Người dùng cần sáng suốt và có tính phân tích trước thông tin họ gặp.", collocations: "critical thinking, critical analysis", wordForms: [{ form: "criticize (v)", ex: "chỉ trích, phê bình" }, { form: "criticism (n)", ex: "sự chỉ trích" }] },
+        { category: "word", word: "credible", ipa: "/ˈkredəbl/", meaning: "đáng tin cậy", example: "It is essential to follow credible sources.", exampleVi: "Việc theo dõi các nguồn đáng tin cậy là vô cùng cần thiết.", collocations: "credible source, credible evidence", wordForms: [{ form: "credibility (n)", ex: "credibility of the source" }, { form: "credibly (adv)", ex: "một cách đáng tin cậy" }] },
+        { category: "word", word: "unverified", ipa: "/ˌʌnˈverɪfaɪd/", meaning: "chưa được xác minh", example: "Avoid relying on random advice from unverified accounts.", exampleVi: "Tránh dựa vào lời khuyên ngẫu nhiên từ các tài khoản chưa được xác minh.", collocations: "unverified information, unverified account", wordForms: [{ form: "verify (v)", ex: "verify the information" }, { form: "verification (n)", ex: "sự xác minh" }, { form: "verified (adj)", ex: "đã được xác minh" }] },
+        { category: "word", word: "balanced", ipa: "/ˈbælənst/", meaning: "cân bằng", example: "A balanced diet, proper sleep, and regular physical activity are vital for staying healthy.", exampleVi: "Chế độ ăn cân bằng, ngủ đủ giấc và vận động thường xuyên là thiết yếu để khỏe mạnh.", collocations: "balanced diet, balanced lifestyle", wordForms: [{ form: "balance (n/v)", ex: "maintain balance" }, { form: "imbalance (n)", ex: "sự mất cân bằng" }] },
 
-        // ---- VERBS (4) ----
-        { word: "manage", ipa: "/ˈmænɪdʒ/", meaning: "quản lý, xoay xở", level: "B2", pos: "verb", test: "test1",
-          example: "Schools should teach students ways to manage stress.",
-          collocations: "manage stress, manage time, manage to do",
-          wordFamily: "management (n): stress management<br>manager (n): người quản lý<br>manageable (adj): a manageable task" },
-        { word: "impair", ipa: "/ɪmˈper/", meaning: "làm suy yếu, làm hỏng", level: "C1", pos: "verb", test: "test1",
-          example: "Sleep deprivation can impair judgment and reaction times.",
-          collocations: "impair judgment, impair memory, impaired vision",
-          wordFamily: "impairment (n): visual impairment<br>impaired (adj): hearing impaired" },
-        { word: "exaggerate", ipa: "/ɪɡˈzædʒəreɪt/", meaning: "phóng đại, thổi phồng", level: "B2", pos: "verb", test: "test1",
-          example: "Some claims about superfoods may be exaggerated.",
-          collocations: "greatly exaggerated, exaggerate the truth",
-          wordFamily: "exaggeration (n): It's not an exaggeration.<br>exaggerated (adj): exaggerated claims" },
-
-        // ---- ADJECTIVES (8) ----
-        { word: "prevalent", ipa: "/ˈprevələnt/", meaning: "phổ biến, thịnh hành", level: "B2", pos: "adj", test: "test1",
-          example: "Emotional issues like depression and anxiety are becoming prevalent in classrooms everywhere.",
-          collocations: "become prevalent, highly prevalent, prevalent among",
-          wordFamily: "prevalence (n): the prevalence of anxiety<br>prevail (v): This custom still prevails." },
-        { word: "susceptible", ipa: "/səˈseptəbl/", meaning: "dễ bị (ảnh hưởng, mắc bệnh)", level: "C1", pos: "adj", test: "test1",
-          example: "People who are under constant stress are more susceptible to physical illnesses.",
-          collocations: "susceptible to illness, highly susceptible, susceptible to influence",
-          wordFamily: "susceptibility (n): susceptibility to disease" },
-        { word: "immune", ipa: "/ɪˈmjuːn/", meaning: "miễn dịch", level: "B2", pos: "adj", test: "test1",
-          example: "Weaker immune systems are a consequence of long-term stress.",
-          collocations: "immune system, immune response, immune to",
-          wordFamily: "immunity (n): natural immunity<br>immunize (v): Children are immunized." },
-        { word: "cognitive", ipa: "/ˈkɑːɡnətɪv/", meaning: "nhận thức", level: "B2", pos: "adj", test: "test1",
-          example: "Sleep deprivation has a profound impact on cognitive abilities.",
-          collocations: "cognitive abilities, cognitive development, cognitive function",
-          wordFamily: "cognition (n): nhận thức<br>cognitively (adv): về mặt nhận thức" },
-        { word: "inadequate", ipa: "/ɪnˈædɪkwət/", meaning: "không đủ, thiếu", level: "B2", pos: "adj", test: "test1",
-          example: "The consequences of inadequate sleep can lead to higher levels of stress.",
-          collocations: "inadequate sleep, inadequate nutrition, inadequate support",
-          wordFamily: "inadequacy (n): feelings of inadequacy<br>inadequately (adv): một cách không đủ" },
-        { word: "essential", ipa: "/ɪˈsenʃl/", meaning: "thiết yếu, cần thiết", level: "B2", pos: "adj", test: "test1",
-          example: "Eating a variety of fruits and vegetables is essential for overall health.",
-          collocations: "essential for, essential nutrients, absolutely essential",
-          wordFamily: "essence (n): the essence of<br>essentially (adv): về bản chất" },
-        { word: "affordable", ipa: "/əˈfɔːrdəbl/", meaning: "có thể chi trả được, giá phải chăng", level: "B2", pos: "adj", test: "test1",
-          example: "Superfoods can be expensive, and there are often more affordable options.",
-          collocations: "affordable price, affordable housing",
-          wordFamily: "afford (v): I can't afford it.<br>affordability (n): tính phải chăng" },
-        { word: "suitable", ipa: "/ˈsuːtəbl/", meaning: "phù hợp", level: "B2", pos: "adj", test: "test1",
-          example: "What works well for one person may not be suitable for another.",
-          collocations: "suitable for, highly suitable, suitable choice",
-          wordFamily: "suit (v): This color suits you.<br>suitability (n): tính phù hợp" },
-
-        // ===================== TEST 02 =====================
-        // ---- NOUNS (18) ----
-        { word: "detox", ipa: "/ˈdiːtɑːks/", meaning: "sự cai nghiện, giải độc", level: "C1", pos: "noun", test: "test2",
-          example: "A digital detox gives the brain time to rest and reset.",
-          collocations: "digital detox, detox program, detox diet",
-          wordFamily: "detoxify (v): giải độc" },
-        { word: "strain", ipa: "/streɪn/", meaning: "sự căng thẳng, sự mỏi (mắt)", level: "B2", pos: "noun", test: "test2",
-          example: "Students staying online for hours often experience sleep problems, eye strain, and low energy.",
-          collocations: "eye strain, muscle strain, mental strain",
-          wordFamily: "strain (v): Reading in dim light strains your eyes.<br>strained (adj): a strained relationship" },
-        { word: "addiction", ipa: "/əˈdɪkʃn/", meaning: "sự nghiện", level: "B2", pos: "noun", test: "test2",
-          example: "Many young people today are addicted to social media without realizing its impact.",
-          collocations: "addiction to, social media addiction, drug addiction",
-          wordFamily: "addict (v/n): He is a social media addict.<br>addicted (adj): addicted to social media<br>addictive (adj): Social media is addictive." },
-        { word: "impact", ipa: "/ˈɪmpækt/", meaning: "tác động, ảnh hưởng", level: "B2", pos: "noun", test: "test2",
-          example: "Many young people are addicted to social media without realizing its impact.",
-          collocations: "impact on, have an impact, significant impact",
-          wordFamily: "impact (v): The decision will impact many people." },
-        { word: "obesity", ipa: "/oʊˈbiːsəti/", meaning: "bệnh béo phì", level: "B2", pos: "noun", test: "test2",
-          example: "The obesity rate among teenagers has gone up because fast food is cheap and easy to buy.",
-          collocations: "obesity rate, childhood obesity, obesity epidemic",
-          wordFamily: "obese (adj): obese patients" },
-        { word: "diabetes", ipa: "/ˌdaɪəˈbiːtiːz/", meaning: "bệnh tiểu đường", level: "B2", pos: "noun", test: "test2",
-          example: "Fast meals can lead to diabetes, tiredness, and poor school performance.",
-          collocations: "type 2 diabetes, develop diabetes, diabetes risk",
-          wordFamily: "diabetic (adj): diabetic patients" },
-        { word: "assessment", ipa: "/əˈsesmənt/", meaning: "sự đánh giá", level: "B2", pos: "noun", test: "test2",
-          example: "Families can do a weekly food assessment to check what they are eating.",
-          collocations: "health assessment, risk assessment, ongoing assessment",
-          wordFamily: "assess (v): assess the situation<br>assessor (n): người đánh giá" },
-        { word: "screening", ipa: "/ˈskriːnɪŋ/", meaning: "sự sàng lọc, kiểm tra", level: "B2", pos: "noun", test: "test2",
-          example: "Regular check-ups, health screenings, and vaccinations are essential.",
-          collocations: "health screening, cancer screening, screening test",
-          wordFamily: "screen (v): screen for diseases" },
-        { word: "vaccination", ipa: "/ˌvæksɪˈneɪʃn/", meaning: "sự tiêm chủng, vắc-xin", level: "B2", pos: "noun", test: "test2",
-          example: "Regular check-ups, health screenings, and vaccinations are essential.",
-          collocations: "get a vaccination, vaccination program, childhood vaccination",
-          wordFamily: "vaccine (n): flu vaccine<br>vaccinate (v): vaccinate children" },
-        { word: "detection", ipa: "/dɪˈtekʃn/", meaning: "sự phát hiện", level: "B2", pos: "noun", test: "test2",
-          example: "Early detection is key to effective treatment.",
-          collocations: "early detection, disease detection, detection rate",
-          wordFamily: "detect (v): detect the disease<br>detective (n): thám tử" },
-        { word: "treatment", ipa: "/ˈtriːtmənt/", meaning: "sự điều trị", level: "B2", pos: "noun", test: "test2",
-          example: "Early detection is key to effective treatment.",
-          collocations: "effective treatment, medical treatment, treatment options",
-          wordFamily: "treat (v): treat the patient<br>treatable (adj): có thể chữa trị được" },
-        { word: "burden", ipa: "/ˈbɜːrdn/", meaning: "gánh nặng", level: "B2", pos: "noun", test: "test2",
-          example: "Preventive measures reduce the burden of expensive treatments.",
-          collocations: "burden of disease, financial burden, reduce the burden",
-          wordFamily: "burden (v): Don't burden yourself.<br>burdensome (adj): nặng nề" },
-        { word: "misinformation", ipa: "/ˌmɪsɪnfərˈmeɪʃn/", meaning: "thông tin sai lệch", level: "C1", pos: "noun", test: "test2",
-          example: "One major issue is the spread of misinformation.",
-          collocations: "spread misinformation, health misinformation",
-          wordFamily: "misinform (v): They misinformed the public.<br>informed (adj): có hiểu biết" },
-        { word: "supplement", ipa: "/ˈsʌplɪmənt/", meaning: "thực phẩm bổ sung, chất bổ sung", level: "B2", pos: "noun", test: "test2",
-          example: "Many users post miracle weight-loss supplements.",
-          collocations: "dietary supplement, vitamin supplement, weight-loss supplement",
-          wordFamily: "supplement (v): supplement your diet" },
-        { word: "exposure", ipa: "/ɪkˈspoʊʒər/", meaning: "sự tiếp xúc", level: "B2", pos: "noun", test: "test2",
-          example: "Constant exposure to idealized images can lower self-esteem.",
-          collocations: "exposure to, prolonged exposure, media exposure",
-          wordFamily: "expose (v): expose to the sun<br>exposed (adj): bị phơi nhiễm" },
-        { word: "self-esteem", ipa: "/ˌself ɪˈstiːm/", meaning: "lòng tự trọng, sự tự tôn", level: "B2", pos: "noun", test: "test2",
-          example: "Constant exposure to idealized images can lower self-esteem.",
-          collocations: "low self-esteem, boost self-esteem, self-esteem issues",
-          wordFamily: "esteem (v/n): quý trọng, sự tôn trọng" },
-        { word: "lifestyle", ipa: "/ˈlaɪfstaɪl/", meaning: "lối sống", level: "B2", pos: "noun", test: "test2",
-          example: "Simple lifestyle changes can prevent most long-term diseases.",
-          collocations: "healthy lifestyle, lifestyle changes, sedentary lifestyle",
-          wordFamily: "" },
-        { word: "investment", ipa: "/ɪnˈvestmənt/", meaning: "sự đầu tư", level: "B2", pos: "noun", test: "test2",
-          example: "Investing in our daily habits is as important as regular medical visits.",
-          collocations: "health investment, long-term investment, return on investment",
-          wordFamily: "invest (v): invest in health<br>investor (n): nhà đầu tư" },
-
-        // ---- VERBS (9) ----
-        { word: "unplug", ipa: "/ˌʌnˈplʌɡ/", meaning: "ngắt kết nối, rút phích cắm", level: "C1", pos: "verb", test: "test2",
-          example: "Time to unplug for a healthier life.",
-          collocations: "unplug from technology, unplug the device",
-          wordFamily: "plugged (adj): được kết nối" },
-        { word: "reset", ipa: "/ˌriːˈset/", meaning: "thiết lập lại, làm mới", level: "B2", pos: "verb", test: "test2",
-          example: "A digital detox gives the brain time to rest and reset.",
-          collocations: "reset the system, reset your mind",
-          wordFamily: "reset (n): sự thiết lập lại" },
-        { word: "commit", ipa: "/kəˈmɪt/", meaning: "cam kết", level: "B2", pos: "verb", test: "test2",
-          example: "We should commit to taking digital breaks.",
-          collocations: "commit to, commit yourself to",
-          wordFamily: "commitment (n): make a commitment<br>committed (adj): a committed teacher" },
-        { word: "ward off", ipa: "/wɔːrd ɔːf/", meaning: "ngăn chặn, phòng tránh", level: "C1", pos: "verb", test: "test2",
-          example: "Preparing simple home meals helps ward off common health problems.",
-          collocations: "ward off illness, ward off danger",
-          wordFamily: "" },
-        { word: "prevent", ipa: "/prɪˈvent/", meaning: "ngăn ngừa, phòng ngừa", level: "B2", pos: "verb", test: "test2",
-          example: "Preventive measures can save millions of lives each year.",
-          collocations: "prevent diseases, prevent the spread",
-          wordFamily: "prevention (n): disease prevention<br>preventive (adj): preventive healthcare<br>preventable (adj): preventable diseases" },
-        { word: "detect", ipa: "/dɪˈtekt/", meaning: "phát hiện", level: "B2", pos: "verb", test: "test2",
-          example: "Early detection allows doctors to identify health problems early.",
-          collocations: "detect the disease, detect early signs",
-          wordFamily: "detection (n): early detection<br>detectable (adj): có thể phát hiện" },
-        { word: "invest", ipa: "/ɪnˈvest/", meaning: "đầu tư", level: "B2", pos: "verb", test: "test2",
-          example: "Investing in our daily habits is as important as regular medical visits.",
-          collocations: "invest in, invest time/effort",
-          wordFamily: "investment (n): health investment<br>investor (n): nhà đầu tư" },
-        { word: "adopt", ipa: "/əˈdɑːpt/", meaning: "áp dụng, tiếp nhận", level: "B2", pos: "verb", test: "test2",
-          example: "Students are likely to adopt healthy habits throughout their lives.",
-          collocations: "adopt a habit, adopt a lifestyle, adopt a strategy",
-          wordFamily: "adoption (n): sự áp dụng<br>adopted (adj): được áp dụng" },
-        { word: "verify", ipa: "/ˈverɪfaɪ/", meaning: "xác minh, kiểm chứng", level: "B2", pos: "verb", test: "test2",
-          example: "Follow credible sources and avoid relying on advice from unverified accounts.",
-          collocations: "verify information, verify identity",
-          wordFamily: "verification (n): sự xác minh<br>verifiable (adj): có thể xác minh<br>unverified (adj): chưa được xác minh" },
-
-        // ---- ADJECTIVES (11) ----
-        { word: "digital", ipa: "/ˈdɪdʒɪtl/", meaning: "kỹ thuật số", level: "B2", pos: "adj", test: "test2",
-          example: "A digital detox gives the brain time to rest and reset.",
-          collocations: "digital detox, digital device, digital media",
-          wordFamily: "digitally (adv): một cách kỹ thuật số" },
-        { word: "preventive", ipa: "/prɪˈventɪv/", meaning: "phòng ngừa", level: "C1", pos: "adj", test: "test2",
-          example: "Preventive measures can save millions of lives each year.",
-          collocations: "preventive healthcare, preventive measure, preventive medicine",
-          wordFamily: "prevent (v): prevent diseases<br>prevention (n): disease prevention<br>preventable (adj): có thể ngăn ngừa được" },
-        { word: "vital", ipa: "/ˈvaɪtl/", meaning: "thiết yếu, sống còn", level: "B2", pos: "adj", test: "test2",
-          example: "A balanced diet, proper sleep, regular physical activity, and stress management are all vital for staying healthy.",
-          collocations: "vital for, vital role, vital importance",
-          wordFamily: "vitality (n): sức sống<br>vitally (adv): một cách thiết yếu" },
-        { word: "idealized", ipa: "/aɪˈdiːəlaɪzd/", meaning: "được lý tưởng hóa", level: "C1", pos: "adj", test: "test2",
-          example: "Constant exposure to idealized images can create unrealistic beauty standards.",
-          collocations: "idealized image, idealized version",
-          wordFamily: "ideal (adj/n): lý tưởng<br>idealize (v): lý tưởng hóa" },
-        { word: "unrealistic", ipa: "/ˌʌnriːəˈlɪstɪk/", meaning: "không thực tế", level: "B2", pos: "adj", test: "test2",
-          example: "Idealized images can create unrealistic beauty standards.",
-          collocations: "unrealistic expectations, unrealistic goals",
-          wordFamily: "realistic (adj): thực tế<br>reality (n): thực tế" },
-        { word: "attainable", ipa: "/əˈteɪnəbl/", meaning: "có thể đạt được", level: "B2", pos: "adj", test: "test2",
-          example: "This body type is not healthy or attainable for everyone.",
-          collocations: "easily attainable, realistically attainable",
-          wordFamily: "attain (v): attain success<br>attainment (n): sự đạt được" },
-        { word: "discerning", ipa: "/dɪˈsɜːrnɪŋ/", meaning: "sáng suốt, có khả năng phán đoán", level: "C1", pos: "adj", test: "test2",
-          example: "It is important for users to be discerning and critical about the information they encounter.",
-          collocations: "discerning eye, discerning consumer",
-          wordFamily: "discern (v): discern the difference<br>discernment (n): sự sáng suốt" },
-        { word: "critical", ipa: "/ˈkrɪtɪkl/", meaning: "phê phán, có tính chất phân tích", level: "B2", pos: "adj", test: "test2",
-          example: "Users need to be discerning and critical about the information they encounter.",
-          collocations: "critical thinking, critical analysis",
-          wordFamily: "criticize (v): chỉ trích, phê bình<br>criticism (n): sự chỉ trích" },
-        { word: "credible", ipa: "/ˈkredəbl/", meaning: "đáng tin cậy", level: "B2", pos: "adj", test: "test2",
-          example: "It is essential to follow credible sources.",
-          collocations: "credible source, credible evidence",
-          wordFamily: "credibility (n): credibility of the source<br>credibly (adv): một cách đáng tin cậy" },
-        { word: "unverified", ipa: "/ˌʌnˈverɪfaɪd/", meaning: "chưa được xác minh", level: "C1", pos: "adj", test: "test2",
-          example: "Avoid relying on random advice from unverified accounts.",
-          collocations: "unverified information, unverified account",
-          wordFamily: "verify (v): verify the information<br>verification (n): sự xác minh<br>verified (adj): đã được xác minh" },
-        { word: "balanced", ipa: "/ˈbælənst/", meaning: "cân bằng", level: "B2", pos: "adj", test: "test2",
-          example: "A balanced diet, proper sleep, and regular physical activity are vital for staying healthy.",
-          collocations: "balanced diet, balanced lifestyle",
-          wordFamily: "balance (n/v): maintain balance<br>imbalance (n): sự mất cân bằng" }
+        // ---------- 2. PHRASAL VERBS ----------
+        { category: "phrasal", word: "ward off", ipa: "/wɔːrd ɔːf/", meaning: "ngăn chặn, phòng tránh", example: "Preparing simple home meals helps ward off common health problems.", exampleVi: "Chuẩn bị bữa ăn đơn giản tại nhà giúp phòng tránh các vấn đề sức khỏe thường gặp.", collocations: "ward off illness, ward off danger", wordForms: [] }
     ];
 
-    // ================================================================
-    //  RENDER FUNCTIONS
-    // ================================================================
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function normalizeVi(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
-    function renderVocabCards(containerId, data) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
 
-        if (data.length === 0) {
-            container.innerHTML = `<div class="empty-msg">📭 Chưa có từ vựng nào trong mục này.</div>`;
+    function escapeRegex(str) {
+        return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // TAB 1: TỔNG HỢP TỪ VỰNG
+    // =========================================================================
+    let activeCat = 'all';
+
+    function renderCardHtml(item) {
+        const wfBlock = item.wordForms && item.wordForms.length
+            ? `<div class="vocab-wf">
+                    <div class="vocab-wf-title">Word Form</div>
+                    ${item.wordForms.map(wf => `
+                        <div class="wf-item">
+                            <span class="wf-form">${escapeHtml(wf.form)}:</span>
+                            <span class="wf-ex">${escapeHtml(wf.ex)}</span>
+                        </div>
+                    `).join('')}
+               </div>`
+            : '';
+
+        return `
+            <article class="vocab-card">
+                <div class="vocab-top">
+                    <div>
+                        <div class="vocab-word">${escapeHtml(item.word)}</div>
+                        <div class="vocab-ipa">${escapeHtml(item.ipa)}</div>
+                    </div>
+                    <button class="tool-btn sm" type="button" onclick="speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}" title="Nghe phát âm">🔊</button>
+                </div>
+                <div class="vocab-meaning">${escapeHtml(item.meaning)}</div>
+                <div class="vocab-example">
+                    <strong>Ex:</strong> ${escapeHtml(item.example)}
+                    <em>${escapeHtml(item.exampleVi)}</em>
+                </div>
+                ${item.collocations ? `<div class="vocab-colloc"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>` : ''}
+                ${wfBlock}
+            </article>
+        `;
+    }
+
+    function renderVocabSections() {
+        const kw = normalizeVi(document.getElementById('vocabSearchInput').value.trim());
+        const container = document.getElementById('vocabSectionsContainer');
+
+        const filtered = VOCAB_LIST.filter(item => {
+            if (activeCat !== 'all' && item.category !== activeCat) return false;
+            if (!kw) return true;
+            const wfText = (item.wordForms || []).map(w => `${w.form} ${w.ex}`).join(' ');
+            return normalizeVi(item.word).includes(kw)
+                || normalizeVi(item.meaning).includes(kw)
+                || normalizeVi(item.collocations).includes(kw)
+                || normalizeVi(wfText).includes(kw);
+        });
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="no-result">Không tìm thấy từ vựng phù hợp. Hãy thử từ khóa khác nhé!</div>`;
             return;
         }
 
-        let html = '';
-        data.forEach((item, index) => {
-            const posClass = item.pos === 'noun' ? 'noun' : item.pos === 'verb' ? 'verb' : item.pos === 'adj' ? 'adj' : 'phrase';
-            const posLabel = item.pos === 'noun' ? 'Danh từ' : item.pos === 'verb' ? 'Động từ' : item.pos === 'adj' ? 'Tính từ' : 'Cụm từ';
+        const groups = [
+            { key: 'word', title: '📘 Từ vựng', cls: 'sec-word' },
+            { key: 'collocation', title: '🔗 Collocations', cls: 'sec-colloc' },
+            { key: 'phrasal', title: '⚡ Phrasal Verbs', cls: 'sec-phrasal' }
+        ];
 
-            let wfHtml = '';
-            if (item.wordFamily) {
-                const parts = item.wordFamily.split('<br>');
-                parts.forEach(part => {
-                    if (part.trim()) {
-                        wfHtml += `<span class="wf-item">${part}</span>`;
-                    }
+        container.innerHTML = groups.map(g => {
+            const items = filtered.filter(i => i.category === g.key);
+            if (!items.length) return '';
+            return `
+                <section>
+                    <h2 class="vocab-section-title ${g.cls}">${g.title}</h2>
+                    <div class="vocab-grid">
+                        ${items.map(renderCardHtml).join('')}
+                    </div>
+                </section>
+            `;
+        }).join('');
+    }
+
+    document.getElementById('vocabSearchBtn').addEventListener('click', renderVocabSections);
+    document.getElementById('vocabSearchInput').addEventListener('input', renderVocabSections);
+    document.getElementById('vocabSearchInput').addEventListener('keypress', e => {
+        if (e.key === 'Enter') renderVocabSections();
+    });
+
+    document.querySelectorAll('#vocabCategoryPills .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#vocabCategoryPills .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCat = btn.dataset.cat;
+            renderVocabSections();
+        });
+    });
+
+    // =========================================================================
+    // TAB 2: LUYỆN TẬP
+    // =========================================================================
+    let currentPracticeMode = 'mcq';
+    let mcqItems = [];
+    let mcqSelected = {};
+    let matchItems = [];
+    let gapItems = [];
+
+    function rebuildPractice() {
+        const titleEl = document.getElementById('practiceTitle');
+        const bankEl = document.getElementById('practiceBank');
+        const stageEl = document.getElementById('practiceStage');
+        const scoreEl = document.getElementById('practiceScore');
+        const checkBtn = document.getElementById('practiceCheckBtn');
+
+        scoreEl.textContent = 'Chưa chấm điểm';
+        bankEl.style.display = 'none';
+        bankEl.innerHTML = '';
+        checkBtn.style.display = 'inline-flex';
+
+        if (currentPracticeMode === 'mcq') {
+            titleEl.textContent = '1. Chọn nghĩa tiếng Việt phù hợp (4 đáp án)';
+            checkBtn.style.display = 'none';
+            mcqSelected = {};
+            mcqItems = shuffleArray(VOCAB_LIST).map(item => {
+                const distractors = shuffleArray(VOCAB_LIST.filter(w => w.word !== item.word)).slice(0, 3).map(w => w.meaning);
+                return {
+                    item,
+                    options: shuffleArray([item.meaning, ...distractors])
+                };
+            });
+            stageEl.innerHTML = mcqItems.map((q, idx) => `
+                <div class="q-item" id="mcqBox-${idx}">
+                    <div class="q-prompt">${idx + 1}. "${escapeHtml(q.item.word)}" <span style="font-weight:500; color:var(--ink-muted); font-size:0.84rem;">${escapeHtml(q.item.ipa)}</span> có nghĩa là gì?</div>
+                    <div class="q-context">${escapeHtml(q.item.example)}</div>
+                    <div class="mcq-grid">
+                        ${q.options.map((opt, oIdx) => `
+                            <button class="mcq-opt" type="button" onclick="pickMcq(${idx}, ${oIdx})">
+                                ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="q-feedback" id="mcqFb-${idx}"></div>
+                </div>
+            `).join('');
+            return;
+        }
+
+        if (currentPracticeMode === 'match') {
+            titleEl.textContent = '2. Nối từ với định nghĩa tiếng Việt';
+            matchItems = shuffleArray(VOCAB_LIST);
+            const chunkSize = 5;
+            let html = '';
+            for (let i = 0; i < matchItems.length; i += chunkSize) {
+                const chunk = matchItems.slice(i, i + chunkSize);
+                const meanings = shuffleArray(chunk.map(c => c.meaning));
+                html += `<div class="match-group-title">Nhóm ${Math.floor(i / chunkSize) + 1}</div>`;
+                chunk.forEach((it, subIdx) => {
+                    const globalIdx = i + subIdx;
+                    html += `
+                        <div class="match-row" id="matchRow-${globalIdx}">
+                            <div class="match-word">${globalIdx + 1}. ${escapeHtml(it.word)}</div>
+                            <select class="match-select" id="matchSel-${globalIdx}">
+                                <option value="">-- Chọn nghĩa tiếng Việt --</option>
+                                ${meanings.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
                 });
             }
-
-            const cardId = `card-${containerId}-${index}`;
-
-            html += `
-                <div class="vocab-card" id="${cardId}" data-word="${item.word.toLowerCase()}" data-meaning="${item.meaning.toLowerCase()}">
-                    <div class="word-row">
-                        <div class="word">${item.word} <span class="level">${item.level}</span></div>
-                        <span class="pos-tag ${posClass}">${posLabel}</span>
-                    </div>
-                    <div class="ipa">${item.ipa}</div>
-                    <div class="meaning">${item.meaning}</div>
-                    <div class="example">${item.example}</div>
-                    ${item.collocations ? `<div class="collocations">${item.collocations}</div>` : ''}
-                    ${item.wordFamily ? `<div class="word-family">${wfHtml}</div>` : ''}
-                </div>
-            `;
-        });
-
-        container.innerHTML = html;
-    }
-
-    // ================================================================
-    //  SEARCH FUNCTIONALITY
-    // ================================================================
-
-    function initSearch(testId) {
-        const container = document.querySelector(`[data-search-container="${testId}"]`);
-        if (!container) return;
-
-        const input = container.querySelector(`[data-search-input="${testId}"]`);
-        const clearBtn = container.querySelector(`[data-clear-btn="${testId}"]`);
-        const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
-
-        const mainContent = document.getElementById(`main-${testId}`);
-        const allCards = mainContent.querySelectorAll('.vocab-card');
-
-        function updateCount(visibleCount, totalCount) {
-            resultCount.textContent = `${visibleCount}/${totalCount}`;
+            stageEl.innerHTML = html;
+            return;
         }
 
-        function performSearch() {
-            const searchTerm = input.value.toLowerCase().trim();
-            let visibleCount = 0;
-            const totalCount = allCards.length;
+        if (currentPracticeMode === 'gap') {
+            titleEl.textContent = '3. Điền từ vào ô trống';
+            gapItems = shuffleArray(VOCAB_LIST);
+            bankEl.style.display = 'flex';
+            bankEl.innerHTML = `<strong style="font-size:0.82rem; color:var(--ink-secondary); margin-right:4px;">Word bank:</strong>`
+                + shuffleArray(gapItems.map(g => g.word)).map(w => `<span class="bank-chip">${escapeHtml(w)}</span>`).join('');
 
-            allCards.forEach(card => {
-                const word = card.dataset.word || '';
-                const meaning = card.dataset.meaning || '';
-                const text = word + ' ' + meaning;
+            stageEl.innerHTML = gapItems.map((it, idx) => {
+                const rx = new RegExp(`\\b${escapeRegex(it.word)}\\b`, 'i');
+                const masked = it.example.match(rx)
+                    ? it.example.replace(rx, '________')
+                    : `${it.example} (Điền từ tương ứng với nghĩa bên dưới)`;
+                return `
+                    <div class="q-item" id="gapBox-${idx}">
+                        <div class="q-prompt">${idx + 1}. ${escapeHtml(masked)}</div>
+                        <div class="q-context">Nghĩa: ${escapeHtml(it.meaning)}</div>
+                        <input type="text" class="q-input" id="gapInput-${idx}" placeholder="Nhập từ / cụm từ..." autocomplete="off">
+                        <div class="q-feedback" id="gapFb-${idx}"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+    }
 
-                if (searchTerm === '' || text.includes(searchTerm)) {
-                    card.classList.remove('hidden');
-                    visibleCount++;
+    function pickMcq(qIdx, oIdx) {
+        if (mcqSelected[qIdx] !== undefined) return;
+        mcqSelected[qIdx] = oIdx;
+
+        const q = mcqItems[qIdx];
+        const chosen = q.options[oIdx];
+        const ok = chosen === q.item.meaning;
+
+        const box = document.getElementById(`mcqBox-${qIdx}`);
+        box.classList.add(ok ? 'is-correct' : 'is-wrong');
+        box.querySelectorAll('.mcq-opt').forEach((btn, i) => {
+            btn.disabled = true;
+            if (q.options[i] === q.item.meaning) btn.classList.add('correct');
+            else if (i === oIdx && !ok) btn.classList.add('wrong');
+        });
+
+        const fb = document.getElementById(`mcqFb-${qIdx}`);
+        fb.className = `q-feedback show ${ok ? 'ok' : 'no'}`;
+        fb.textContent = ok
+            ? `✓ Chính xác! (${q.item.exampleVi})`
+            : `✗ Chưa đúng — Đáp án: ${q.item.meaning}`;
+
+        const answered = Object.keys(mcqSelected).length;
+        const correct = Object.entries(mcqSelected).filter(([i, oi]) => mcqItems[i].options[oi] === mcqItems[i].item.meaning).length;
+        document.getElementById('practiceScore').textContent = `Đã làm: ${answered}/${mcqItems.length} · Đúng: ${correct}`;
+    }
+
+    function cleanAns(s) {
+        return String(s || '').trim().toLowerCase().replace(/[.?!]+$/g, '').replace(/\s+/g, ' ');
+    }
+
+    function checkPractice() {
+        let correct = 0;
+        if (currentPracticeMode === 'match') {
+            matchItems.forEach((it, idx) => {
+                const row = document.getElementById(`matchRow-${idx}`);
+                const val = document.getElementById(`matchSel-${idx}`).value;
+                row.classList.remove('is-correct', 'is-wrong');
+                if (val === it.meaning) {
+                    correct++;
+                    row.classList.add('is-correct');
                 } else {
-                    card.classList.add('hidden');
+                    row.classList.add('is-wrong');
                 }
             });
-
-            if (searchTerm !== '') {
-                clearBtn.classList.add('visible');
-            } else {
-                clearBtn.classList.remove('visible');
-            }
-
-            updateCount(visibleCount, totalCount);
+            document.getElementById('practiceScore').textContent = `Kết quả: ${correct} / ${matchItems.length} câu đúng`;
+        } else if (currentPracticeMode === 'gap') {
+            gapItems.forEach((it, idx) => {
+                const box = document.getElementById(`gapBox-${idx}`);
+                const val = document.getElementById(`gapInput-${idx}`).value;
+                const fb = document.getElementById(`gapFb-${idx}`);
+                const ok = cleanAns(val) === cleanAns(it.word);
+                box.classList.remove('is-correct', 'is-wrong');
+                box.classList.add(ok ? 'is-correct' : 'is-wrong');
+                fb.className = `q-feedback show ${ok ? 'ok' : 'no'}`;
+                fb.textContent = ok ? '✓ Chính xác!' : `✗ Đáp án đúng: "${it.word}"`;
+                if (ok) correct++;
+            });
+            document.getElementById('practiceScore').textContent = `Kết quả: ${correct} / ${gapItems.length} câu đúng`;
         }
-
-        input.addEventListener('input', performSearch);
-
-        clearBtn.addEventListener('click', function() {
-            input.value = '';
-            performSearch();
-            input.focus();
-        });
-
-        updateCount(allCards.length, allCards.length);
     }
 
-    // ================================================================
-    //  TAB SWITCHING
-    // ================================================================
-
-    document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const target = this.dataset.main;
-
-            document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-
-            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.remove('active-main'));
-            document.getElementById(target).classList.add('active-main');
-
-            const mainContent = document.getElementById(target);
-            const firstSubTab = mainContent.querySelector('.sub-tab-btn');
-            if (firstSubTab) {
-                firstSubTab.click();
-            }
-
-            const testId = target.replace('main-', '');
-            const container = document.querySelector(`[data-search-container="${testId}"]`);
-            if (container) {
-                const input = container.querySelector(`[data-search-input="${testId}"]`);
-                const resultCount = container.querySelector(`[data-result-count="${testId}"]`);
-                const mainContent2 = document.getElementById(target);
-                const allCards = mainContent2.querySelectorAll('.vocab-card:not(.hidden)');
-                const totalCards = mainContent2.querySelectorAll('.vocab-card');
-                if (resultCount && input) {
-                    const visibleCount = allCards.length;
-                    resultCount.textContent = `${visibleCount}/${totalCards.length}`;
-                }
-            }
+    document.querySelectorAll('.practice-nav .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.practice-nav .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentPracticeMode = btn.dataset.mode;
+            rebuildPractice();
         });
     });
 
-    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const target = this.dataset.sub;
+    // =========================================================================
+    // TAB 3: FLASHCARD
+    // =========================================================================
+    let fcDeck = [];
+    let fcIdx = 0;
+    let fcFlipped = false;
 
-            const parentMain = this.closest('.main-tab-content');
-            if (!parentMain) return;
+    function buildFlashcardDeck() {
+        fcDeck = shuffleArray(VOCAB_LIST);
+        fcIdx = 0;
+        fcFlipped = false;
+        renderFlashcard();
+    }
 
-            parentMain.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
+    function renderFlashcard() {
+        const stage = document.getElementById('fcStage');
+        if (!fcDeck.length) {
+            stage.innerHTML = `<div class="no-result">Chưa có từ vựng để tạo flashcard.</div>`;
+            return;
+        }
+        const item = fcDeck[fcIdx];
+        const wfLine = (item.wordForms && item.wordForms.length)
+            ? `<div style="margin-top:6px;"><strong>Word Form:</strong> ${item.wordForms.map(w => escapeHtml(w.form)).join(', ')}</div>`
+            : '';
 
-            parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
-            document.getElementById(target).classList.add('active-sub');
+        stage.innerHTML = `
+            <div class="fc-scene" onclick="flipFc()">
+                <div class="fc-inner ${fcFlipped ? 'flipped' : ''}" id="fcInner">
+                    <div class="fc-face">
+                        <div class="fc-top">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--ink-muted);">Unit 9 · Health</span>
+                            <button class="tool-btn sm" type="button" onclick="event.stopPropagation(); speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-word">${escapeHtml(item.word)}</div>
+                            <div class="fc-ipa">${escapeHtml(item.ipa)}</div>
+                        </div>
+                        <div style="text-align:center; font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn vào thẻ (hoặc phím Space) để lật xem nghĩa
+                        </div>
+                    </div>
 
-            const mainId = parentMain.id;
-            const testId = mainId.replace('main-', '');
-            const container = document.querySelector(`[data-search-container="${testId}"]`);
-            if (container) {
-                const input = container.querySelector(`[data-search-input="${testId}"]`);
-                if (input) {
-                    input.dispatchEvent(new Event('input'));
-                }
-            }
+                    <div class="fc-face fc-back">
+                        <div class="fc-top">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--pastel-mint-ink);">Nghĩa &amp; cách dùng</span>
+                            <button class="tool-btn sm" type="button" onclick="event.stopPropagation(); speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-meaning">${escapeHtml(item.meaning)}</div>
+                            <div class="fc-extra">
+                                <div><strong>Ex:</strong> ${escapeHtml(item.example)} <em>(${escapeHtml(item.exampleVi)})</em></div>
+                                ${item.collocations ? `<div style="margin-top:6px;"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>` : ''}
+                                ${wfLine}
+                            </div>
+                        </div>
+                        <div style="text-align:center; font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn để quay lại mặt trước
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fc-controls">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button class="tool-btn sm" type="button" onclick="stepFc(-1)">← Trước</button>
+                    <span style="font-size:0.86rem; font-weight:700;">Thẻ ${fcIdx + 1} / ${fcDeck.length}</span>
+                    <button class="tool-btn sm" type="button" onclick="stepFc(1)">Tiếp →</button>
+                </div>
+                <button class="tool-btn sm mint" type="button" onclick="buildFlashcardDeck()">🔄 Xáo trộn ngẫu nhiên</button>
+            </div>
+        `;
+    }
+
+    function flipFc() {
+        fcFlipped = !fcFlipped;
+        const el = document.getElementById('fcInner');
+        if (el) el.classList.toggle('flipped', fcFlipped);
+    }
+
+    function stepFc(delta) {
+        if (!fcDeck.length) return;
+        fcIdx = (fcIdx + delta + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+    }
+
+    document.addEventListener('keydown', e => {
+        if (!document.getElementById('tab-flashcard').classList.contains('active-tab')) return;
+        if (e.code === 'Space') { e.preventDefault(); flipFc(); }
+        else if (e.key === 'ArrowRight') stepFc(1);
+        else if (e.key === 'ArrowLeft') stepFc(-1);
+    });
+
+    // Main tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active-tab', c.id === target));
         });
     });
 
-    // ================================================================
-    //  INITIALIZE ALL GRIDS
-    // ================================================================
-
-    function initGrids() {
-        renderVocabCards('test1NounGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'noun'));
-        renderVocabCards('test1VerbGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'verb'));
-        renderVocabCards('test1AdjGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adj'));
-
-        renderVocabCards('test2NounGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'noun'));
-        renderVocabCards('test2VerbGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'verb'));
-        renderVocabCards('test2AdjGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adj'));
-
-        setTimeout(() => {
-            initSearch('test1');
-            initSearch('test2');
-        }, 100);
-    }
-
-    initGrids();
-
-    console.log('✅ Unit 9: Health đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
+    // Init
+    renderVocabSections();
+    rebuildPractice();
+    buildFlashcardDeck();
 </script>
-
 </body>
 </html>
