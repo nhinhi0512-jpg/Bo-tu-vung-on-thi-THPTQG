@@ -2,1095 +2,1394 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 6: Artificial Intelligence - Từ vựng THPTQG | Cô Quỳnh Nhi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Unit 6: Artificial Intelligence | Ms. Nhi's English Class</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg-canvas: #f6f2ea;
+            --bg-surface: #ffffff;
+            --bg-soft: #efeae0;
+            --bg-muted: #e5ded0;
+
+            --ink-main: #1f2430;
+            --ink-secondary: #4a5162;
+            --ink-muted: #70778a;
+
+            --pastel-lavender: #dcd2f7;
+            --pastel-lavender-ink: #3c2673;
+            --pastel-amber: #f7dfad;
+            --pastel-amber-ink: #6a4208;
+            --pastel-mint: #c6eadb;
+            --pastel-mint-ink: #16523a;
+            --pastel-rose: #f6ced4;
+            --pastel-rose-ink: #7a2332;
+            --pastel-sky: #c9e2f8;
+            --pastel-sky-ink: #174978;
+            --pastel-peach: #fad6be;
+            --pastel-peach-ink: #773612;
+
+            --primary-btn: #5b4db7;
+            --primary-btn-hover: #493ca1;
+            --secondary-btn: #287a63;
+            --secondary-btn-hover: #1f6350;
+
+            --border-subtle: #e4ddd0;
+            --border-strong: #cfc5b4;
+
+            --shadow-sm: 0 3px 10px rgba(31, 36, 48, 0.05);
+            --shadow-md: 0 10px 26px rgba(31, 36, 48, 0.08);
+            --radius-lg: 22px;
+            --radius-md: 16px;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(at 8% 4%, rgba(220, 210, 247, 0.45) 0px, transparent 42%),
+                radial-gradient(at 92% 6%, rgba(198, 234, 219, 0.45) 0px, transparent 40%),
+                radial-gradient(at 50% 96%, rgba(250, 214, 190, 0.35) 0px, transparent 45%);
+            color: var(--ink-main);
             min-height: 100vh;
-            padding: 20px 16px 50px;
+            padding: 20px 18px 50px;
+            line-height: 1.5;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1280px; margin: 0 auto; }
 
-        /* ===== HEADER ===== */
-        .header {
+        /* Header */
+        .hero-card {
+            background: linear-gradient(125deg, #c9e2f8 0%, #f9ebd2 52%, #ebe3fb 100%);
+            border: 1.5px solid #dfd6c7;
+            border-radius: var(--radius-lg);
+            padding: 20px 26px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 24px;
-            padding: 12px 20px;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(12px);
-            border-radius: 60px;
-            border: 1px solid rgba(251, 191, 36, 0.2);
         }
 
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
+        .hero-left h1 {
+            font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+            font-weight: 800;
+            color: var(--ink-main);
+            letter-spacing: -0.4px;
+            line-height: 1.2;
         }
 
-        .home-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            padding: 8px 18px;
-            border-radius: 40px;
-            color: #f1f5f9;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.25s ease;
-        }
-
-        .home-btn:hover {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            transform: scale(0.97);
-        }
-
-        .home-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        .header-title {
-            color: #f1f5f9;
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        .header-title span {
-            color: #fcd34d;
-        }
-
-        .header-badge {
-            background: #fbbf24;
-            color: #0f172a;
-            padding: 4px 16px;
-            border-radius: 40px;
+        .hero-brand {
+            font-size: 0.92rem;
             font-weight: 700;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
+            color: var(--pastel-sky-ink);
+            margin-top: 3px;
         }
 
-        .badge-count {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-        }
-
-        .main-tab-btn.active .badge-count {
-            background: rgba(0, 0, 0, 0.15);
-        }
-
-        /* ===== MAIN TABS ===== */
-        .main-tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .main-tab-btn {
-            padding: 14px 32px;
-            border: 2px solid rgba(251, 191, 36, 0.2);
-            border-radius: 60px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .main-tab-btn:hover {
-            color: #e2e8f0;
-            border-color: rgba(251, 191, 36, 0.4);
-        }
-
-        .main-tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            border-color: #fbbf24;
-            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.25);
-        }
-
-        .main-tab-btn .badge-count {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.7rem;
-        }
-
-        .main-tab-content {
-            display: none;
-            animation: fadeUp 0.35s ease;
-        }
-
-        .main-tab-content.active-main {
-            display: block;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ===== SUB TABS ===== */
-        .sub-tabs {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 6px;
-            border-radius: 60px;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .sub-tab-btn {
-            padding: 10px 24px;
-            border: none;
-            border-radius: 50px;
-            background: transparent;
-            color: #94a3b8;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .sub-tab-btn:hover {
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .sub-tab-btn.active {
-            background: #fbbf24;
-            color: #0f172a;
-            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2);
-        }
-
-        .sub-tab-btn .icon {
-            font-size: 1.1rem;
-        }
-
-        .sub-tab-content {
-            display: none;
-            animation: fadeUp 0.3s ease;
-        }
-
-        .sub-tab-content.active-sub {
-            display: block;
-        }
-
-        /* ===== SEARCH BAR ===== */
-        .search-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 4px 4px 4px 20px;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-            backdrop-filter: blur(4px);
-        }
-
-        .search-wrapper:focus-within {
-            border-color: #fbbf24;
-            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
-        }
-
-        .search-wrapper .search-icon {
-            font-size: 1.2rem;
-            color: #94a3b8;
-            flex-shrink: 0;
-        }
-
-        .search-wrapper input {
-            flex: 1;
-            padding: 12px 8px;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #f1f5f9;
-            font-size: 0.95rem;
+        .subtitle {
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
             font-weight: 500;
-            min-width: 150px;
+            margin-top: 4px;
         }
 
-        .search-wrapper input::placeholder {
-            color: #64748b;
-            font-weight: 400;
-        }
-
-        .search-wrapper .search-clear {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            font-size: 1.1rem;
-            cursor: pointer;
-            padding: 8px 16px;
-            border-radius: 40px;
-            transition: all 0.2s ease;
-            display: none;
+        .tool-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 0.88rem;
             font-weight: 700;
-        }
-
-        .search-wrapper .search-clear:hover {
-            color: #f1f5f9;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .search-wrapper .search-clear.visible {
-            display: block;
-        }
-
-        .search-wrapper .search-count {
-            color: #94a3b8;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding-right: 8px;
+            color: var(--ink-main);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            transition: all 0.18s ease;
             white-space: nowrap;
         }
 
-        .search-no-result {
-            display: none;
-            text-align: center;
-            padding: 40px 20px;
-            color: #94a3b8;
+        .tool-btn:hover {
+            border-color: var(--primary-btn);
+            background: #f3f0fc;
+            color: var(--primary-btn);
+        }
+
+        .tool-btn.primary {
+            background: var(--primary-btn);
+            border-color: var(--primary-btn);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(91, 77, 183, 0.24);
+        }
+
+        .tool-btn.primary:hover { background: var(--primary-btn-hover); color: #fff; }
+
+        .tool-btn.mint {
+            background: var(--pastel-mint);
+            border-color: #93ccb5;
+            color: var(--pastel-mint-ink);
+        }
+
+        .tool-btn.mint:hover { background: #b5e3cf; color: var(--pastel-mint-ink); }
+
+        .tool-btn.sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; }
+
+        /* Main Tabs */
+        .tabs-container {
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            padding: 11px 24px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--ink-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover { border-color: var(--primary-btn); color: var(--ink-main); }
+
+        .tab-btn.active {
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border-color: #d9b166;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn[data-tab="tab-practice"].active {
+            background: var(--pastel-lavender);
+            color: var(--pastel-lavender-ink);
+            border-color: #a792e2;
+        }
+
+        .tab-btn[data-tab="tab-flashcard"].active {
+            background: var(--pastel-mint);
+            color: var(--pastel-mint-ink);
+            border-color: #8cc9b0;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.25s ease; }
+        .tab-content.active-tab { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toolbar & Category Pills */
+        .toolbar-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .search-card {
+            background: var(--bg-canvas);
+            border-radius: 12px;
+            padding: 4px 6px 4px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid var(--border-strong);
+        }
+
+        .search-card:focus-within { border-color: var(--primary-btn); background: #fff; }
+
+        .search-card input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 8px 0;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--ink-main);
+            outline: none;
+            font-weight: 500;
+            min-width: 120px;
+        }
+
+        .search-card input::placeholder { color: var(--ink-muted); }
+
+        .search-card button {
+            background: var(--primary-btn);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.18s;
+            white-space: nowrap;
+        }
+
+        .search-card button:hover { background: var(--primary-btn-hover); }
+
+        .pill-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-canvas);
+            color: var(--ink-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .pill-btn:hover { border-color: var(--primary-btn); color: var(--ink-main); }
+
+        .pill-btn.active {
+            background: var(--pastel-lavender);
+            border-color: #9e88dc;
+            color: var(--pastel-lavender-ink);
+        }
+
+        /* Section Headings in Tab 1 */
+        .vocab-section-title {
             font-size: 1.05rem;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 24px;
-            border: 1px dashed rgba(255, 255, 255, 0.08);
+            font-weight: 800;
+            color: var(--ink-main);
+            margin: 20px 0 12px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-subtle);
         }
 
-        .search-no-result .emoji {
-            font-size: 2rem;
-            display: block;
-            margin-bottom: 12px;
-        }
+        .vocab-section-title.sec-word { background: var(--pastel-sky); color: var(--pastel-sky-ink); border-color: #a9cef0; }
+        .vocab-section-title.sec-colloc { background: var(--pastel-amber); color: var(--pastel-amber-ink); border-color: #e4c17a; }
+        .vocab-section-title.sec-phrasal { background: var(--pastel-mint); color: var(--pastel-mint-ink); border-color: #96ceb7; }
 
-        .search-no-result.visible {
-            display: block;
-        }
-
-        /* ===== VOCAB CARD ===== */
+        /* Vocab Grid */
         .vocab-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-            gap: 20px;
-        }
-
-        .vocab-grid .vocab-card.hidden-by-search {
-            display: none;
-        }
-
-        @media (max-width: 600px) {
-            .vocab-grid {
-                grid-template-columns: 1fr;
-            }
-            .header {
-                border-radius: 28px;
-                padding: 12px 16px;
-            }
-            .main-tab-btn {
-                padding: 10px 18px;
-                font-size: 0.85rem;
-            }
-            .sub-tab-btn {
-                padding: 8px 14px;
-                font-size: 0.75rem;
-            }
-            .search-wrapper {
-                padding: 4px 4px 4px 16px;
-            }
-            .search-wrapper input {
-                font-size: 0.85rem;
-                padding: 10px 6px;
-            }
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 18px;
         }
 
         .vocab-card {
-            background: white;
-            border-radius: 24px;
-            padding: 20px 22px 22px;
-            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25);
-            transition: transform 0.2s ease, box-shadow 0.25s ease;
-            border-left: 5px solid #06b6d4;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px 20px;
+            border: 1.5px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .vocab-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
         }
 
-        .vocab-card .word-row {
+        .vocab-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .vocab-word { font-size: 1.25rem; font-weight: 800; color: var(--ink-main); line-height: 1.25; }
+        .vocab-ipa { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
+
+        .vocab-meaning {
+            background: var(--bg-canvas);
+            border-left: 4px solid var(--primary-btn);
+            border-radius: 10px;
+            padding: 9px 13px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--ink-main);
+        }
+
+        .vocab-example {
+            background: #f5f2fc;
+            border: 1px solid #e1d8f7;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        .vocab-example strong { color: var(--pastel-lavender-ink); }
+        .vocab-example em { display: block; margin-top: 3px; color: var(--ink-muted); font-size: 0.83rem; }
+
+        .vocab-colloc {
+            background: #fdf6e7;
+            border: 1px solid #f0dfb4;
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: 0.85rem;
+            color: var(--pastel-amber-ink);
+        }
+
+        .vocab-wf {
+            background: #eef8f3;
+            border: 1px solid #c6e6d6;
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .vocab-wf-title {
+            font-weight: 800;
+            color: var(--pastel-mint-ink);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .wf-item { padding-top: 5px; border-top: 1px dashed #c4e2d3; }
+        .wf-item:first-of-type { border-top: none; padding-top: 0; }
+        .wf-form { font-weight: 700; color: var(--pastel-mint-ink); }
+        .wf-ex { display: block; font-style: italic; color: var(--ink-secondary); margin-top: 1px; }
+
+        .no-result {
+            background: var(--bg-surface);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 28px 18px;
+            text-align: center;
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        /* Practice Section */
+        .practice-nav {
+            display: flex;
+            gap: 8px;
             flex-wrap: wrap;
+            margin-bottom: 18px;
+            justify-content: center;
+        }
+
+        .practice-box {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .practice-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .practice-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--ink-main); }
+
+        .q-item {
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 15px 18px;
+            margin-bottom: 14px;
+        }
+
+        .q-item.is-correct { border-color: #6bc09d; background: #f0faf5; }
+        .q-item.is-wrong { border-color: #d97a89; background: #fdf2f4; }
+
+        .q-prompt { font-size: 0.96rem; font-weight: 700; color: var(--ink-main); margin-bottom: 6px; }
+        .q-context { font-size: 0.87rem; color: var(--ink-secondary); margin-bottom: 10px; font-style: italic; }
+
+        /* 4-option MCQ */
+        .mcq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 8px;
         }
 
-        .vocab-card .word {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .vocab-card .level {
-            font-size: 0.6rem;
-            background: #f1f5f9;
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-weight: 700;
-            color: #475569;
-            letter-spacing: 0.5px;
-        }
-
-        .vocab-card .ipa {
-            color: #64748b;
-            font-size: 0.85rem;
-            font-weight: 400;
-            margin-top: 2px;
-        }
-
-        .vocab-card .meaning {
-            color: #1e293b;
-            font-size: 1rem;
-            font-weight: 500;
-            margin-top: 8px;
-            padding: 8px 14px;
-            background: #f8fafc;
-            border-radius: 12px;
-        }
-
-        .vocab-card .example {
-            color: #475569;
-            font-size: 0.9rem;
-            font-style: italic;
-            margin-top: 10px;
+        .mcq-opt {
+            text-align: left;
             padding: 10px 14px;
-            background: #f1f5f9;
-            border-radius: 12px;
-            border-left: 3px solid #94a3b8;
-            line-height: 1.5;
-        }
-
-        .vocab-card .example::before {
-            content: "📌 ";
-            font-style: normal;
-        }
-
-        .vocab-card .collocations {
-            margin-top: 10px;
-            padding: 10px 14px;
-            background: #fef3c7;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            color: #92400e;
-            line-height: 1.6;
-        }
-
-        .vocab-card .collocations::before {
-            content: "🔗 Collocations: ";
-            font-weight: 700;
-        }
-
-        .vocab-card .word-family {
-            margin-top: 8px;
-            padding: 10px 14px;
-            background: #e0f2fe;
-            border-radius: 12px;
-            font-size: 0.82rem;
-            color: #0369a1;
-            line-height: 1.7;
-        }
-
-        .vocab-card .word-family::before {
-            content: "📚 Word family: ";
-            font-weight: 700;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .vocab-card .word-family .wf-item {
-            display: block;
-            padding: 2px 0;
-        }
-
-        .vocab-card .word-family .wf-item .wf-word {
+            border-radius: 11px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #0c4a6e;
+            cursor: pointer;
+            transition: all 0.15s;
         }
 
-        .vocab-card .word-family .wf-item .wf-example {
-            color: #475569;
-            font-style: italic;
+        .mcq-opt:hover:not(:disabled) { border-color: var(--primary-btn); background: #f4f1fc; }
+        .mcq-opt.correct { background: var(--pastel-mint); border-color: var(--secondary-btn); color: var(--pastel-mint-ink); }
+        .mcq-opt.wrong { background: var(--pastel-rose); border-color: #b84255; color: var(--pastel-rose-ink); }
+
+        /* Matching rows */
+        .match-group-title {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--pastel-lavender-ink);
+            margin: 14px 0 8px;
         }
 
-        .vocab-card .pos-tag {
-            display: inline-block;
-            padding: 2px 12px;
-            border-radius: 40px;
-            font-size: 0.65rem;
+        .match-row {
+            display: grid;
+            grid-template-columns: minmax(160px, 240px) 1fr;
+            gap: 12px;
+            align-items: center;
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+
+        .match-row.is-correct { border-color: #6bc09d; background: #f0faf5; }
+        .match-row.is-wrong { border-color: #d97a89; background: #fdf2f4; }
+
+        .match-word { font-weight: 800; color: var(--ink-main); font-size: 0.94rem; }
+
+        .match-select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            outline: none;
+        }
+
+        /* Gap fill */
+        .word-bank {
+            background: var(--bg-canvas);
+            border: 1.5px dashed var(--border-strong);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .bank-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.83rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--primary-btn);
         }
 
-        .pos-tag.noun { background: #dbeafe; color: #1d4ed8; }
-        .pos-tag.verb { background: #d1fae5; color: #059669; }
-        .pos-tag.adj { background: #fce7f3; color: #be185d; }
-        .pos-tag.phrase { background: #e0e7ff; color: #4338ca; }
-        .pos-tag.adv { background: #fef08a; color: #854d0e; }
-
-        .empty-msg {
-            color: #94a3b8;
-            text-align: center;
-            padding: 40px 20px;
-            font-size: 1.1rem;
-            background: rgba(255,255,255,0.03);
-            border-radius: 24px;
-            border: 1px dashed rgba(255,255,255,0.1);
+        .q-input {
+            width: 100%;
+            max-width: 420px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            outline: none;
         }
 
-        .text-center { text-align: center; }
-        .mt-20 { margin-top: 20px; }
+        .q-input:focus { border-color: var(--primary-btn); }
+
+        .q-feedback { margin-top: 8px; font-size: 0.85rem; font-weight: 600; display: none; }
+        .q-feedback.show { display: block; }
+        .q-feedback.ok { color: var(--pastel-mint-ink); }
+        .q-feedback.no { color: var(--pastel-rose-ink); }
+
+        .practice-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .score-pill {
+            background: var(--pastel-amber);
+            color: var(--pastel-amber-ink);
+            border: 1px solid #d9b166;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.88rem;
+        }
+
+        /* Flashcard Tab */
+        .fc-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-scene { perspective: 1100px; height: 320px; cursor: pointer; margin-bottom: 18px; }
+
+        .fc-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .fc-inner.flipped { transform: rotateY(180deg); }
+
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: linear-gradient(155deg, #ffffff 0%, #f5f0fa 100%);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .fc-back { transform: rotateY(180deg); background: linear-gradient(155deg, #ffffff 0%, #eef8f3 100%); }
+        .fc-top { display: flex; justify-content: space-between; align-items: center; }
+        .fc-center { text-align: center; margin: auto 0; }
+        .fc-word { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 800; color: var(--ink-main); }
+        .fc-ipa { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--ink-muted); margin-top: 4px; }
+        .fc-meaning { font-size: 1.25rem; font-weight: 800; color: var(--secondary-btn); margin-bottom: 10px; }
+
+        .fc-extra {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            text-align: left;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .fc-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
         footer {
             text-align: center;
-            margin-top: 50px;
-            color: #94a3b8;
-            font-size: 0.85rem;
-            border-top: 1px solid #334155;
-            padding-top: 30px;
+            margin-top: 44px;
+            color: var(--ink-muted);
+            font-size: 0.84rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 680px) {
+            .hero-card { padding: 16px 18px; }
+            .vocab-grid { grid-template-columns: 1fr; }
+            .match-row { grid-template-columns: 1fr; gap: 6px; }
+            .tab-btn { padding: 9px 14px; font-size: 0.88rem; }
+            .practice-box { padding: 16px; }
+            .fc-scene { height: 350px; }
         }
     </style>
 </head>
 <body>
-
 <div class="container">
-
-    <!-- ===== HEADER ===== -->
-    <header class="header">
-        <div class="header-left">
-            <a href="../index.html" class="home-btn">
-                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                Trang chủ
-            </a>
-            <div class="header-title">
-                🤖 Unit 6: <span>Artificial Intelligence</span>
-            </div>
+    <!-- Header -->
+    <header class="hero-card">
+        <div class="hero-left">
+            <h1>Unit 6: Artificial Intelligence</h1>
+            <div class="hero-brand">Ms. Nhi's English Class</div>
+            <div class="subtitle">Automation, Ethics &amp; Human-AI Collaboration</div>
         </div>
-        <div class="header-badge">
-            🧠 37 từ vựng B1–C2
+        <div class="hero-right">
+            <a href="../index.html" class="tool-btn">← Trang chủ</a>
         </div>
     </header>
 
-    <!-- ===== MAIN TABS ===== -->
-    <div class="main-tabs">
-        <button class="main-tab-btn active" data-main="main-test1">
-            📘 TEST 01 <span class="badge-count">16 từ</span>
-        </button>
-        <button class="main-tab-btn" data-main="main-test2">
-            📗 TEST 02 <span class="badge-count">21 từ</span>
-        </button>
+    <!-- Main 3 Tabs -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab-vocab">📖 Tổng hợp từ vựng</button>
+        <button class="tab-btn" data-tab="tab-practice">✍️ Luyện tập</button>
+        <button class="tab-btn" data-tab="tab-flashcard">🎴 Flashcard</button>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: TEST 01 ===== -->
-    <!-- ========================================================= -->
-    <div id="main-test1" class="main-tab-content active-main">
-
-        <!-- ===== SEARCH BAR ===== -->
-        <div class="search-wrapper" data-search-target="test1">
-            <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Tìm từ vựng theo từ khóa..." aria-label="Tìm kiếm từ vựng">
-            <button class="search-clear" aria-label="Xóa tìm kiếm">✕</button>
-            <span class="search-count"></span>
+    <!-- TAB 1: TỔNG HỢP TỪ VỰNG (PHÂN 3 MỤC: TỪ / COLLOCATIONS / PHRASAL VERB) -->
+    <div id="tab-vocab" class="tab-content active-tab">
+        <div class="toolbar-panel">
+            <div class="search-card">
+                <input type="text" id="vocabSearchInput" placeholder="🔍 Tìm từ vựng, nghĩa tiếng Việt, collocation hoặc word form..." autocomplete="off">
+                <button id="vocabSearchBtn" type="button">Tìm kiếm</button>
+            </div>
+            <div class="pill-row" id="vocabCategoryPills">
+                <button class="pill-btn active" data-cat="all" type="button">Tất cả</button>
+                <button class="pill-btn" data-cat="word" type="button">📘 Từ vựng</button>
+                <button class="pill-btn" data-cat="collocation" type="button">🔗 Collocations</button>
+                <button class="pill-btn" data-cat="phrasal" type="button">⚡ Phrasal Verbs</button>
+            </div>
         </div>
-        <div class="search-no-result" data-search-target="test1">
-            <span class="emoji">🔎</span>
-            Không tìm thấy từ vựng nào khớp với <strong></strong>
-        </div>
-
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="test1-nouns">
-                <span class="icon">🏷️</span> Danh từ <span class="badge-count">9</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test1-verbs">
-                <span class="icon">⚡</span> Động từ <span class="badge-count">3</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test1-adj">
-                <span class="icon">🎨</span> Tính từ <span class="badge-count">4</span>
-            </button>
-        </div>
-
-        <div id="test1-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test1NounGrid"></div></div>
-        <div id="test1-verbs" class="sub-tab-content"><div class="vocab-grid" id="test1VerbGrid"></div></div>
-        <div id="test1-adj" class="sub-tab-content"><div class="vocab-grid" id="test1AdjGrid"></div></div>
-        <div id="test1-phrase" class="sub-tab-content"><div class="vocab-grid" id="test1PhraseGrid"></div></div>
+        <div id="vocabSectionsContainer"></div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ===== MAIN TAB: TEST 02 ===== -->
-    <!-- ========================================================= -->
-    <div id="main-test2" class="main-tab-content">
-
-        <!-- ===== SEARCH BAR ===== -->
-        <div class="search-wrapper" data-search-target="test2">
-            <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Tìm từ vựng theo từ khóa..." aria-label="Tìm kiếm từ vựng">
-            <button class="search-clear" aria-label="Xóa tìm kiếm">✕</button>
-            <span class="search-count"></span>
-        </div>
-        <div class="search-no-result" data-search-target="test2">
-            <span class="emoji">🔎</span>
-            Không tìm thấy từ vựng nào khớp với <strong></strong>
+    <!-- TAB 2: LUYỆN TẬP (NHỚ NGHĨA – COVER HẾT TOÀN BỘ TỪ VỰNG) -->
+    <div id="tab-practice" class="tab-content">
+        <div class="practice-nav">
+            <button class="pill-btn active" data-mode="mcq" type="button">1. Chọn nghĩa tiếng Việt (4 đáp án)</button>
+            <button class="pill-btn" data-mode="match" type="button">2. Nối từ với định nghĩa</button>
+            <button class="pill-btn" data-mode="gap" type="button">3. Điền từ vào ô trống</button>
         </div>
 
-        <div class="sub-tabs">
-            <button class="sub-tab-btn active" data-sub="test2-nouns">
-                <span class="icon">🏷️</span> Danh từ <span class="badge-count">12</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test2-verbs">
-                <span class="icon">⚡</span> Động từ <span class="badge-count">5</span>
-            </button>
-            <button class="sub-tab-btn" data-sub="test2-adj">
-                <span class="icon">🎨</span> Tính từ <span class="badge-count">4</span>
-            </button>
+        <div class="practice-box">
+            <div class="practice-head">
+                <h2 id="practiceTitle">1. Chọn nghĩa tiếng Việt phù hợp</h2>
+                <button class="tool-btn sm" type="button" onclick="rebuildPractice()">🔄 Xáo trộn &amp; Làm lại</button>
+            </div>
+            <div id="practiceBank" class="word-bank" style="display:none;"></div>
+            <div id="practiceStage"></div>
+            <div class="practice-actions" id="practiceActions">
+                <span class="score-pill" id="practiceScore">Chưa chấm điểm</span>
+                <button class="tool-btn primary" id="practiceCheckBtn" type="button" onclick="checkPractice()">✓ Kiểm tra đáp án</button>
+            </div>
         </div>
+    </div>
 
-        <div id="test2-nouns" class="sub-tab-content active-sub"><div class="vocab-grid" id="test2NounGrid"></div></div>
-        <div id="test2-verbs" class="sub-tab-content"><div class="vocab-grid" id="test2VerbGrid"></div></div>
-        <div id="test2-adj" class="sub-tab-content"><div class="vocab-grid" id="test2AdjGrid"></div></div>
+    <!-- TAB 3: FLASHCARD (XÁO TRỘN NGẪU NHIÊN) -->
+    <div id="tab-flashcard" class="tab-content">
+        <div class="fc-wrapper">
+            <div id="fcStage"></div>
+        </div>
     </div>
 
     <footer>
-        Hệ thống từ vựng chuyên sâu luyện thi THPTQG | Ms.Nhi's English Class<br>
+        Ms. Nhi's English Class · Unit 6: Artificial Intelligence
     </footer>
 </div>
 
 <script>
-    // ================================================================
-    //  DATA: UNIT 6: ARTIFICIAL INTELLIGENCE - TEST 01 & TEST 02
-    // ================================================================
-    const vocabularyData = [
-        // ===================== TEST 01 =====================
-        // ---- NOUNS (9) ----
-        { word: "automation", ipa: "/ˌɔː.təˈmeɪ.ʃən/", meaning: "sự tự động hóa", level: "B2", pos: "noun", test: "test1",
-          example: "This change is primarily due to automation, which is transforming industries.",
-          collocations: "process automation, factory automation, full automation",
-          wordFamily: "automate (v): The factory has automated many of its processes.<br>automated (adj): The system is fully automated." },
+    // =========================================================================
+    // KHO TỪ VỰNG UNIT 6: ARTIFICIAL INTELLIGENCE
+    // Phân loại: 'word' | 'collocation' | 'phrasal'
+    // Bạn có thể thêm/xoá bất kỳ mục nào mà không cần sửa số đếm ở đâu cả.
+    // =========================================================================
+    const VOCAB_LIST = [
+        // ---------- 1. TỪ VỰNG ----------
+        {
+            category: "word",
+            word: "automation",
+            ipa: "/ˌɔː.təˈmeɪ.ʃən/",
+            meaning: "sự tự động hóa",
+            example: "This change is primarily due to automation, which is transforming industries.",
+            exampleVi: "Sự thay đổi này chủ yếu là do tự động hóa đang làm biến đổi nhiều ngành công nghiệp.",
+            collocations: "process automation (tự động hóa quy trình), full automation (tự động hóa hoàn toàn)",
+            wordForms: [
+                { form: "automate (v)", ex: "The factory has automated many of its repetitive assembly tasks." },
+                { form: "automated (adj)", ex: "The warehouse uses an automated sorting system to speed up delivery." }
+            ]
+        },
+        {
+            category: "word",
+            word: "accuracy",
+            ipa: "/ˈæk.jə.rə.si/",
+            meaning: "độ chính xác",
+            example: "AI tools have helped detect diseases with some systems reaching 90% accuracy.",
+            exampleVi: "Các công cụ AI đã giúp phát hiện bệnh với một số hệ thống đạt độ chính xác 90%.",
+            collocations: "diagnostic accuracy (độ chính xác chẩn đoán), high accuracy (độ chính xác cao)",
+            wordForms: [
+                { form: "accurate (adj)", ex: "The weather forecast provided by the model is remarkably accurate." },
+                { form: "accurately (adv)", ex: "The sensor measures room temperature accurately within a second." }
+            ]
+        },
+        {
+            category: "word",
+            word: "bias",
+            ipa: "/ˈbaɪ.əs/",
+            meaning: "sự thiên vị, thành kiến",
+            example: "AI used for hiring has been shown to have biases, leading to unfair treatment.",
+            exampleVi: "AI dùng trong tuyển dụng từng bị phát hiện có thiên vị, dẫn đến đối xử thiếu công bằng.",
+            collocations: "gender bias (thiên vị giới), avoid bias (tránh thành kiến)",
+            wordForms: [
+                { form: "biased (adj)", ex: "The training dataset was criticized for being biased against certain groups." },
+                { form: "unbiased (adj)", ex: "We need an unbiased opinion before approving the final software release." }
+            ]
+        },
+        {
+            category: "word",
+            word: "oversight",
+            ipa: "/ˈəʊ.və.saɪt/",
+            meaning: "sự giám sát, sự quản lý",
+            example: "This law includes rules for human oversight so people understand AI decisions.",
+            exampleVi: "Đạo luật này bao gồm các quy định về sự giám sát của con người để hiểu rõ quyết định của AI.",
+            collocations: "human oversight (sự giám sát của con người), regulatory oversight (giám sát pháp lý)",
+            wordForms: [
+                { form: "oversee (v)", ex: "A senior engineer oversees all safety checks before launch." }
+            ]
+        },
+        {
+            category: "word",
+            word: "ethics",
+            ipa: "/ˈeθ.ɪks/",
+            meaning: "đạo đức học, các nguyên tắc đạo đức",
+            example: "As AI becomes a bigger part of daily life, questions about its ethics grow more important.",
+            exampleVi: "Khi AI trở thành một phần lớn hơn của đời sống, các câu hỏi về đạo đức AI càng trở nên quan trọng.",
+            collocations: "AI ethics (đạo đức AI), ethical standards (chuẩn mực đạo đức)",
+            wordForms: [
+                { form: "ethical (adj)", ex: "Companies need clear ethical guidelines when collecting user data." },
+                { form: "ethically (adv)", ex: "Developers must ensure automated systems operate ethically." }
+            ]
+        },
+        {
+            category: "word",
+            word: "obsolete",
+            ipa: "/ˈɒb.sə.liːt/",
+            meaning: "lỗi thời, không còn được sử dụng",
+            example: "Certain routine roles become obsolete, while AI engineers rise in demand.",
+            exampleVi: "Một số công việc lặp lại trở nên lỗi thời, trong khi kỹ sư AI ngày càng được săn đón.",
+            collocations: "become obsolete (trở nên lỗi thời), obsolete technology (công nghệ lỗi thời)",
+            wordForms: [
+                { form: "obsolescence (n)", ex: "The rapid obsolescence of older hardware pushes firms to upgrade." }
+            ]
+        },
+        {
+            category: "word",
+            word: "accountable",
+            ipa: "/əˈkaʊn.tə.bəl/",
+            meaning: "chịu trách nhiệm giải trình",
+            example: "One big issue is who should be held accountable when an AI system causes harm.",
+            exampleVi: "Một vấn đề lớn là ai phải chịu trách nhiệm giải trình khi hệ thống AI gây ra thiệt hại.",
+            collocations: "be accountable for (chịu trách nhiệm về), hold someone accountable (quy trách nhiệm)",
+            wordForms: [
+                { form: "accountability (n)", ex: "Public institutions demand strict accountability from tech developers." }
+            ]
+        },
+        {
+            category: "word",
+            word: "transparent",
+            ipa: "/trænsˈpær.ənt/",
+            meaning: "minh bạch, rõ ràng",
+            example: "Developers need to be transparent about how AI models reach their conclusions.",
+            exampleVi: "Các nhà phát triển cần minh bạch về cách mô hình AI đưa ra kết luận.",
+            collocations: "transparent process (quy trình minh bạch), transparent decision-making (ra quyết định minh bạch)",
+            wordForms: [
+                { form: "transparency (n)", ex: "Transparency builds long-term trust with both users and regulators." },
+                { form: "transparently (adv)", ex: "The company operates transparently whenever it updates its privacy policy." }
+            ]
+        },
+        {
+            category: "word",
+            word: "overreliance",
+            ipa: "/ˌəʊ.və.rɪˈlaɪ.əns/",
+            meaning: "sự phụ thuộc quá mức",
+            example: "Overreliance on AI may cause students to stop thinking critically for themselves.",
+            exampleVi: "Sự phụ thuộc quá mức vào AI có thể khiến học sinh ngừng tự tư duy phản biện.",
+            collocations: "overreliance on technology (phụ thuộc quá mức vào công nghệ)",
+            wordForms: [
+                { form: "rely (v)", ex: "Many office workers rely on smart assistants to draft daily emails." },
+                { form: "reliance (n)", ex: "Heavy reliance on automation can weaken basic manual skills." },
+                { form: "reliant (adj)", ex: "Learners should not become overly reliant on instant translations." }
+            ]
+        },
+        {
+            category: "word",
+            word: "authenticity",
+            ipa: "/ˌɔː.θenˈtɪs.ə.ti/",
+            meaning: "tính xác thực, tính chân thật",
+            example: "The depth and authenticity of human artistic expression remain unparalleled.",
+            exampleVi: "Chiều sâu và tính chân thật trong biểu đạt nghệ thuật của con người vẫn chưa gì sánh được.",
+            collocations: "sense of authenticity (cảm giác chân thực), question the authenticity (nghi ngờ tính xác thực)",
+            wordForms: [
+                { form: "authentic (adj)", ex: "Audiences appreciate authentic stories rooted in lived experience." },
+                { form: "authentically (adv)", ex: "The documentary captures village life authentically." }
+            ]
+        },
+        {
+            category: "word",
+            word: "consciousness",
+            ipa: "/ˈkɒn.ʃəs.nəs/",
+            meaning: "ý thức, sự nhận thức",
+            example: "AI lacks consciousness and emotional awareness, making true original feeling impossible.",
+            exampleVi: "AI thiếu ý thức và nhận thức cảm xúc nên không thể có cảm giác thực sự nguyên bản.",
+            collocations: "human consciousness (ý thức con người), regain consciousness (tỉnh lại)",
+            wordForms: [
+                { form: "conscious (adj)", ex: "Developers should remain conscious of potential social side effects." }
+            ]
+        },
+        {
+            category: "word",
+            word: "simulate",
+            ipa: "/ˈsɪm.jə.leɪt/",
+            meaning: "mô phỏng, giả lập",
+            example: "AI can simulate emotional responses through text, yet it feels nothing inside.",
+            exampleVi: "AI có thể mô phỏng phản hồi cảm xúc qua văn bản nhưng thực chất không hề có cảm xúc.",
+            collocations: "simulate human empathy (mô phỏng sự đồng cảm), simulate reality (giả lập thực tế)",
+            wordForms: [
+                { form: "simulation (n)", ex: "Pilot training relies heavily on computer flight simulation." },
+                { form: "simulator (n)", ex: "A driving simulator lets beginners practise safely before hitting the road." }
+            ]
+        },
+        {
+            category: "word",
+            word: "unprecedented",
+            ipa: "/ʌnˈpres.ɪ.den.tɪd/",
+            meaning: "chưa từng có tiền lệ",
+            example: "The rapid growth of generative AI represents unprecedented technological progress.",
+            exampleVi: "Sự phát triển nhanh của AI tạo sinh đại diện cho bước tiến công nghệ chưa từng có tiền lệ.",
+            collocations: "unprecedented growth (tăng trưởng chưa từng có), unprecedented level (mức độ chưa từng thấy)",
+            wordForms: [
+                { form: "precedent (n)", ex: "The court ruling set an important precedent for copyright law." }
+            ]
+        },
+        {
+            category: "word",
+            word: "unparalleled",
+            ipa: "/ʌnˈpær.ə.leld/",
+            meaning: "không có gì sánh bằng, vô song",
+            example: "The speed at which algorithms process huge datasets is unparalleled.",
+            exampleVi: "Tốc độ các thuật toán xử lý tập dữ liệu khổng lồ là không có gì sánh bằng.",
+            collocations: "unparalleled success (thành công vô song), unparalleled opportunity (cơ hội hiếm có)",
+            wordForms: [
+                { form: "parallel (n)", ex: "Historians draw parallels between printing and modern digital media." }
+            ]
+        },
 
-        { word: "accuracy", ipa: "/ˈæk.jə.rə.si/", meaning: "độ chính xác", level: "B2", pos: "noun", test: "test1",
-          example: "AI tools have helped detect diseases with some tools reaching 90% accuracy.",
-          collocations: "high accuracy, diagnostic accuracy, improve accuracy",
-          wordFamily: "accurate (adj): The information is accurate.<br>accurately (adv): The machine measures accurately." },
+        // ---------- 2. COLLOCATIONS ----------
+        {
+            category: "collocation",
+            word: "take responsibility",
+            ipa: "/teɪk rɪˌspɒn.sɪˈbɪl.ə.ti/",
+            meaning: "nhận trách nhiệm về hành động hoặc kết quả",
+            example: "People must take responsibility for AI and ensure automated systems act fairly.",
+            exampleVi: "Con người cần nhận trách nhiệm về AI và đảm bảo các hệ thống tự động vận hành công bằng.",
+            collocations: "take responsibility for something / shared responsibility",
+            wordForms: []
+        },
+        {
+            category: "collocation",
+            word: "detect a disease",
+            ipa: "/dɪˈtekt ə dɪˈziːz/",
+            meaning: "phát hiện sớm bệnh lý",
+            example: "Medical imaging software can detect a disease months before obvious symptoms appear.",
+            exampleVi: "Phần mềm chẩn đoán hình ảnh y tế có thể phát hiện bệnh nhiều tháng trước khi xuất hiện triệu chứng rõ rệt.",
+            collocations: "detect early signs / early detection",
+            wordForms: []
+        },
+        {
+            category: "collocation",
+            word: "boost creativity",
+            ipa: "/buːst ˌkriː.eɪˈtɪv.ə.ti/",
+            meaning: "thúc đẩy, khơi gợi sự sáng tạo",
+            example: "Used wisely, interactive apps can boost creativity during classroom brainstorming.",
+            exampleVi: "Nếu dùng hợp lý, các ứng dụng tương tác có thể thúc đẩy sự sáng tạo khi động não trên lớp.",
+            collocations: "boost creativity / creative thinking",
+            wordForms: []
+        },
+        {
+            category: "collocation",
+            word: "generate new content",
+            ipa: "/ˈdʒen.ə.reɪt njuː ˈkɒn.tent/",
+            meaning: "tạo ra nội dung mới (văn bản, hình ảnh, ý tưởng)",
+            example: "Modern language models scan patterns in data to generate new content within seconds.",
+            exampleVi: "Các mô hình ngôn ngữ hiện đại quét quy luật dữ liệu để tạo ra nội dung mới chỉ trong vài giây.",
+            collocations: "generate ideas / generate content",
+            wordForms: []
+        },
 
-        { word: "bias", ipa: "/ˈbaɪ.əs/", meaning: "sự thiên vị, sự thành kiến", level: "C1", pos: "noun", test: "test1",
-          example: "AI used for hiring has been shown to have biases, leading to unfair treatment.",
-          collocations: "racial bias, gender bias, avoid bias",
-          wordFamily: "biased (adj): The judge was accused of being biased.<br>unbiased (adj): We need an unbiased opinion." },
-
-        { word: "oversight", ipa: "/ˈəʊ.və.saɪt/", meaning: "sự giám sát, sự quản lý", level: "C1", pos: "noun", test: "test1",
-          example: "This law includes rules for human oversight and making sure people understand AI decisions.",
-          collocations: "human oversight, government oversight, provide oversight",
-          wordFamily: "oversee (v): The manager oversees all operations." },
-
-        { word: "consequence", ipa: "/ˈkɒn.sɪ.kwəns/", meaning: "hậu quả, kết quả", level: "B2", pos: "noun", test: "test1",
-          example: "Developers need to understand the consequences of their work.",
-          collocations: "serious consequences, unintended consequences, face the consequences",
-          wordFamily: "consequent (adj): The consequent changes affected everyone.<br>consequently (adv): He didn't study; consequently, he failed." },
-
-        { word: "responsibility", ipa: "/rɪˌspɒn.sɪˈbɪl.ə.ti/", meaning: "trách nhiệm", level: "B2", pos: "noun", test: "test1",
-          example: "People also need to take responsibility for AI and ensure systems work fairly.",
-          collocations: "take responsibility, sense of responsibility, shared responsibility",
-          wordFamily: "responsible (adj): He is responsible for the project.<br>irresponsible (adj) (trái nghĩa): It was irresponsible to ignore the rules." },
-
-        { word: "routine", ipa: "/ruːˈtiːn/", meaning: "thói quen, công việc thường ngày", level: "B2", pos: "noun", test: "test1",
-          example: "AI has become part of everyday routines.",
-          collocations: "daily routine, routine task, part of a routine",
-          wordFamily: "routine (adj): It's a routine check-up." },
-
-        { word: "healthcare", ipa: "/ˈhelθ.keər/", meaning: "chăm sóc sức khỏe", level: "B2", pos: "noun", test: "test1",
-          example: "One of the most exciting uses of AI is in healthcare, where it helps doctors treat patients better.",
-          collocations: "healthcare system, healthcare professionals, healthcare industry",
-          wordFamily: "" },
-
-        { word: "ethics", ipa: "/ˈeθ.ɪks/", meaning: "đạo đức học, các nguyên tắc đạo đức", level: "C1", pos: "noun", test: "test1",
-          example: "As AI becomes a bigger part of our lives, questions about its ethics are becoming more important.",
-          collocations: "AI ethics, medical ethics, ethical standards",
-          wordFamily: "ethical (adj): We need ethical guidelines for AI.<br>ethically (adv): The company behaves ethically." },
-
-        // ---- VERBS (3) ----
-        { word: "automate", ipa: "/ˈɔː.tə.meɪt/", meaning: "tự động hóa", level: "B2", pos: "verb", test: "test1",
-          example: "This change is primarily due to automation, which is transforming industries.",
-          collocations: "automate a process, fully automated",
-          wordFamily: "automation (n): Automation is replacing many manual jobs.<br>automated (adj): The factory uses an automated assembly line." },
-
-        { word: "detect", ipa: "/dɪˈtekt/", meaning: "phát hiện, nhận ra", level: "B2", pos: "verb", test: "test1",
-          example: "AI systems have helped detect diseases like cancer early.",
-          collocations: "detect a disease, detect early signs, detect a problem",
-          wordFamily: "detection (n): Early detection is key to successful treatment.<br>detective (n): He works as a private detective." },
-
-        { word: "transform", ipa: "/trænsˈfɔːm/", meaning: "biến đổi, thay đổi hoàn toàn", level: "B2", pos: "verb", test: "test1",
-          example: "Automation is transforming industries and workflows.",
-          collocations: "transform an industry, transform lives",
-          wordFamily: "transformation (n): The transformation of the economy is remarkable.<br>transformative (adj): Technology has a transformative effect." },
-
-        // ---- ADJECTIVES (4) ----
-        { word: "obsolete", ipa: "/ˈɒb.sə.liːt/", meaning: "lỗi thời, không còn được sử dụng", level: "C1", pos: "adj", test: "test1",
-          example: "Certain roles become obsolete, while others like AI engineers will rise in demand.",
-          collocations: "become obsolete, obsolete technology, obsolete equipment",
-          wordFamily: "obsolescence (n): The obsolescence of old machinery is inevitable." },
-
-        { word: "accountable", ipa: "/əˈkaʊn.tə.bəl/", meaning: "chịu trách nhiệm, có trách nhiệm giải trình", level: "C1", pos: "adj", test: "test1",
-          example: "One big issue is who should be held accountable when AI causes harm.",
-          collocations: "hold someone accountable, be accountable for something",
-          wordFamily: "accountability (n): The company has a strong culture of accountability." },
-
-        { word: "transparent", ipa: "/trænsˈpær.ənt/", meaning: "minh bạch, rõ ràng", level: "C1", pos: "adj", test: "test1",
-          example: "We need to be transparent about how AI makes decisions.",
-          collocations: "transparent process, transparent decision-making, transparent system",
-          wordFamily: "transparency (n): Transparency builds trust with the public.<br>transparently (adv): The company operates transparently." },
-
-        { word: "ethical", ipa: "/ˈeθ.ɪ.kəl/", meaning: "có đạo đức, hợp đạo lý", level: "C1", pos: "adj", test: "test1",
-          example: "We need to ensure AI systems work ethically.",
-          collocations: "ethical issues, ethical standards, ethical considerations",
-          wordFamily: "ethic (n): Medical ethics is an important field.<br>ethics (n): She studies ethics at university." },
-
-        // ===================== TEST 02 =====================
-        // ---- NOUNS (12) ----
-        { word: "creativity", ipa: "/ˌkriː.eɪˈtɪv.ə.ti/", meaning: "sự sáng tạo, tính sáng tạo", level: "B2", pos: "noun", test: "test2",
-          example: "Experts discussed how AI can boost creativity in classrooms.",
-          collocations: "boost creativity, creative thinking, creative process",
-          wordFamily: "creative (adj): She is a very creative artist.<br>creatively (adv): He solved the problem creatively.<br>create (v): The artist creates beautiful paintings." },
-
-        { word: "overreliance", ipa: "/ˌəʊ.və.rɪˈlaɪ.əns/", meaning: "sự phụ thuộc quá mức", level: "C1", pos: "noun", test: "test2",
-          example: "Overreliance on AI may cause students to stop thinking for themselves.",
-          collocations: "overreliance on technology, overreliance on something",
-          wordFamily: "rely (v): Many people rely on AI for daily tasks.<br>reliance (n): The reliance on technology is increasing.<br>reliant (adj): We are too reliant on machines." },
-
-        { word: "engagement", ipa: "/ɪnˈɡeɪdʒ.mənt/", meaning: "sự tham gia, sự tương tác", level: "B2", pos: "noun", test: "test2",
-          example: "AI can boost engagement in class, making learning more personal and dynamic.",
-          collocations: "student engagement, boost engagement, active engagement",
-          wordFamily: "engage (v): The teacher tries to engage all students.<br>engaged (adj): The students are engaged in group work.<br>engaging (adj): The lesson was very engaging." },
-
-        { word: "dependence", ipa: "/dɪˈpen.dəns/", meaning: "sự phụ thuộc", level: "B2", pos: "noun", test: "test2",
-          example: "Reduce dependence on AI by encouraging real practice and group work.",
-          collocations: "dependence on something, reduce dependence, drug dependence",
-          wordFamily: "depend (v): Success depends on many factors.<br>dependent (adj): Children are dependent on their parents.<br>independently (adv) (trái nghĩa): Students should think independently." },
-
-        { word: "authenticity", ipa: "/ˌɔː.θenˈtɪs.ə.ti/", meaning: "tính xác thực, tính chân thật", level: "C1", pos: "noun", test: "test2",
-          example: "The depth and authenticity of human artistic expression remain unparalleled.",
-          collocations: "sense of authenticity, cultural authenticity, question the authenticity",
-          wordFamily: "authentic (adj): This is an authentic painting.<br>authentically (adv): The restaurant serves authentically Vietnamese food." },
-
-        { word: "empathy", ipa: "/ˈem.pə.θi/", meaning: "sự đồng cảm, sự thấu hiểu", level: "C1", pos: "noun", test: "test2",
-          example: "AI can simulate empathy through language, but it does not actually feel anything.",
-          collocations: "feel empathy, show empathy, lack empathy",
-          wordFamily: "empathetic (adj): She is an empathetic listener.<br>empathize (v): He can empathize with his students' struggles." },
-
-        { word: "consciousness", ipa: "/ˈkɒn.ʃəs.nəs/", meaning: "ý thức, sự tỉnh táo", level: "C1", pos: "noun", test: "test2",
-          example: "AI lacks consciousness and emotional awareness, making it incapable of truly original thought.",
-          collocations: "human consciousness, lose consciousness, regain consciousness",
-          wordFamily: "conscious (adj): He was conscious of his mistake.<br>unconsciously (adv): She unconsciously tapped her foot." },
-
-        { word: "simulation", ipa: "/ˌsɪm.jəˈleɪ.ʃən/", meaning: "sự mô phỏng", level: "C1", pos: "noun", test: "test2",
-          example: "AI responses are based on simulation of human empathy.",
-          collocations: "computer simulation, simulation technology, flight simulation",
-          wordFamily: "simulate (v): The machine simulates human behavior.<br>simulator (n): The driving simulator helps students practice." },
-
-        { word: "integration", ipa: "/ˌɪn.tɪˈɡreɪ.ʃən/", meaning: "sự tích hợp, sự hòa nhập", level: "C1", pos: "noun", test: "test2",
-          example: "As AI becomes more integrated into our lives, people wonder if machines can experience emotions.",
-          collocations: "AI integration, social integration, cultural integration",
-          wordFamily: "integrate (v): AI is becoming integrated into daily life.<br>integrated (adj): The school offers an integrated curriculum." },
-
-        { word: "collaboration", ipa: "/kəˌlæb.əˈreɪ.ʃən/", meaning: "sự hợp tác, sự cộng tác", level: "B2", pos: "noun", test: "test2",
-          example: "AI should be viewed as a collaborator rather than a replacement.",
-          collocations: "international collaboration, collaborative project, teamwork",
-          wordFamily: "collaborate (v): The two companies collaborated on the project.<br>collaborative (adj): The team had a collaborative approach." },
-
-        { word: "advancement", ipa: "/ədˈvɑːns.mənt/", meaning: "sự tiến bộ, sự phát triển", level: "B2", pos: "noun", test: "test2",
-          example: "The advancement of AI has been remarkable.",
-          collocations: "technological advancement, career advancement, scientific advancement",
-          wordFamily: "advance (v): Technology continues to advance rapidly.<br>advanced (adj): We use advanced technology." },
-
-        { word: "emotion", ipa: "/ɪˈməʊ.ʃən/", meaning: "cảm xúc", level: "B2", pos: "noun", test: "test2",
-          example: "AI cannot experience emotions like humans do.",
-          collocations: "human emotion, express emotion, emotional response",
-          wordFamily: "emotional (adj): She is very emotional.<br>emotionally (adv): He was emotionally affected." },
-
-        // ---- VERBS (5) ----
-        { word: "brainstorm", ipa: "/ˈbreɪn.stɔːm/", meaning: "động não, cùng nhau nghĩ ra ý tưởng", level: "B2", pos: "verb", test: "test2",
-          example: "AI tools help students brainstorm ideas.",
-          collocations: "brainstorm ideas, brainstorming session",
-          wordFamily: "brainstorming (n): The team had a brainstorming session." },
-
-        { word: "equip", ipa: "/ɪˈkwɪp/", meaning: "trang bị, cung cấp", level: "B2", pos: "verb", test: "test2",
-          example: "AI can equip learners with problem-solving skills.",
-          collocations: "equip someone with something, well-equipped",
-          wordFamily: "equipment (n): The laboratory has modern equipment.<br>equipped (adj): The students are well-equipped with digital skills." },
-
-        { word: "mimic", ipa: "/ˈmɪm.ɪk/", meaning: "bắt chước, mô phỏng", level: "C1", pos: "verb", test: "test2",
-          example: "AI can mimic certain aspects of creativity, but lacks true understanding.",
-          collocations: "mimic behavior, mimic emotions",
-          wordFamily: "mimicry (n): The bird's mimicry is impressive." },
-
-        { word: "simulate", ipa: "/ˈsɪm.jə.leɪt/", meaning: "mô phỏng, giả lập", level: "C1", pos: "verb", test: "test2",
-          example: "AI can simulate emotional responses, but it does not actually feel anything.",
-          collocations: "simulate a situation, simulate an emotion, simulate reality",
-          wordFamily: "simulation (n): Flight simulators use simulation technology.<br>simulator (n): The driving simulator helps students practice." },
-
-        { word: "generate", ipa: "/ˈdʒen.ə.reɪt/", meaning: "tạo ra, sản sinh", level: "B2", pos: "verb", test: "test2",
-          example: "AI systems analyze data to identify patterns and generate new content.",
-          collocations: "generate ideas, generate content, generate interest",
-          wordFamily: "generation (n): The generation of new ideas is important.<br>generator (n): The generator provides electricity." },
-
-        // ---- ADJECTIVES (4) ----
-        { word: "dynamic", ipa: "/daɪˈnæm.ɪk/", meaning: "năng động, luôn thay đổi", level: "B2", pos: "adj", test: "test2",
-          example: "AI can make learning more personal, dynamic, and creative.",
-          collocations: "dynamic environment, dynamic approach, dynamic interaction",
-          wordFamily: "dynamism (n): The dynamism of the new teacher inspired the students." },
-
-        { word: "advanced", ipa: "/ədˈvɑːnst/", meaning: "tiên tiến, cao cấp", level: "B2", pos: "adj", test: "test2",
-          example: "As AI becomes more advanced, it may develop new capabilities.",
-          collocations: "advanced technology, advanced level, advanced features",
-          wordFamily: "advance (v): Technology continues to advance rapidly.<br>advancement (n): The advancement of AI has been remarkable." },
-
-        { word: "unprecedented", ipa: "/ʌnˈpres.ɪ.den.tɪd/", meaning: "chưa từng có, không có tiền lệ", level: "C1", pos: "adj", test: "test2",
-          example: "The advancement of AI represents unprecedented technological progress.",
-          collocations: "unprecedented level, unprecedented growth, unprecedented opportunity",
-          wordFamily: "precedent (n): The court's decision set a new precedent." },
-
-        { word: "unparalleled", ipa: "/ʌnˈpær.ə.leld/", meaning: "không có gì sánh bằng, vô song", level: "C1", pos: "adj", test: "test2",
-          example: "The depth and authenticity of human creativity remain unparalleled.",
-          collocations: "unparalleled beauty, unparalleled success, unparalleled opportunity",
-          wordFamily: "parallel (n): There are many parallels between the two situations." }
+        // ---------- 3. PHRASAL VERBS ----------
+        {
+            category: "phrasal",
+            word: "rely on",
+            ipa: "/rɪˈlaɪ ɒn/",
+            meaning: "phụ thuộc vào, dựa vào",
+            example: "Students should not rely on automated summaries without reading the original text.",
+            exampleVi: "Học sinh không nên chỉ dựa vào bản tóm tắt tự động mà bỏ qua văn bản gốc.",
+            collocations: "rely on AI / rely on technology",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "take over",
+            ipa: "/teɪk ˈəʊ.vər/",
+            meaning: "tiếp quản, thay thế (công việc, nhiệm vụ)",
+            example: "Robots increasingly take over hazardous factory tasks to keep human staff safer.",
+            exampleVi: "Robot ngày càng tiếp quản các công việc nhà máy nguy hiểm để đảm bảo an toàn hơn cho con người.",
+            collocations: "take over routine jobs / take over tasks",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "keep up with",
+            ipa: "/kiːp ʌp wɪð/",
+            meaning: "bắt kịp, theo kịp (tốc độ phát triển công nghệ)",
+            example: "Teachers constantly learn new tools to keep up with rapid shifts in digital education.",
+            exampleVi: "Giáo viên liên tục học công cụ mới để theo kịp những thay đổi nhanh chóng của giáo dục số.",
+            collocations: "keep up with technology / keep up with advances",
+            wordForms: []
+        },
+        {
+            category: "phrasal",
+            word: "carry out",
+            ipa: "/ˈkær.i aʊt/",
+            meaning: "tiến hành, thực hiện (nghiên cứu, kiểm tra)",
+            example: "Engineers carry out rigorous tests before deploying AI in hospitals.",
+            exampleVi: "Các kỹ sư tiến hành kiểm thử nghiêm ngặt trước khi triển khai AI tại bệnh viện.",
+            collocations: "carry out research / carry out tests",
+            wordForms: []
+        }
     ];
 
-    // ================================================================
-    //  RENDER FUNCTIONS
-    // ================================================================
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function normalizeVi(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
-    function renderVocabCards(containerId, data) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
 
-        if (data.length === 0) {
-            container.innerHTML = `<div class="empty-msg">📭 Chưa có từ vựng nào trong mục này.</div>`;
+    function escapeRegex(str) {
+        return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // TAB 1: TỔNG HỢP TỪ VỰNG (3 MỤC RÕ RÀNG: TỪ / COLLOCATIONS / PHRASAL VERB)
+    // =========================================================================
+    let activeCat = 'all';
+
+    function renderCardHtml(item) {
+        const wfBlock = item.wordForms && item.wordForms.length
+            ? `<div class="vocab-wf">
+                    <div class="vocab-wf-title">Word Form</div>
+                    ${item.wordForms.map(wf => `
+                        <div class="wf-item">
+                            <span class="wf-form">${escapeHtml(wf.form)}:</span>
+                            <span class="wf-ex">${escapeHtml(wf.ex)}</span>
+                        </div>
+                    `).join('')}
+               </div>`
+            : '';
+
+        return `
+            <article class="vocab-card">
+                <div class="vocab-top">
+                    <div>
+                        <div class="vocab-word">${escapeHtml(item.word)}</div>
+                        <div class="vocab-ipa">${escapeHtml(item.ipa)}</div>
+                    </div>
+                    <button class="tool-btn sm" type="button" onclick="speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}" title="Nghe phát âm">🔊</button>
+                </div>
+                <div class="vocab-meaning">${escapeHtml(item.meaning)}</div>
+                <div class="vocab-example">
+                    <strong>Ex:</strong> ${escapeHtml(item.example)}
+                    <em>${escapeHtml(item.exampleVi)}</em>
+                </div>
+                ${item.collocations ? `<div class="vocab-colloc"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>` : ''}
+                ${wfBlock}
+            </article>
+        `;
+    }
+
+    function renderVocabSections() {
+        const kw = normalizeVi(document.getElementById('vocabSearchInput').value.trim());
+        const container = document.getElementById('vocabSectionsContainer');
+
+        const filtered = VOCAB_LIST.filter(item => {
+            if (activeCat !== 'all' && item.category !== activeCat) return false;
+            if (!kw) return true;
+            const wfText = (item.wordForms || []).map(w => `${w.form} ${w.ex}`).join(' ');
+            return normalizeVi(item.word).includes(kw)
+                || normalizeVi(item.meaning).includes(kw)
+                || normalizeVi(item.collocations).includes(kw)
+                || normalizeVi(wfText).includes(kw);
+        });
+
+        if (!filtered.length) {
+            container.innerHTML = `<div class="no-result">Không tìm thấy từ vựng phù hợp. Hãy thử từ khóa khác nhé!</div>`;
             return;
         }
 
-        let html = '';
-        data.forEach(item => {
-            const posClass = item.pos === 'noun' ? 'noun' : item.pos === 'verb' ? 'verb' : item.pos === 'adj' ? 'adj' : 'phrase';
-            const posLabel = item.pos === 'noun' ? 'Danh từ' : item.pos === 'verb' ? 'Động từ' : item.pos === 'adj' ? 'Tính từ' : 'Cụm từ';
+        const groups = [
+            { key: 'word', title: '📘 Từ vựng', cls: 'sec-word' },
+            { key: 'collocation', title: '🔗 Collocations', cls: 'sec-colloc' },
+            { key: 'phrasal', title: '⚡ Phrasal Verbs', cls: 'sec-phrasal' }
+        ];
 
-            let wfHtml = '';
-            if (item.wordFamily) {
-                const parts = item.wordFamily.split('<br>');
-                parts.forEach(part => {
-                    if (part.trim()) {
-                        wfHtml += `<span class="wf-item">${part}</span>`;
-                    }
-                });
-            }
-
-            html += `
-                <div class="vocab-card" data-word="${item.word.toLowerCase()}" data-meaning="${item.meaning.toLowerCase()}" data-example="${item.example.toLowerCase()}" data-collocations="${(item.collocations || '').toLowerCase()}" data-wordfamily="${(item.wordFamily || '').toLowerCase()}">
-                    <div class="word-row">
-                        <div class="word">${item.word} <span class="level">${item.level}</span></div>
-                        <span class="pos-tag ${posClass}">${posLabel}</span>
+        container.innerHTML = groups.map(g => {
+            const items = filtered.filter(i => i.category === g.key);
+            if (!items.length) return '';
+            return `
+                <section>
+                    <h2 class="vocab-section-title ${g.cls}">${g.title}</h2>
+                    <div class="vocab-grid">
+                        ${items.map(renderCardHtml).join('')}
                     </div>
-                    <div class="ipa">${item.ipa}</div>
-                    <div class="meaning">${item.meaning}</div>
-                    <div class="example">${item.example}</div>
-                    ${item.collocations ? `<div class="collocations">${item.collocations}</div>` : ''}
-                    ${item.wordFamily ? `<div class="word-family">${wfHtml}</div>` : ''}
-                </div>
+                </section>
             `;
-        });
-
-        container.innerHTML = html;
+        }).join('');
     }
 
-    // ================================================================
-    //  SEARCH FUNCTIONALITY
-    // ================================================================
+    document.getElementById('vocabSearchBtn').addEventListener('click', renderVocabSections);
+    document.getElementById('vocabSearchInput').addEventListener('input', renderVocabSections);
+    document.getElementById('vocabSearchInput').addEventListener('keypress', e => {
+        if (e.key === 'Enter') renderVocabSections();
+    });
 
-    function setupSearch(mainTabId) {
-        const mainContent = document.getElementById(mainTabId);
-        if (!mainContent) return;
-
-        const searchWrapper = mainContent.querySelector('.search-wrapper');
-        const searchInput = searchWrapper.querySelector('input');
-        const clearBtn = searchWrapper.querySelector('.search-clear');
-        const countDisplay = searchWrapper.querySelector('.search-count');
-        const noResult = mainContent.querySelector('.search-no-result');
-
-        // Lấy tất cả sub-tab content trong main tab này
-        const subContents = mainContent.querySelectorAll('.sub-tab-content');
-        let allCards = [];
-
-        // Thu thập tất cả các card từ các sub-tab
-        subContents.forEach(sub => {
-            const cards = sub.querySelectorAll('.vocab-card');
-            cards.forEach(card => allCards.push(card));
+    document.querySelectorAll('#vocabCategoryPills .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#vocabCategoryPills .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCat = btn.dataset.cat;
+            renderVocabSections();
         });
+    });
 
-        function performSearch() {
-            const query = searchInput.value.trim().toLowerCase();
-            let matchCount = 0;
+    // =========================================================================
+    // TAB 2: LUYỆN TẬP (COVER TOÀN BỘ TỪ VỰNG TRONG VOCAB_LIST)
+    // =========================================================================
+    let currentPracticeMode = 'mcq';
+    let mcqItems = [];
+    let mcqSelected = {};
+    let matchItems = [];
+    let gapItems = [];
 
-            if (query === '') {
-                // Hiển thị tất cả
-                allCards.forEach(card => {
-                    card.classList.remove('hidden-by-search');
-                });
-                noResult.classList.remove('visible');
-                clearBtn.classList.remove('visible');
-                countDisplay.textContent = '';
-                // Reset hiển thị các sub-tab
-                subContents.forEach(sub => { sub.style.display = ''; });
-                return;
-            }
+    function rebuildPractice() {
+        const titleEl = document.getElementById('practiceTitle');
+        const bankEl = document.getElementById('practiceBank');
+        const stageEl = document.getElementById('practiceStage');
+        const scoreEl = document.getElementById('practiceScore');
+        const checkBtn = document.getElementById('practiceCheckBtn');
 
-            clearBtn.classList.add('visible');
+        scoreEl.textContent = 'Chưa chấm điểm';
+        bankEl.style.display = 'none';
+        bankEl.innerHTML = '';
+        checkBtn.style.display = 'inline-flex';
 
-            let matched = 0;
-            allCards.forEach(card => {
-                // Lấy tất cả dữ liệu có thể tìm kiếm từ card
-                const word = (card.dataset.word || '').toLowerCase();
-                const meaning = (card.dataset.meaning || '').toLowerCase();
-                const example = (card.dataset.example || '').toLowerCase();
-                const collocations = (card.dataset.collocations || '').toLowerCase();
-                const wordFamily = (card.dataset.wordfamily || '').toLowerCase();
-
-                // Kiểm tra từ khóa có xuất hiện trong bất kỳ trường nào không
-                const isMatch = word.includes(query) || 
-                               meaning.includes(query) || 
-                               example.includes(query) || 
-                               collocations.includes(query) || 
-                               wordFamily.includes(query);
-
-                if (isMatch) {
-                    card.classList.remove('hidden-by-search');
-                    matched++;
-                } else {
-                    card.classList.add('hidden-by-search');
-                }
+        if (currentPracticeMode === 'mcq') {
+            titleEl.textContent = '1. Chọn nghĩa tiếng Việt phù hợp (4 đáp án)';
+            checkBtn.style.display = 'none';
+            mcqSelected = {};
+            mcqItems = shuffleArray(VOCAB_LIST).map(item => {
+                const distractors = shuffleArray(VOCAB_LIST.filter(w => w.word !== item.word)).slice(0, 3).map(w => w.meaning);
+                return {
+                    item,
+                    options: shuffleArray([item.meaning, ...distractors])
+                };
             });
-
-            matchCount = matched;
-
-            // Cập nhật số lượng kết quả
-            if (matchCount > 0) {
-                countDisplay.textContent = `${matchCount} kết quả`;
-                noResult.classList.remove('visible');
-            } else {
-                countDisplay.textContent = '0 kết quả';
-                noResult.querySelector('strong').textContent = `"${searchInput.value}"`;
-                noResult.classList.add('visible');
-            }
-
-            // Kiểm tra từng sub-tab: nếu tất cả card trong sub-tab đều bị ẩn, ẩn luôn cả sub-tab đó
-            subContents.forEach(sub => {
-                const cardsInSub = sub.querySelectorAll('.vocab-card');
-                let hasVisible = false;
-                cardsInSub.forEach(card => {
-                    if (!card.classList.contains('hidden-by-search')) {
-                        hasVisible = true;
-                    }
-                });
-                // Nếu sub-tab này không có card nào hiển thị, thêm class để ẩn đi
-                if (cardsInSub.length > 0 && !hasVisible) {
-                    sub.style.display = 'none';
-                } else {
-                    sub.style.display = '';
-                }
-            });
-
-            // Nếu sub-tab hiện tại bị ẩn, tự động chuyển sang sub-tab đầu tiên có kết quả
-            const activeSubContent = mainContent.querySelector('.sub-tab-content.active-sub');
-            if (activeSubContent && activeSubContent.style.display === 'none') {
-                const allSubTabs = mainContent.querySelectorAll('.sub-tab-btn');
-                for (let btn of allSubTabs) {
-                    const targetId = btn.dataset.sub;
-                    const targetContent = document.getElementById(targetId);
-                    if (targetContent && targetContent.style.display !== 'none') {
-                        btn.click();
-                        break;
-                    }
-                }
-            }
+            stageEl.innerHTML = mcqItems.map((q, idx) => `
+                <div class="q-item" id="mcqBox-${idx}">
+                    <div class="q-prompt">${idx + 1}. "${escapeHtml(q.item.word)}" <span style="font-weight:500; color:var(--ink-muted); font-size:0.84rem;">${escapeHtml(q.item.ipa)}</span> có nghĩa là gì?</div>
+                    <div class="q-context">${escapeHtml(q.item.example)}</div>
+                    <div class="mcq-grid">
+                        ${q.options.map((opt, oIdx) => `
+                            <button class="mcq-opt" type="button" onclick="pickMcq(${idx}, ${oIdx})">
+                                ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="q-feedback" id="mcqFb-${idx}"></div>
+                </div>
+            `).join('');
+            return;
         }
 
-        // Sự kiện input
-        searchInput.addEventListener('input', performSearch);
-
-        // Sự kiện clear
-        clearBtn.addEventListener('click', function() {
-            searchInput.value = '';
-            performSearch();
-            searchInput.focus();
-        });
-
-        // Phím Escape để xóa tìm kiếm
-        searchInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                searchInput.value = '';
-                performSearch();
-                searchInput.blur();
+        if (currentPracticeMode === 'match') {
+            titleEl.textContent = '2. Nối từ với định nghĩa tiếng Việt';
+            matchItems = shuffleArray(VOCAB_LIST);
+            const chunkSize = 5;
+            let html = '';
+            for (let i = 0; i < matchItems.length; i += chunkSize) {
+                const chunk = matchItems.slice(i, i + chunkSize);
+                const meanings = shuffleArray(chunk.map(c => c.meaning));
+                html += `<div class="match-group-title">Nhóm ${Math.floor(i / chunkSize) + 1}</div>`;
+                chunk.forEach((it, subIdx) => {
+                    const globalIdx = i + subIdx;
+                    html += `
+                        <div class="match-row" id="matchRow-${globalIdx}">
+                            <div class="match-word">${globalIdx + 1}. ${escapeHtml(it.word)}</div>
+                            <select class="match-select" id="matchSel-${globalIdx}">
+                                <option value="">-- Chọn nghĩa tiếng Việt --</option>
+                                ${meanings.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
+                });
             }
+            stageEl.innerHTML = html;
+            return;
+        }
+
+        if (currentPracticeMode === 'gap') {
+            titleEl.textContent = '3. Điền từ vào ô trống';
+            gapItems = shuffleArray(VOCAB_LIST);
+            bankEl.style.display = 'flex';
+            bankEl.innerHTML = `<strong style="font-size:0.82rem; color:var(--ink-secondary); margin-right:4px;">Word bank:</strong>`
+                + shuffleArray(gapItems.map(g => g.word)).map(w => `<span class="bank-chip">${escapeHtml(w)}</span>`).join('');
+
+            stageEl.innerHTML = gapItems.map((it, idx) => {
+                const rx = new RegExp(`\\b${escapeRegex(it.word)}\\b`, 'i');
+                const masked = it.example.match(rx)
+                    ? it.example.replace(rx, '________')
+                    : `${it.example} (Điền từ tương ứng với nghĩa bên dưới)`;
+                return `
+                    <div class="q-item" id="gapBox-${idx}">
+                        <div class="q-prompt">${idx + 1}. ${escapeHtml(masked)}</div>
+                        <div class="q-context">Nghĩa: ${escapeHtml(it.meaning)}</div>
+                        <input type="text" class="q-input" id="gapInput-${idx}" placeholder="Nhập từ / cụm từ..." autocomplete="off">
+                        <div class="q-feedback" id="gapFb-${idx}"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+    }
+
+    function pickMcq(qIdx, oIdx) {
+        if (mcqSelected[qIdx] !== undefined) return;
+        mcqSelected[qIdx] = oIdx;
+
+        const q = mcqItems[qIdx];
+        const chosen = q.options[oIdx];
+        const ok = chosen === q.item.meaning;
+
+        const box = document.getElementById(`mcqBox-${qIdx}`);
+        box.classList.add(ok ? 'is-correct' : 'is-wrong');
+        box.querySelectorAll('.mcq-opt').forEach((btn, i) => {
+            btn.disabled = true;
+            if (q.options[i] === q.item.meaning) btn.classList.add('correct');
+            else if (i === oIdx && !ok) btn.classList.add('wrong');
         });
 
-        // Lắng nghe sự kiện khi chuyển sub-tab để cập nhật lại kết quả tìm kiếm
-        mainContent.querySelectorAll('.sub-tab-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                // Sau khi chuyển tab, nếu có từ khóa đang tìm thì cập nhật lại
-                if (searchInput.value.trim() !== '') {
-                    // Đợi DOM cập nhật xong rồi mới tìm
-                    setTimeout(performSearch, 50);
+        const fb = document.getElementById(`mcqFb-${qIdx}`);
+        fb.className = `q-feedback show ${ok ? 'ok' : 'no'}`;
+        fb.textContent = ok
+            ? `✓ Chính xác! (${q.item.exampleVi})`
+            : `✗ Chưa đúng — Đáp án: ${q.item.meaning}`;
+
+        const answered = Object.keys(mcqSelected).length;
+        const correct = Object.entries(mcqSelected).filter(([i, oi]) => mcqItems[i].options[oi] === mcqItems[i].item.meaning).length;
+        document.getElementById('practiceScore').textContent = `Đã làm: ${answered}/${mcqItems.length} · Đúng: ${correct}`;
+    }
+
+    function cleanAns(s) {
+        return String(s || '').trim().toLowerCase().replace(/[.?!]+$/g, '').replace(/\s+/g, ' ');
+    }
+
+    function checkPractice() {
+        let correct = 0;
+        if (currentPracticeMode === 'match') {
+            matchItems.forEach((it, idx) => {
+                const row = document.getElementById(`matchRow-${idx}`);
+                const val = document.getElementById(`matchSel-${idx}`).value;
+                row.classList.remove('is-correct', 'is-wrong');
+                if (val === it.meaning) {
+                    correct++;
+                    row.classList.add('is-correct');
                 } else {
-                    // Đảm bảo tất cả sub-tab đều hiển thị
-                    subContents.forEach(sub => { sub.style.display = ''; });
+                    row.classList.add('is-wrong');
                 }
             });
-        });
+            document.getElementById('practiceScore').textContent = `Kết quả: ${correct} / ${matchItems.length} câu đúng`;
+        } else if (currentPracticeMode === 'gap') {
+            gapItems.forEach((it, idx) => {
+                const box = document.getElementById(`gapBox-${idx}`);
+                const val = document.getElementById(`gapInput-${idx}`).value;
+                const fb = document.getElementById(`gapFb-${idx}`);
+                const ok = cleanAns(val) === cleanAns(it.word);
+                box.classList.remove('is-correct', 'is-wrong');
+                box.classList.add(ok ? 'is-correct' : 'is-wrong');
+                fb.className = `q-feedback show ${ok ? 'ok' : 'no'}`;
+                fb.textContent = ok ? '✓ Chính xác!' : `✗ Đáp án đúng: "${it.word}"`;
+                if (ok) correct++;
+            });
+            document.getElementById('practiceScore').textContent = `Kết quả: ${correct} / ${gapItems.length} câu đúng`;
+        }
     }
 
-    // ================================================================
-    //  TAB SWITCHING
-    // ================================================================
-
-    // Main tabs
-    document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const target = this.dataset.main;
-
-            document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-
-            document.querySelectorAll('.main-tab-content').forEach(c => c.classList.remove('active-main'));
-            document.getElementById(target).classList.add('active-main');
-
-            // Khi chuyển tab, active lại sub-tab đầu tiên của tab đó
-            const mainContent = document.getElementById(target);
-            const firstSubTab = mainContent.querySelector('.sub-tab-btn');
-            if (firstSubTab) {
-                firstSubTab.click();
-            }
-
-            // Reset search khi chuyển tab
-            const searchWrapper = mainContent.querySelector('.search-wrapper');
-            if (searchWrapper) {
-                const input = searchWrapper.querySelector('input');
-                if (input) {
-                    input.value = '';
-                    // Trigger search để reset
-                    const event = new Event('input', { bubbles: true });
-                    input.dispatchEvent(event);
-                }
-            }
+    document.querySelectorAll('.practice-nav .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.practice-nav .pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentPracticeMode = btn.dataset.mode;
+            rebuildPractice();
         });
     });
 
-    // Sub tabs
-    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const target = this.dataset.sub;
+    // =========================================================================
+    // TAB 3: FLASHCARD (XÁO TRỘN NGẪU NHIÊN)
+    // =========================================================================
+    let fcDeck = [];
+    let fcIdx = 0;
+    let fcFlipped = false;
 
-            const parentMain = this.closest('.main-tab-content');
-            if (!parentMain) return;
+    function buildFlashcardDeck() {
+        fcDeck = shuffleArray(VOCAB_LIST);
+        fcIdx = 0;
+        fcFlipped = false;
+        renderFlashcard();
+    }
 
-            parentMain.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
+    function renderFlashcard() {
+        const stage = document.getElementById('fcStage');
+        if (!fcDeck.length) {
+            stage.innerHTML = `<div class="no-result">Chưa có từ vựng để tạo flashcard.</div>`;
+            return;
+        }
+        const item = fcDeck[fcIdx];
+        const wfLine = (item.wordForms && item.wordForms.length)
+            ? `<div style="margin-top:6px;"><strong>Word Form:</strong> ${item.wordForms.map(w => escapeHtml(w.form)).join(', ')}</div>`
+            : '';
 
-            parentMain.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active-sub'));
-            document.getElementById(target).classList.add('active-sub');
+        stage.innerHTML = `
+            <div class="fc-scene" onclick="flipFc()">
+                <div class="fc-inner ${fcFlipped ? 'flipped' : ''}" id="fcInner">
+                    <div class="fc-face">
+                        <div class="fc-top">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--ink-muted);">Unit 6 · Artificial Intelligence</span>
+                            <button class="tool-btn sm" type="button" onclick="event.stopPropagation(); speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-word">${escapeHtml(item.word)}</div>
+                            <div class="fc-ipa">${escapeHtml(item.ipa)}</div>
+                        </div>
+                        <div style="text-align:center; font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn vào thẻ (hoặc phím Space) để lật xem nghĩa
+                        </div>
+                    </div>
 
-            // Khi chuyển sub-tab, nếu có search đang active, cập nhật lại
-            const searchWrapper = parentMain.querySelector('.search-wrapper');
-            if (searchWrapper) {
-                const input = searchWrapper.querySelector('input');
-                if (input && input.value.trim() !== '') {
-                    // Đợi DOM cập nhật rồi mới tìm
-                    setTimeout(() => {
-                        const event = new Event('input', { bubbles: true });
-                        input.dispatchEvent(event);
-                    }, 50);
-                } else {
-                    // Reset hiển thị tất cả sub-tab
-                    parentMain.querySelectorAll('.sub-tab-content').forEach(sub => {
-                        sub.style.display = '';
-                    });
-                }
-            }
+                    <div class="fc-face fc-back">
+                        <div class="fc-top">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--pastel-mint-ink);">Nghĩa &amp; cách dùng</span>
+                            <button class="tool-btn sm" type="button" onclick="event.stopPropagation(); speakText(this.dataset.w)" data-w="${escapeHtml(item.word)}">🔊</button>
+                        </div>
+                        <div class="fc-center">
+                            <div class="fc-meaning">${escapeHtml(item.meaning)}</div>
+                            <div class="fc-extra">
+                                <div><strong>Ex:</strong> ${escapeHtml(item.example)} <em>(${escapeHtml(item.exampleVi)})</em></div>
+                                ${item.collocations ? `<div style="margin-top:6px;"><strong>Collocations:</strong> ${escapeHtml(item.collocations)}</div>` : ''}
+                                ${wfLine}
+                            </div>
+                        </div>
+                        <div style="text-align:center; font-size:0.8rem; color:var(--ink-muted); font-weight:600;">
+                            Nhấn để quay lại mặt trước
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fc-controls">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button class="tool-btn sm" type="button" onclick="stepFc(-1)">← Trước</button>
+                    <span style="font-size:0.86rem; font-weight:700;">Thẻ ${fcIdx + 1} / ${fcDeck.length}</span>
+                    <button class="tool-btn sm" type="button" onclick="stepFc(1)">Tiếp →</button>
+                </div>
+                <button class="tool-btn sm mint" type="button" onclick="buildFlashcardDeck()">🔄 Xáo trộn ngẫu nhiên</button>
+            </div>
+        `;
+    }
+
+    function flipFc() {
+        fcFlipped = !fcFlipped;
+        const el = document.getElementById('fcInner');
+        if (el) el.classList.toggle('flipped', fcFlipped);
+    }
+
+    function stepFc(delta) {
+        if (!fcDeck.length) return;
+        fcIdx = (fcIdx + delta + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+    }
+
+    document.addEventListener('keydown', e => {
+        if (!document.getElementById('tab-flashcard').classList.contains('active-tab')) return;
+        if (e.code === 'Space') { e.preventDefault(); flipFc(); }
+        else if (e.key === 'ArrowRight') stepFc(1);
+        else if (e.key === 'ArrowLeft') stepFc(-1);
+    });
+
+    // Main tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active-tab', c.id === target));
         });
     });
 
-    // ================================================================
-    //  INITIALIZE ALL GRIDS
-    // ================================================================
-
-    function initGrids() {
-        renderVocabCards('test1NounGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'noun'));
-        renderVocabCards('test1VerbGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'verb'));
-        renderVocabCards('test1AdjGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'adj'));
-        renderVocabCards('test1PhraseGrid', vocabularyData.filter(w => w.test === 'test1' && w.pos === 'phrase'));
-
-        renderVocabCards('test2NounGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'noun'));
-        renderVocabCards('test2VerbGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'verb'));
-        renderVocabCards('test2AdjGrid', vocabularyData.filter(w => w.test === 'test2' && w.pos === 'adj'));
-    }
-
-    initGrids();
-
-    // ================================================================
-    //  SETUP SEARCH
-    // ================================================================
-
-    setupSearch('main-test1');
-    setupSearch('main-test2');
-
-    console.log('✅ Unit 6: Artificial Intelligence đã sẵn sàng! Tổng cộng ' + vocabularyData.length + ' từ vựng.');
+    // Init
+    renderVocabSections();
+    rebuildPractice();
+    buildFlashcardDeck();
 </script>
-
 </body>
 </html>
