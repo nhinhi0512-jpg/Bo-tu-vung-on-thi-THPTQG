@@ -1844,15 +1844,83 @@
         return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-    function makeMeaningQ(item, allBank) {
-        const others = shuffleArray(allBank.filter(w => w.word !== item.word && w.meaning !== item.meaning));
-        const opts = shuffleArray([item.meaning, ...others.slice(0, 3).map(o => o.meaning)]);
+    // Làm sạch nghĩa hiển thị: bỏ nhãn (B2), (C1), (C2) ở cuối
+    function cleanMeaningText(str) {
+        return String(str || '')
+            .replace(/\s*\(\s*(?:A1|A2|B1|B2|C1|C2)\s*\)\s*/gi, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    // Chuẩn hóa nhóm từ loại cơ bản (verb / noun / adj / adv / other)
+    function normalizePosGroup(pos) {
+        const p = String(pos || '').toLowerCase();
+        if (/\b(v|vb|verb|phrasal verb|vp)\b/.test(p)) return 'verb';
+        if (/\b(n|noun|np)\b/.test(p)) return 'noun';
+        if (/\b(adj|adjective)\b/.test(p)) return 'adj';
+        if (/\b(adv|adverb)\b/.test(p)) return 'adv';
+        return 'other';
+    }
+
+    // Kiểm tra từ mang tiền tố phủ định (un-, in-, im-, ir-, il-, dis-, non-)
+    function isNegativePrefixWord(word) {
+        return /^(un|in|im|ir|il|dis|non)[a-z]{3,}/i.test(String(word || '').trim());
+    }
+
+    function isNegativeMeaning(meaning) {
+        return /\b(không|chưa|chẳng|vô|bất|phi|thiếu|mất)\b/i.test(String(meaning || '').toLowerCase());
+    }
+
+    function makeMeaningQ(item, allBank, usedDistractors = new Set()) {
+        const targetMeaning = cleanMeaningText(item.meaning);
+        const targetPos = normalizePosGroup(item.pos);
+        const targetLen = targetMeaning.length;
+        const needNegative = isNegativePrefixWord(item.word) && isNegativeMeaning(targetMeaning);
+
+        const baseCandidates = allBank
+            .filter(w => w.word !== item.word)
+            .map(w => ({
+                word: w.word,
+                posGroup: normalizePosGroup(w.pos),
+                cleanMeaning: cleanMeaningText(w.meaning)
+            }))
+            .filter(c => c.cleanMeaning && c.cleanMeaning.toLowerCase() !== targetMeaning.toLowerCase());
+
+        function pickBestDistractors(candidates, needCount) {
+            const scored = candidates.map(c => {
+                let score = 0;
+                if (!usedDistractors.has(c.cleanMeaning.toLowerCase())) score += 1000;
+                if (needNegative && isNegativeMeaning(c.cleanMeaning)) score += 300;
+                if (!needNegative && !isNegativeMeaning(c.cleanMeaning)) score += 100;
+                if (targetPos !== 'other' && c.posGroup === targetPos) score += 200;
+                const lenDiff = Math.abs(c.cleanMeaning.length - targetLen);
+                score -= Math.min(lenDiff * 3, 180);
+                score += Math.random() * 40;
+                return { ...c, score };
+            }).sort((a, b) => b.score - a.score);
+
+            const picked = [];
+            const seen = new Set([targetMeaning.toLowerCase()]);
+            for (const cand of scored) {
+                const key = cand.cleanMeaning.toLowerCase();
+                if (seen.has(key)) continue;
+                seen.add(key);
+                picked.push(cand.cleanMeaning);
+                usedDistractors.add(key);
+                if (picked.length === needCount) break;
+            }
+            return picked;
+        }
+
+        const distractors = pickBestDistractors(baseCandidates, 3);
+        const opts = shuffleArray([targetMeaning, ...distractors]);
+
         return {
             tag: `Nghĩa của từ · ${item.level} · ${item.unit}`,
             prompt: `Từ "${item.word}" ${item.pos ? `(${item.pos})` : ''} có nghĩa tiếng Việt là gì?`,
             context: item.example ? `Câu ví dụ: ${item.example}` : '',
             options: opts,
-            answer: item.meaning,
+            answer: targetMeaning,
             item
         };
     }
@@ -1980,13 +2048,14 @@
         const shuffled = shuffleArray(pool);
         const qs = [];
         const sigs = new Set();
+        const usedDistractors = new Set();
 
         for (let round = 0; round < 3 && qs.length < count; round++) {
             for (let i = 0; i < shuffled.length && qs.length < count; i++) {
                 const item = shuffled[i];
                 const mode = modes[(i + round) % modes.length];
                 let q = null;
-                if (mode === 'meaning') q = makeMeaningQ(item, pool);
+                if (mode === 'meaning') q = makeMeaningQ(item, pool, usedDistractors);
                 else if (mode === 'wordform') q = makeWordFormQ(item);
                 else if (mode === 'collocation') q = makeCollocationQ(item, sourceList);
 
